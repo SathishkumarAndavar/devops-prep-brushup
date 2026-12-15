@@ -40,3 +40,12 @@
 ## Commit policy
 
 Each meaningful content area is added in a separate commit. Update this tracker only when a commit actually lands.
+
+
+## Readability improvements
+- [x] Added plain-English versions and worked calculations for capacity sizing (Q161).
+- [x] Clarified surviving capacity and N+1 zone sizing (Q165, Q167).
+- [x] Added a numerical Little's Law example (Q168).
+- [x] Added queue-consumer replica sizing explanation and example (Q171).
+- [x] Added a percentage-based availability SLI formula and worked example (resume Q8).
+- [x] Reviewed all currently committed question files for displayed mathematical formulas; files without equations were left unchanged.
