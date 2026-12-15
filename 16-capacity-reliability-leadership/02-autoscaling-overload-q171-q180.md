@@ -19,8 +19,18 @@ A robust design considers:
 For a queue consumer, a first approximation is:
 
 \[
-replicas = \left\lceil \frac{backlog}{target\_backlog\_per\_replica} \right\rceil
+\text{replicas} = \left\lceil \frac{\text{backlog}}{\text{target backlog per replica}} \right\rceil
 \]
+
+**Plain English:** Required consumer replicas = backlog size ÷ the backlog one replica is expected to handle, rounded up.
+
+Example: if the queue has 1,000 messages and the target is 200 messages per replica:
+
+\[
+\text{replicas} = \left\lceil \frac{1000}{200} \right\rceil = 5
+\]
+
+So start with **5 replicas**, then validate processing time, partition count, and downstream capacity. This is a simplified sizing rule, not a guarantee that five replicas will drain the queue within a particular deadline.
 
 This must be bounded by consumer partition count and downstream capacity. Scaling consumers beyond the number of useful partitions may not improve throughput and can increase contention.
 
