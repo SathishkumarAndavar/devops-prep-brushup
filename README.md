@@ -47,3 +47,7 @@ See [SOURCE_INVENTORY.md](SOURCE_INVENTORY.md) for the recovered-source inventor
 ## Disclaimer
 
 This is an interview-preparation resource. Any resume-derived metrics or project claims should be validated against the candidate's actual experience before being used in an interview.
+
+## Full 922-page conversation source
+
+The uploaded conversation export has now been archived in seven Markdown parts under [source-archive/](source-archive/README.md). The archive includes the original question guide, expanded 500-question bank, ten practical batches (Q1–Q550), advanced batches 11–16, troubleshooting commands and the resume-based Rakuten interview set. Contact details are redacted for this public repository.
