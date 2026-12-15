@@ -90,7 +90,15 @@ An SLI is a quantitative measure of service behavior, such as successful request
 For a request-based availability SLI:
 
 \[
-Availability = \frac{Good\ requests}{Eligible\ total\ requests}
+\text{Availability} = \frac{\text{Good requests}}{\text{Eligible total requests}} \times 100\%
+\]
+
+**Plain English:** Availability percentage = (successful eligible requests ÷ all eligible requests) × 100.
+
+Example: if 999,000 out of 1,000,000 eligible requests succeed:
+
+\[
+\text{Availability} = \frac{999000}{1000000} \times 100\% = 99.9\%
 \]
 
 A 99.9% SLO over a window permits 0.1% of eligible requests to be bad. The exact event classification, window, and aggregation must be documented.
