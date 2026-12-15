@@ -46,7 +46,7 @@ N = \left\lceil \frac{\lambda \times c}{u_{\text{target}} \times r} \right\rceil
 
 The ceiling symbol means always round up to the next whole instance. This is a CPU-only first estimate; add headroom and validate memory, network, database connections, queueing, and failure capacity before using it in production.
 
-Here, \(\lambda\) is arrival rate, \(c\) is resource consumption per request, \(u_{\text{target}}\) is target utilization, and \(r\) is allocatable resource per instance. Validate the estimate under realistic concurrency and dependency behavior.
+Validate the estimate under realistic concurrency and dependency behavior.
 
 **Principal-level point:** capacity is an end-to-end property. A stateless tier with spare CPU can still be constrained by database connections, partition hot spots, quotas, network bandwidth, or downstream rate limits.
 
