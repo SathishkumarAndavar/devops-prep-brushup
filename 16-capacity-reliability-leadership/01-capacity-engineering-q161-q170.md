@@ -23,10 +23,30 @@ Start with demand, resource cost per unit of demand, and the service's safe oper
 A simple first-order estimate is:
 
 \[
-N = \left\lceil \frac{\lambda \times c}{u_{target} \times r} \right\rceil
+N = \left\lceil \frac{\lambda \times c}{u_{\text{target}} \times r} \right\rceil
 \]
 
-where \(\lambda\) is arrival rate, \(c\) is resource consumption per request, \(u_{target}\) is target utilization, and \(r\) is allocatable resource per instance. This is only a starting estimate; validate it under realistic concurrency and dependency behavior.
+**Read it in plain English:**
+
+> Required instances = round up [ (requests per second × CPU-seconds per request) ÷ (CPU cores per instance × target utilization) ].
+
+| Symbol | Meaning | Example |
+|---|---|---:|
+| \(N\) | Number of instances required | ? |
+| \(\lambda\) | Incoming request rate | 1,000 requests/second |
+| \(c\) | CPU consumed by one request | 0.02 CPU-seconds |
+| \(u_{\text{target}}\) | Target utilization as a decimal | 0.70 (70%) |
+| \(r\) | CPU cores available per instance | 2 cores |
+
+**Worked example:**
+
+1. Total CPU demand = 1,000 × 0.02 = **20 CPU cores**.
+2. Usable CPU per instance = 2 × 0.70 = **1.4 CPU cores**.
+3. Required instances = round up (20 ÷ 1.4) = round up (14.28) = **15 instances**.
+
+The ceiling symbol means always round up to the next whole instance. This is a CPU-only first estimate; add headroom and validate memory, network, database connections, queueing, and failure capacity before using it in production.
+
+Here, \(\lambda\) is arrival rate, \(c\) is resource consumption per request, \(u_{\text{target}}\) is target utilization, and \(r\) is allocatable resource per instance. Validate the estimate under realistic concurrency and dependency behavior.
 
 **Principal-level point:** capacity is an end-to-end property. A stateless tier with spare CPU can still be constrained by database connections, partition hot spots, quotas, network bandwidth, or downstream rate limits.
 
@@ -84,10 +104,15 @@ Run load tests at increasing demand and identify the point where latency, errors
 A useful capacity condition is:
 
 \[
-C_{surviving} \geq D_{peak}
+C_{\text{surviving}} \geq D_{\text{peak}}
 \]
 
-where surviving capacity is measured after the defined failure and peak demand includes the agreed burst and growth assumptions.
+**Plain English:** Capacity remaining after the planned failure must be greater than or equal to peak demand.
+
+- \(C_{\text{surviving}}\): capacity available after a node, zone, or region fails.
+- \(D_{\text{peak}}\): expected peak workload, including agreed burst and growth assumptions.
+
+Example: if peak demand is 1,200 requests/second, the surviving fleet must safely handle at least 1,200 requests/second while meeting the service's latency and error objectives.
 
 The target should differ by resource and workload. CPU, memory, database connections, disk IOPS, and network bandwidth have different saturation characteristics.
 
@@ -116,10 +141,18 @@ For three equally sized zones with a requirement to survive one zone loss, the t
 A simple equal-zone model is:
 
 \[
-C_{zone} \geq \frac{D_{peak}}{Z-1}
+C_{\text{per zone}} \geq \frac{D_{\text{peak}}}{Z-1}
 \]
 
-where \(Z\) is the number of zones and one zone is assumed unavailable. Adjust for uneven traffic distribution, reserved capacity, autoscaler delay, and dependencies that do not have equivalent multi-zone capacity.
+**Plain English:** Required capacity in each surviving zone = peak demand ÷ number of zones left after one zone fails.
+
+Example: with 3 zones and a one-zone failure requirement, each surviving zone must be able to carry at least half of peak demand.
+
+- \(Z\): total number of zones.
+- \(Z-1\): zones remaining after one zone is unavailable.
+- \(D_{\text{peak}}\): peak demand across the service.
+
+This assumes equal zones and balanced traffic. Adjust for uneven distribution, reserved capacity, autoscaler delay, and dependencies that do not have equivalent multi-zone capacity.
 
 Run failure exercises to validate that schedulers, load balancers, storage, quotas, and downstream services behave as assumed.
 
@@ -132,10 +165,18 @@ Queues absorb temporary bursts but add waiting time. If arrival rate persistentl
 For a stable system, long-run arrival rate must remain below service rate. Little's Law gives:
 
 \[
-L = \lambda W
+L = \lambda \times W
 \]
 
-where \(L\) is average number of items in the system, \(\lambda\) is throughput, and \(W\) is average time in the system.
+**Plain English:** Average number of items in the system = arrival rate × average time each item spends in the system.
+
+- \(L\): average number of requests or jobs in the system.
+- \(\lambda\): average arrival rate (items per second).
+- \(W\): average time in the system (seconds).
+
+Example: 50 requests/second × 0.2 seconds = **10 requests** on average in the system.
+
+Use consistent units. This describes an average for a stable system; it does not by itself predict tail latency or behavior during overload.
 
 Monitor queue depth, oldest-item age, enqueue/dequeue rates, retries, and dead-letter volume. Apply bounded queues, backpressure, load shedding, and explicit expiry policies. A queue should not hide an overloaded dependency indefinitely.
 
