@@ -1,52 +1,56 @@
 # Source inventory and completeness audit
 
-This file records what source material is currently recoverable for this repository. It is intentionally conservative: a topic summary is not equivalent to the original question-and-answer text.
+The uploaded **Interview Preparation Plan.pdf** contains 922 pages. Its extracted text has been split into page-faithful topic files under the three phase folders. Each topic file retains the original PDF page headings, original question numbering, answers and order.
 
-## Recovered material
+## Phase 1 — Foundations and core interview batches
 
-| Source set | Coverage currently established | Status |
+| Topic folder | Source PDF pages | Source material |
 |---|---:|---|
-| Original consolidated guide | Q1–Q239 was reported as available verbatim in prior preparation context | Needs source-by-source import and validation |
-| Earlier batch series | A separate historical summary refers to Batches 1–10 / Q1–Q550 | Conflicts with the Q1–Q239 inventory; do not merge counts without checking source artifacts |
-| Batch 1 topic summary | Q1–Q55: TLS, HTTP, WebSockets, networking fundamentals, debugging, system design | Topic summary only |
-| Batch 2 topic summary | Q56–Q110: containers and Kubernetes architecture/control plane, etcd, scheduler, controllers, kubelet, kube-proxy, CNI, Services, probes, Secrets, capabilities, ServiceAccounts | Topic summary only |
-| Batch 3 topic summary | Q111–Q165: advanced Kubernetes scheduling, autoscaling, topology spread, PDBs, rollout strategies, networking, ingress, service mesh and network debugging | Topic summary only |
-| Batch 4 | Q166–Q220 | Original content unavailable in recovered summary |
-| Batch 5 topic summary | Q221–Q275: Terraform, AWS/GCP networking, multi-cloud | Topic summary only |
-| Batch 6 topic summary | Q276–Q330: Linux internals, processes, CPU/memory, cgroups, filesystems, systemd, monitoring | Topic summary only |
-| Batch 7 topic summary | Q331–Q385: CI/CD, Jenkins, GitHub Actions, supply chain, GitOps, Argo CD, Helm/Kustomize, deployment strategies | Topic summary only |
-| Batch 8 topic summary | Q386–Q440: Prometheus, PromQL, Grafana, metrics backends, logging, OpenTelemetry, SLI/SLO, incident management | Topic summary only |
-| Batch 9 topic summary | Q441–Q495: databases, Redis, Kafka, CAP, consistency, Raft, Saga, disaster recovery | Topic summary only |
-| Batch 10 topic summary | Q496–Q550: principal architecture, scale, multi-region, IaC, security, cost, capacity, incidents, leadership, migrations | Topic summary only |
-| Batch 11 | Q1–Q40: AI/LLM-driven SRE and AIOps | Full set reported recovered; import and verify |
-| Batch 12 | Q41–Q75: Cassandra and distributed database engineering | Full set reported recovered; import and verify |
-| Batch 13 | Q76–Q110: Java/Kotlin and JVM troubleshooting | Summary only; full Q&A not recovered |
-| Batch 14 | Q111–Q140: Istio, Envoy and advanced service mesh | Summary only; full Q&A not recovered |
-| Batch 15 | Q141–Q160: Ansible, private cloud and hybrid infrastructure | Full set reported recovered; import and verify |
-| Batch 16 | Q161–Q200: capacity engineering, performance, reliability and Principal leadership | Topic/question set was delivered in the conversation; import and verify original wording |
-| Resume-based interview set | 28 questions covering introduction, Salesforce, IG Group, Zee Entertainment, Walmart, technical leadership and scenarios | Q&A set reported available in conversation; import and verify against resume |
-| Resume | Two-page resume uploaded in the preparation conversation | Use only role/achievement information needed for interview prep; exclude email, phone and other contact details |
+| 01 Rakuten interview plan | 1–29 | Role context, preparation strategy, initial system design/Kubernetes/networking/SRE/AI |
+| 02 Original question guide | 30–100 | Original numbered guide (the source refers to 219 questions; printed numbering runs through Q239) |
+| 03 Public resources | 101–104 | Resource discussion |
+| 04 Expanded 500-question bank | 105–160 | Expanded question bank |
+| 05 Linux troubleshooting | 161–169 | Zombie/orphan processes and troubleshooting commands |
+| 06 System design Batch 1 | 170–277 | Q1–Q55 |
+| 07 Containers/Kubernetes architecture Batch 2 | 278–325 | Q56–Q110 |
+| 08 Kubernetes operations/networking Batch 3 | 326–374 | Q111–Q165 |
+| 09 Kubernetes security Batch 4 | 375–428 | Q166–Q220 |
 
-## Known source-count conflict
+## Phase 2 — Cloud, platform, SRE and architecture
 
-Two historical summaries disagree:
-- One describes a consolidated original guide numbered Q1–Q239.
-- Another describes ten original batches totaling Q1–Q550.
+| Topic folder | Source PDF pages | Source material |
+|---|---:|---|
+| 10 Terraform/AWS/GCP networking | 429–478 | Batch 5, Q221–Q275 |
+| 11 Linux/process/network/monitoring | 479–518 | Batch 6, Q276–Q330 |
+| 12 CI/CD/GitOps/release engineering | 519–565 | Batch 7, Q331–Q385 |
+| 13 Observability/OpenTelemetry | 566–609 | Batch 8, Q386–Q440 |
+| 14 Databases/distributed systems/DR | 610–654 | Batch 9, Q441–Q495 |
+| 15 Principal SRE/leadership | 655–704 | Batch 10, Q496–Q550 |
 
-These may represent different iterations or overlapping material. Until the original files/messages are checked, this repository will not claim that both are separate, non-overlapping sets.
+## Phase 3 — Advanced specializations and resume
 
-## Import rules
+| Topic folder | Source PDF pages | Source material |
+|---|---:|---|
+| 16 Batch coverage/progress | 705–713 | Historical coverage notes |
+| 17 AI/LLM/AIOps | 714–744 | Batch 11, 40 questions |
+| 18 Cassandra/distributed databases | 745–772 | Batch 12, Q41–Q75 |
+| 19 Java/Kotlin/JVM | 773–802 | Batch 13, Q76–Q110 |
+| 20 Istio/Envoy/service mesh | 803–830 | Batch 14, Q111–Q140 |
+| 21 Ansible/private/hybrid cloud | 831–852 | Batch 15, Q141–Q160 |
+| 22 Capacity/reliability/Principal leadership | 853–884 | Batch 16, Q161–Q200 |
+| 23 Rakuten resume-based interview | 885–906 | Resume-based interview Q&A |
+| Source planning notes | 907–922 | Repository planning discussion |
 
-1. Preserve recovered original question wording, answer structure, examples, commands, YAML, and diagrams.
-2. Do not replace missing source text with guessed wording while labeling it original.
-3. New content must be marked **Reconstructed** or **Supplemental**.
-4. Resume-derived examples must not expose personal contact information.
-5. When duplicate or conflicting question numbering is found, preserve provenance and explain the numbering rather than silently renumbering.
-6. Record each import in the commit history and update this inventory as evidence improves.
+## Preservation rules
 
-## Immediate gaps to resolve
+1. Do not combine question sets that have different source origins or overlapping numbering.
+2. Do not renumber, deduplicate or paraphrase the original questions.
+3. Keep every original answer, code sample, command, example and sequence.
+4. Every topic file includes source PDF page headings. Use those exact page numbers to locate original diagrams.
+5. Diagrams must be preserved from the source pages, not redrawn as substitutes. The diagram index maps page visuals to their source locations.
+6. Keep the original archive parts as a separate audit trail.
+7. Contact details are redacted in public text exports.
 
-- Locate the exact original consolidated Q1–Q239 guide and compare it with the reported Q1–Q550 batch series.
-- Recover the original Batch 4 Q166–Q220.
-- Recover full question-and-answer text for Batches 13 and 14.
-- Verify the exact original wording and answer details for Batches 11, 12, 15 and 16 before marking their imports complete.
+## Notes on numbering
+
+The original guide and expanded banks use their own numbering. Practical batches 1–10 run Q1–Q550; advanced batches 11–16 also use their own numbering ranges. These are intentionally separate. The repository does not claim these numbers are one unique, non-overlapping sequence.
