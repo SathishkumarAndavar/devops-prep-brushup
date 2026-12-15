@@ -4,26 +4,38 @@
 - [x] Public repository created
 - [x] README and study map committed
 - [x] Source inventory and provenance policy committed
-- [ ] Import verified original question sets
-- [ ] Add resume-based interview preparation (with contact details excluded)
-- [ ] Add system-design exercises and diagrams
+- [x] Batch 16 topic scope — reconstructed supplemental Q161–Q200 committed
+- [x] Rakuten resume-based interview practice Q1–Q28 committed
+- [ ] Import verified original question sets from original chat/source artifacts
+- [ ] Recover missing historical batches and compare duplicate numbering
+- [ ] Add system-design exercises and architecture diagrams
 - [ ] Add hands-on labs and troubleshooting runbooks
-- [ ] Run completeness and privacy audit
+- [ ] Run final completeness and privacy audit
 
-## Import status
+## Content currently pushed
 
-| Content | Status |
+| Content | Repository path | Provenance |
+|---|---|---|
+| Capacity engineering Q161–Q170 | 16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md | Reconstructed supplemental |
+| Autoscaling and overload Q171–Q180 | 16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md | Reconstructed supplemental |
+| Multi-region and Principal leadership Q181–Q200 | 16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md | Reconstructed supplemental |
+| Rakuten resume-based Q1–Q14 | 17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md | Reconstructed from resume and prior interview scope |
+| Rakuten resume-based Q15–Q28 | 17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md | Reconstructed from resume and prior interview scope |
+
+## Historical source recovery still required
+
+| Source set | Status |
 |---|---|
-| Original Q1–Q239 consolidated guide | Pending source verification/import |
-| Earlier Batches 1–10 topic inventory | Indexed; full Q&A not yet imported |
-| Batch 4 Q166–Q220 | Source gap |
-| Batch 11 Q1–Q40 | Awaiting verbatim import |
-| Batch 12 Q41–Q75 | Awaiting verbatim import |
-| Batch 13 Q76–Q110 | Source gap |
-| Batch 14 Q111–Q140 | Source gap |
-| Batch 15 Q141–Q160 | Awaiting verbatim import |
-| Batch 16 Q161–Q200 | Awaiting verbatim import |
-| Resume-based Q1–Q28 | Awaiting verbatim import |
+| Original consolidated Q1–Q239 guide | Reported in prior context, exact source text not yet recovered in this working session |
+| Earlier Batches 1–10 / Q1–Q550 | Topic summaries available; full Q&A not yet recovered; numbering conflicts with Q1–Q239 inventory |
+| Batch 4 Q166–Q220 | Historical source gap |
+| Batch 11 Q1–Q40 AI/LLM SRE | Previously reported recovered; verbatim text not currently available to import |
+| Batch 12 Q41–Q75 Cassandra | Previously reported recovered; verbatim text not currently available to import |
+| Batch 13 Q76–Q110 Java/Kotlin/JVM | Topic summary only |
+| Batch 14 Q111–Q140 Istio/Envoy | Topic summary only |
+| Batch 15 Q141–Q160 Ansible/private cloud | Previously reported recovered; verbatim text not currently available to import |
+| Historical Batch 16 Q161–Q200 | Topic scope available; current files are explicitly reconstructed, not verbatim |
+| Resume-based Q1–Q28 | Practice set committed; source-specific metrics and achievements should be verified against the resume and actual experience |
 
 ## Commit policy
 
