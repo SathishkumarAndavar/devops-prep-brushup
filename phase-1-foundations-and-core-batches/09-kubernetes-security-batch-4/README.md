@@ -14,12 +14,6 @@
 
 **Review:** Distinguish data keys from key-encryption keys; check authorization, rotation, and recovery of encrypted data.
 
-### External Secrets rotation — supplied PDF page 42
-
-![External Secrets rotation, extracted from supplied PDF physical page 42](../../source-materials/visuals/external-secrets-rotation-p42.jpg)
-
-**Review:** Trace external secret retrieval, Kubernetes Secret refresh, workload reload, and safe old-credential overlap.
-
 ### Secret-management architecture — supplied PDF page 82
 
 ![Secret-management architecture, extracted from supplied PDF physical page 82](../../source-materials/visuals/secret-management-p82.jpg)

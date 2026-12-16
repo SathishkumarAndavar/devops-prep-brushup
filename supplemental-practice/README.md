@@ -21,3 +21,5 @@ flowchart LR
 The [Phase 3 source materials](../phase-3-advanced-specializations-and-resume/README.md) retain the historical Batch 16 and resume-based source extracts. These supplemental sets are separate reconstructed practice material; they do not replace or renumber the historical batches.
 
 For the curated learning sequence, return to the [preparation curriculum](../preparation/README.md).
+
+For timed spoken practice, use the [offline interview drill](../practice-tools/README.md).

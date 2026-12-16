@@ -26,6 +26,12 @@
 
 **Review:** Review certificate validation, negotiated keys, trust roots, and when application data can safely flow.
 
+### Kubernetes networking model — supplied PDF page 42
+
+![Kubernetes networking model, extracted from supplied PDF physical page 42](../../source-materials/visuals/kubernetes-networking-model-p42.jpg)
+
+**Review:** Trace Pod-to-Pod, Pod-to-Service, external-to-Service, and node-to-node paths. The source graphic reuses some example IP addresses; do not memorize them. Real CNI routes and Service dataplanes vary by implementation.
+
 
 ## Original PDF page 326
 
