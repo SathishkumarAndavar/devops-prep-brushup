@@ -138,6 +138,26 @@ A Google Cloud VPC network is global; its subnets are regional. Routes and VPC f
 | Shared network model | Shared VPC (via account/network constructs) and Transit Gateway | Shared VPC host/service projects | Hub-spoke with Virtual WAN or network hub patterns | Show who owns CIDR, route changes, firewall policy, and incident response. |
 | L4/L7 edge services | NLB / ALB / CloudFront | Network/Application Load Balancing / Cloud CDN | Azure Load Balancer / Application Gateway / Front Door | Describe layer and scope instead of assuming names map one-to-one. |
 
+### Azure packet path: public edge, private workload, and hybrid route
+
+```mermaid
+flowchart LR
+    CLIENT[Internet client] --> DNS[Azure DNS]
+    DNS --> FRONT[Front Door / WAF for global edge]
+    FRONT --> APPGW[Application Gateway or regional load balancer]
+    APPGW --> APP[Private app subnet: VM / AKS]
+    NSG[NSG policy at subnet or NIC] -. allows required flows .-> APP
+    APP --> PEP[Private Endpoint / Private Link]
+    PEP --> PaaS[Private PaaS service]
+    APP --> NAT[NAT Gateway or controlled firewall egress]
+    NAT --> OUT[Approved outbound destination]
+    ONPREM[On-premises] <-->|ExpressRoute or VPN Gateway + BGP| HUB[Hub VNet / Virtual WAN]
+    HUB --> SPOKE[Spoke VNet / workload subnet]
+    UDR[UDR route table] -. steers traffic .-> SPOKE
+```
+
+The exact path depends on whether the service is regional or global, and whether ingress or egress inspection is required. Verify DNS resolution for private endpoints, subnet delegation/endpoint requirements, NSG and route precedence, firewall path symmetry, and BGP propagation. A private endpoint is a private service interface; it does not by itself prove the client has authorization.
+
 **Practical comparison prompt:** “A service is deployed in two regions, uses private workloads, and must access object storage and an on-prem database. Compare AWS, Google Cloud, and Azure.” Structure the response this way:
 
 1. Place each region and failure domain; allocate non-overlapping CIDRs with growth room.

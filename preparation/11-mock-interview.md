@@ -13,6 +13,21 @@ Run a 60–75 minute session. Answer aloud without reading. Ask the interviewer 
 | 10 min | Leadership story | Own contribution, conflict/trade-off, outcome, learning |
 | 5–15 min | Specialist follow-up and candidate questions | Clear boundaries, thoughtful trade-offs, questions about role expectations |
 
+```mermaid
+flowchart LR
+    INTRO[5 min: role scope and evidence] --> DESIGN[20 min: clarify, draw, estimate]
+    DESIGN --> INJECT[Interviewer injects a failure or new constraint]
+    INJECT --> ADAPT[Update assumptions, data path, and recovery plan]
+    ADAPT --> OPS[15 min: diagnose with evidence and mitigate]
+    OPS --> SLO[10 min: define SLI/SLO and alert action]
+    SLO --> STORY[10 min: leadership story with measured outcome]
+    STORY --> SPECIALIST[5–15 min: specialist follow-ups]
+    SPECIALIST --> REVIEW[Score structure, correctness, trade-offs, evidence]
+    REVIEW --> RETRY[Repeat weakest answer without notes]
+```
+
+Treat the failure injection as a change to the design, not a separate trivia question. Update the diagram, state what becomes unavailable, name the data/recovery consequence, and test whether the original SLO still holds.
+
 ## Core prompts
 
 1. Design a highly available checkout path that handles a sudden traffic spike.

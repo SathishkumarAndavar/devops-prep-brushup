@@ -2,6 +2,29 @@
 
 These exercises use read-only inspection commands. Run Kubernetes commands only against a cluster you are authorized to inspect. Replace example names and endpoints with values from a lab environment; do not paste secrets or customer data into notes.
 
+## Common drill path
+
+```mermaid
+flowchart TD
+    SYMPTOM[State the user-visible symptom and scope] --> TIME[Set the time window; compare healthy and failing cases]
+    TIME --> CHANGE[Check deploy, config, certificate, quota, and provider events]
+    CHANGE --> LAYER{Choose the nearest failing layer}
+    LAYER -->|Host/process| HOST[CPU, memory, disk, sockets, process logs]
+    LAYER -->|Kubernetes| K8S[Events, scheduling, probes, endpoints, node capacity]
+    LAYER -->|Network/TLS| NET[DNS, route, policy, TCP, certificate, HTTP status]
+    LAYER -->|SLO/capacity| SRE[Good/bad events, burn, queue age, saturation]
+    HOST --> TEST[Form one testable hypothesis]
+    K8S --> TEST
+    NET --> TEST
+    SRE --> TEST
+    TEST --> ACT[Choose one bounded, reversible action]
+    ACT --> VERIFY[Verify customer SLI and dependency health]
+    VERIFY -->|Not recovered| LAYER
+    VERIFY -->|Recovered| RECORD[Record evidence, owner, and follow-up]
+```
+
+The command is a way to collect evidence, not a diagnosis by itself. Preserve timestamps and scope, redact credentials, and change one variable at a time so the before/after signal can confirm or reject the hypothesis.
+
 ## Drill 1: Linux process and resource triage
 
 **Scenario:** an API host has rising latency, high CPU, and intermittent timeouts.
