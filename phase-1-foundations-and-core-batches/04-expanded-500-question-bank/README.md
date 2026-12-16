@@ -100,7 +100,8 @@ https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/92
      resource.
      14. What are Linux permissions?
      Read, write and execute permissions for owner, group and others. They are represented
-     using modes such as 755 and [REDACTED PHONE]. What is umask?
+     using modes such as 755.
+     15. What is umask?
      A process setting that removes permission bits from default file/directory creation modes.
      16. What is a hard link?
      Another directory entry pointing to the same inode. It generally cannot cross filesystem

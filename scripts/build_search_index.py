@@ -15,12 +15,13 @@ GITHUB = "https://github.com/SathishkumarAndavar/devops-prep-brushup/blob/main/"
 MAX_CHARS = 4200
 OVERLAP = 450
 QUESTION_LINE = re.compile(r"^\s{0,10}(\d{1,3})[.)]\s+(.+?)\s*$")
+SECTION_QUESTION_LINE = re.compile(r"^\s{0,10}Questions\s+(\d{1,3})[–—-][^.]*\.\s+(.+?)\s*$", re.IGNORECASE)
 QUESTION_STARTERS = (
     "what ", "why ", "how ", "when ", "where ", "which ", "who ", "whom ",
     "whose ", "explain ", "describe ", "design ", "compare ", "discuss ",
     "walk through ", "calculate ", "troubleshoot ", "implement ", "choose ",
     "tell me ", "a ", "an ", "your ", "assume ", "given ", "consider ",
-    "suppose ", "you have ", "you are ", "a service ", "a system ",
+    "suppose ", "you have ", "you are ", "a service ", "a system ", "write ",
 )
 
 
@@ -152,8 +153,10 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
     candidates = []
     for index, line in enumerate(lines):
         match = QUESTION_LINE.match(line)
-        if not match:
+        section_match = SECTION_QUESTION_LINE.match(line)
+        if not match and not section_match:
             continue
+        match = match or section_match
         question = plain_text(match.group(2)).strip()
         lower = question.lower()
         if not line[:len(line) - len(line.lstrip())] and "?" not in question:
@@ -161,11 +164,14 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
         if "?" not in question and not lower.startswith(QUESTION_STARTERS):
             continue
         candidates.append((index, int(match.group(1)), question))
+        if relative.endswith("04-expanded-500-question-bank/README.md") and int(match.group(1)) == 500:
+            break
 
     entries: list[dict[str, object]] = []
     for candidate_index, (line_index, number, question) in enumerate(candidates):
         stop = candidates[candidate_index + 1][0] if candidate_index + 1 < len(candidates) else len(lines)
         raw_answer = "\n".join(lines[line_index:stop])
+        raw_answer = SECTION_QUESTION_LINE.sub(r"\2", raw_answer, count=1)
         content = plain_text(raw_answer)
         if not content:
             continue
