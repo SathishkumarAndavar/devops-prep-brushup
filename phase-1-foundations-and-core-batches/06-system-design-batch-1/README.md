@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 170-277. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Work through the [commerce system-design guide](../../preparation/03-system-design.md), then use the [capacity practice set](../../supplemental-practice/16-capacity-reliability-leadership/README.md) for sizing follow-ups.
+**Study companion:** Work through the [commerce system-design guide](../../read.html?path=preparation/03-system-design.md), then use the [capacity practice set](../../read.html?path=supplemental-practice/16-capacity-reliability-leadership/README.md) for sizing follow-ups.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
 
 ### E-commerce request architecture — supplied PDF page 3
 

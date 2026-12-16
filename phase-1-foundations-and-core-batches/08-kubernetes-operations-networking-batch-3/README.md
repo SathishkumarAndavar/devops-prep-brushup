@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 326-374. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Follow the [Kubernetes operations guide](../../preparation/04-kubernetes.md), the [network path guide](../../preparation/05-networking-security.md), and the [placement/storage/cache follow-ups](../../preparation/13-node-selection-storage-cache.md).
+**Study companion:** Follow the [Kubernetes operations guide](../../read.html?path=preparation/04-kubernetes.md), the [network path guide](../../read.html?path=preparation/05-networking-security.md), and the [placement/storage/cache follow-ups](../../read.html?path=preparation/13-node-selection-storage-cache.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md), the [editable supplemental flows](../../diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../read.html?path=preparation/13-node-selection-storage-cache.md).
 
 ### DNS and TLS request flow — supplied PDF page 9
 

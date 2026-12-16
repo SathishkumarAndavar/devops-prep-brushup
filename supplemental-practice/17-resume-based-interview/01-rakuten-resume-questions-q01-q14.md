@@ -170,7 +170,7 @@ Provide standard cluster lifecycle automation, identity and RBAC, network polici
 
 Measure adoption, deployment lead time, incident rate, platform availability, upgrade compliance, and developer effort. Platform success is not the number of clusters created; it is the reduction in cognitive load and operational risk for product teams.
 
-For deeper follow-up on GKE node placement, Autopilot hardware constraints, balanced scale-out, and PDBs versus PriorityClasses, see the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md).
+For deeper follow-up on GKE node placement, Autopilot hardware constraints, balanced scale-out, and PDBs versus PriorityClasses, see the [node selection, cloud storage, and cache guide](../../read.html?path=preparation/13-node-selection-storage-cache.md).
 
 ## Q14. How do you make GitOps reliable at scale?
 

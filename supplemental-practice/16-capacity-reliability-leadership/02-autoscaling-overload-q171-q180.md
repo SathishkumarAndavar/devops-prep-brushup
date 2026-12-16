@@ -127,7 +127,7 @@ flowchart LR
 
 For example, a zonal spread rule balances **Pods**, while a node-group autoscaler balances **compute capacity**. Both are needed for resilient scale-out; neither can create capacity when the zone is out of quota or the required instance type is unavailable. Verify Pod counts by zone, pending events, node-group sizes, subnet IP headroom, and per-zone capacity. For stateful EKS workloads using zonal EBS volumes, follow the EKS guidance for AZ-scoped node groups and balancing similar groups.
 
-For GKE Autopilot, node provisioning behavior depends on the Pod constraints and any ComputeClass priority/fallback rules. See the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md) for GKE `Pending` cases, GCS choices, AWS instance-type examples, and PDB vs. PriorityClass.
+For GKE Autopilot, node provisioning behavior depends on the Pod constraints and any ComputeClass priority/fallback rules. See the [node selection, cloud storage, and cache guide](../../read.html?path=preparation/13-node-selection-storage-cache.md) for GKE `Pending` cases, GCS choices, AWS instance-type examples, and PDB vs. PriorityClass.
 
 ## Q173. How do you troubleshoot Kubernetes memory pressure and OOMKilled containers?
 

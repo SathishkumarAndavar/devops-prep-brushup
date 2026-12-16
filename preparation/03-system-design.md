@@ -138,7 +138,7 @@ Where \(\lambda\) is requests/second, \(c\) is CPU-seconds/request, \(u\) is tar
 
 Draw the architecture, trace one successful checkout, then remove one dependency. Explain customer impact, safe response, idempotency, telemetry, and the recovery procedure. Finish with one trade-off you would validate using a load test or game day.
 
-Related material: [source diagrams](../source-materials/visuals/README.md), [original system design questions](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity study set](../supplemental-practice/16-capacity-reliability-leadership/README.md).
+Related material: [source diagrams](../read.html?path=source-materials/visuals/README.md), [original system design questions](../read.html?path=phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity study set](../read.html?path=supplemental-practice/16-capacity-reliability-leadership/README.md).
 
 ## Senior architect interview questions
 

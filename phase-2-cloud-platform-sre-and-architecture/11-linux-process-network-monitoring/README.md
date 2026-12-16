@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 479-518. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [observability/SRE guide](../../preparation/07-observability-sre.md) and [hands-on diagnosis drills](../../preparation/12-labs-and-runbooks.md) to practice evidence ordering.
+**Study companion:** Use the [observability/SRE guide](../../read.html?path=preparation/07-observability-sre.md) and [hands-on diagnosis drills](../../read.html?path=preparation/12-labs-and-runbooks.md) to practice evidence ordering.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
 
 ### DNS and TLS request flow — supplied PDF page 9
 

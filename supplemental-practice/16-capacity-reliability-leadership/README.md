@@ -4,10 +4,10 @@ This supplemental Q161–Q200 study set covers workload sizing, overload control
 
 ## Study sequence
 
-1. [Capacity engineering Q161–Q170](01-capacity-engineering-q161-q170.md): model demand, measure resource cost, find the saturation knee, and size for a failure domain.
-2. [Autoscaling and overload Q171–Q180](02-autoscaling-overload-q171-q180.md): make scaling responsive while bounding concurrency, retries, and dependency load; includes balanced scale-out discussion.
-3. [Multi-region and Principal leadership Q181–Q200](03-multiregion-principal-leadership-q181-q200.md): plan surviving regional capacity, failover, and cross-team reliability work.
-4. Review the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md) for GKE Autopilot, GCS buckets, EKS instance types, Redis/database consistency, and PDB vs. PriorityClass.
+1. [Capacity engineering Q161–Q170](../../read.html?path=supplemental-practice/16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md): model demand, measure resource cost, find the saturation knee, and size for a failure domain.
+2. [Autoscaling and overload Q171–Q180](../../read.html?path=supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md): make scaling responsive while bounding concurrency, retries, and dependency load; includes balanced scale-out discussion.
+3. [Multi-region and Principal leadership Q181–Q200](../../read.html?path=supplemental-practice/16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md): plan surviving regional capacity, failover, and cross-team reliability work.
+4. Review the [node selection, cloud storage, and cache guide](../../read.html?path=preparation/13-node-selection-storage-cache.md) for GKE Autopilot, GCS buckets, EKS instance types, Redis/database consistency, and PDB vs. PriorityClass.
 
 ## Capacity planning flow
 
@@ -64,7 +64,7 @@ flowchart TD
 
 **Discuss:** where writes are accepted, replication lag, failover authority, regional quota headroom, cache warm-up, and measured RTO/RPO. Treat the depicted provider choices as examples.
 
-For the request and incident flow that complements these capacity topics, see [production request path diagrams](../../diagrams/production-request-path.md). Browse all supplied source images in the [visual index](../../source-materials/visuals/README.md).
+For the request and incident flow that complements these capacity topics, see [production request path diagrams](../../read.html?path=diagrams/production-request-path.md). Browse all supplied source images in the [visual index](../../read.html?path=source-materials/visuals/README.md).
 
 <details>
 <summary>Quick self-check: what must be true before you call a cluster scale-out balanced?</summary>

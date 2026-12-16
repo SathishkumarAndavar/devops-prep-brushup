@@ -4,8 +4,8 @@ This folder contains a reconstructed 28-question practice set. Use the questions
 
 ## Practice sets
 
-1. [Questions Q1–Q14](01-rakuten-resume-questions-q01-q14.md): introduction, role fit, platform migration, SLOs, incidents, traffic growth, disaster recovery, Kubernetes platforms, and GitOps.
-2. [Questions Q15–Q28](02-rakuten-resume-questions-q15-q28.md): service mesh, configuration drift, release engineering, databases, AI, cost, leadership, and first-90-day planning.
+1. [Questions Q1–Q14](../../read.html?path=supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md): introduction, role fit, platform migration, SLOs, incidents, traffic growth, disaster recovery, Kubernetes platforms, and GitOps.
+2. [Questions Q15–Q28](../../read.html?path=supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md): service mesh, configuration drift, release engineering, databases, AI, cost, leadership, and first-90-day planning.
 
 ## A clear answer sequence
 
@@ -75,7 +75,7 @@ Use it to explain immutable artifacts, environment promotion, approval gates, ro
 
 Use it to discuss bounded tool permissions, human approval for risky actions, evidence quality, audit logs, and how to measure whether AI improves incident outcomes.
 
-The complete [source visual index](../../source-materials/visuals/README.md) includes page references and design review prompts. The [production request path, sequence, and incident flow](../../diagrams/production-request-path.md) provides an editable supplemental walkthrough.
+The complete [source visual index](../../read.html?path=source-materials/visuals/README.md) includes page references and design review prompts. The [production request path, sequence, and incident flow](../../read.html?path=diagrams/production-request-path.md) provides an editable supplemental walkthrough.
 
 <details>
 <summary>Quick self-check: how do you make a resume metric credible under follow-up?</summary>

@@ -289,6 +289,15 @@
       document.getElementById("browser-summary").textContent = `Browse all ${topics.length} topics and ${questions.length} question prompts`;
     }
 
+    function markdownReaderUrl(relativePath) {
+      const target = new URL(relativePath, location.href);
+      const siteRoot = new URL("../", location.href).pathname;
+      const reader = new URL("../read.html", location.href);
+      reader.searchParams.set("path", decodeURIComponent(target.pathname.slice(siteRoot.length)));
+      if (target.hash) reader.searchParams.set("anchor", decodeURIComponent(target.hash.slice(1)));
+      return reader.href;
+    }
+
     function renderBrowser() {
       const query = document.getElementById("question-search").value.trim().toLowerCase();
       const topicGrid = document.getElementById("topic-grid");
@@ -318,10 +327,10 @@
           document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
         });
         const guide = document.createElement("a");
-        guide.href = item.guide;
+        guide.href = markdownReaderUrl(item.guide);
         guide.textContent = "Study guide";
         const bank = document.createElement("a");
-        bank.href = item.bank;
+        bank.href = markdownReaderUrl(item.bank);
         bank.textContent = "Source questions";
         links.append(filter, guide, bank);
         card.append(heading, description, links);
@@ -383,7 +392,7 @@
       category.textContent = question.topic;
       const topicInfo = topics.find((item) => item.name === question.topic);
       const studyGuide = document.getElementById("study-guide-link");
-      studyGuide.href = topicInfo ? topicInfo.guide : "../preparation/README.md";
+      studyGuide.href = markdownReaderUrl(topicInfo ? topicInfo.guide : "../preparation/README.md");
       studyGuide.textContent = `Open ${question.topic} study guide →`;
       level.textContent = `${question.level} · 2 minutes`;
       const pool = activePool();

@@ -2,13 +2,13 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 705-713. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [curriculum map](../../preparation/README.md) to turn coverage gaps into a short, evidence-based review plan.
+**Study companion:** Use the [curriculum map](../../read.html?path=preparation/README.md) to turn coverage gaps into a short, evidence-based review plan.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
 
-> **Supplemental platform follow-up:** the [node selection, GKE Autopilot, GCS, EKS, Redis, and PDB guide](../../preparation/13-node-selection-storage-cache.md) adds practical explanations and interview Q&A. These additions do not change the historical question numbering below.
+> **Supplemental platform follow-up:** the [node selection, GKE Autopilot, GCS, EKS, Redis, and PDB guide](../../read.html?path=preparation/13-node-selection-storage-cache.md) adds practical explanations and interview Q&A. These additions do not change the historical question numbering below.
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
 
@@ -25,7 +25,7 @@ flowchart LR
     SUPP --> BOTH
 ```
 
-The [supplemental practice index](../../supplemental-practice/README.md) contains the reconstructed capacity and resume sets. Historical question numbering remains unchanged.
+The [supplemental practice index](../../read.html?path=supplemental-practice/README.md) contains the reconstructed capacity and resume sets. Historical question numbering remains unchanged.
 
 
 ## Original PDF page 705

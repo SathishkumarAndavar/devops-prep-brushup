@@ -67,7 +67,8 @@
     .subtopic h3 { margin:0; font-size:.95rem; }
     .subtopic p { margin:5px 0 10px; color:var(--muted); font-size:.83rem; }
     .subtopic-links { display:flex; flex-wrap:wrap; gap:10px; font-size:.82rem; }
-    .subtopic-links a { font-weight:750; }
+    .subtopic-links a { display:inline-flex; align-items:center; min-height:30px; padding:4px 9px; border:1px solid var(--line); border-radius:8px; background:var(--surface); font-weight:750; line-height:1.25; text-decoration:none; }
+    .subtopic-links a:hover { border-color:var(--mint); background:var(--raised); }
     .no-results { padding:24px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); text-align:center; }
     .quick-start { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
     .quick-card { padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
@@ -348,6 +349,22 @@
       empty.hidden = visible !== 0 || currentResultCount > 0;
       searchRepository(query);
     });
+
+    function routeMarkdownLinks(root = document) {
+      root.querySelectorAll('a[href$=".md"], a[href*=".md#"]').forEach((link) => {
+        const target = new URL(link.href, location.href);
+        if (target.origin !== location.origin || !target.pathname.toLowerCase().endsWith(".md")) return;
+        const siteRoot = new URL(".", location.href).pathname;
+        const reader = new URL("read.html", location.href);
+        reader.searchParams.set("path", decodeURIComponent(target.pathname.slice(siteRoot.length)));
+        if (target.hash) reader.searchParams.set("anchor", decodeURIComponent(target.hash.slice(1)));
+        link.href = reader.href;
+      });
+    }
+    routeMarkdownLinks();
+    new MutationObserver((mutations) => mutations.forEach((mutation) => mutation.addedNodes.forEach((node) => {
+      if (node.nodeType === Node.ELEMENT_NODE) routeMarkdownLinks(node);
+    }))).observe(document.getElementById("search-results"), { childList: true, subtree: true });
   </script>
 </body>
 </html>

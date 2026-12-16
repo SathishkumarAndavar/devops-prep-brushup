@@ -4,16 +4,16 @@ This repository is organized for preparation first and source lookup second. The
 
 ## Start here
 
-1. Choose a time budget in the [study plan](preparation/01-study-plan.md).
-2. Review the [answer frameworks](preparation/02-answer-frameworks.md).
-3. Work through the [system design guide](preparation/03-system-design.md) and [Kubernetes guide](preparation/04-kubernetes.md).
-4. Use the [Cloud platform and networking dashboard](preparation/14-cloud-platforms-and-networking.md) to compare AWS, Google Cloud, and Azure, then study [DNS, TLS, security, and load balancing](preparation/05-networking-security.md).
-5. Continue with [CI/CD/GitOps](preparation/06-cicd-gitops.md), [observability/SRE](preparation/07-observability-sre.md), and [data/DR](preparation/08-data-dr.md).
-6. Review [capacity and leadership](preparation/09-capacity-leadership.md), [specialist topics](preparation/10-specializations.md), and the [mock interview](preparation/11-mock-interview.md).
-7. Practice with [hands-on drills and runbooks](preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
-8. Run the [interactive interview drill](practice-tools/README.md) for timed scenario practice and local self-review.
+1. Choose a time budget in the [study plan](read.html?path=preparation/01-study-plan.md).
+2. Review the [answer frameworks](read.html?path=preparation/02-answer-frameworks.md).
+3. Work through the [system design guide](read.html?path=preparation/03-system-design.md) and [Kubernetes guide](read.html?path=preparation/04-kubernetes.md).
+4. Use the [Cloud platform and networking dashboard](read.html?path=preparation/14-cloud-platforms-and-networking.md) to compare AWS, Google Cloud, and Azure, then study [DNS, TLS, security, and load balancing](read.html?path=preparation/05-networking-security.md).
+5. Continue with [CI/CD/GitOps](read.html?path=preparation/06-cicd-gitops.md), [observability/SRE](read.html?path=preparation/07-observability-sre.md), and [data/DR](read.html?path=preparation/08-data-dr.md).
+6. Review [capacity and leadership](read.html?path=preparation/09-capacity-leadership.md), [specialist topics](read.html?path=preparation/10-specializations.md), and the [mock interview](read.html?path=preparation/11-mock-interview.md).
+7. Practice with [hands-on drills and runbooks](read.html?path=preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
+8. Run the [interactive interview drill](read.html?path=practice-tools/README.md) for timed scenario practice and local self-review.
 
-See the [curriculum map](preparation/README.md) for the full route.
+See the [curriculum map](read.html?path=preparation/README.md) for the full route.
 
 ## Open the site with GitHub Pages
 
@@ -22,7 +22,7 @@ This repository now has a static [homepage](index.html) that links to the intera
 - [Preparation homepage](https://sathishkumarandavar.github.io/devops-prep-brushup/)
 - [Direct interview drill](https://sathishkumarandavar.github.io/devops-prep-brushup/practice-tools/interview-drill.html)
 
-The site reflects files pushed to `main`; local uncommitted changes will not appear there. The dashboard downloads its roughly 5 MB search index only after you enter a query. Click a question result to open a focused answer page with its matched study-guide section and diagram; the full guide and original source are linked there. Rebuild the index after Markdown changes with [`scripts/build_search_index.py`](scripts/README.md). The drill itself is self-contained and stores scores in the visitor's browser.
+The site reflects files pushed to `main`; local uncommitted changes will not appear there. The dashboard downloads its roughly 5 MB search index only after you enter a query. Click a question result to open a focused answer page with its matched study-guide section and diagram; the full guide and original source are linked there. Rebuild the index after Markdown changes with [`scripts/build_search_index.py`](read.html?path=scripts/README.md). The drill itself is self-contained and stores scores in the visitor's browser.
 
 ```mermaid
 flowchart LR
@@ -38,14 +38,14 @@ flowchart LR
 
 The source-preserving question sets are grouped by their original phases. Their numbering and ordering remain unchanged.
 
-1. [Phase 1 — Foundations and core interview batches](phase-1-foundations-and-core-batches/README.md)
-2. [Phase 2 — Cloud, platform, SRE and architecture](phase-2-cloud-platform-sre-and-architecture/README.md)
-3. [Phase 3 — Advanced specializations and resume-based interview](phase-3-advanced-specializations-and-resume/README.md)
-4. [Supplemental practice sets](supplemental-practice/README.md): capacity/reliability and resume-based Q&A
+1. [Phase 1 — Foundations and core interview batches](read.html?path=phase-1-foundations-and-core-batches/README.md)
+2. [Phase 2 — Cloud, platform, SRE and architecture](read.html?path=phase-2-cloud-platform-sre-and-architecture/README.md)
+3. [Phase 3 — Advanced specializations and resume-based interview](read.html?path=phase-3-advanced-specializations-and-resume/README.md)
+4. [Supplemental practice sets](read.html?path=supplemental-practice/README.md): capacity/reliability and resume-based Q&A
 
 ## Diagrams and page visuals
 
-The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](diagrams/README.md) links the source image library, supplemental system flows, and detailed visuals for every curated preparation topic.
+The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](read.html?path=diagrams/README.md) links the source image library, supplemental system flows, and detailed visuals for every curated preparation topic.
 
 ## Source integrity
 
@@ -70,11 +70,11 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 
 ## Repository references
 
-- [Phase map and source coverage](source-archive/README.md)
-- [Progress tracker](PROGRESS.md)
-- [Source inventory](SOURCE_INVENTORY.md)
-- [Architecture and flow diagrams](diagrams/README.md)
-- [Preparation curriculum](preparation/README.md)
+- [Phase map and source coverage](read.html?path=source-archive/README.md)
+- [Progress tracker](read.html?path=PROGRESS.md)
+- [Source inventory](read.html?path=SOURCE_INVENTORY.md)
+- [Architecture and flow diagrams](read.html?path=diagrams/README.md)
+- [Preparation curriculum](read.html?path=preparation/README.md)
 
 ## Disclaimer
 

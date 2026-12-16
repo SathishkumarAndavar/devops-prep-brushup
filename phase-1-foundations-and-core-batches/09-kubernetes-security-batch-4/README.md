@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 375-428. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [networking and security guide](../../preparation/05-networking-security.md) to turn the source prompts into identity, boundary, and evidence-based answers.
+**Study companion:** Use the [networking and security guide](../../read.html?path=preparation/05-networking-security.md) to turn the source prompts into identity, boundary, and evidence-based answers.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
 
 ### KMS envelope encryption — supplied PDF page 40
 

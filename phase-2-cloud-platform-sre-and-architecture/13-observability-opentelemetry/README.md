@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 566-609. Original numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Start with the [observability and SRE guide](../../preparation/07-observability-sre.md), then test the response path with the [runbook drills](../../preparation/12-labs-and-runbooks.md).
+**Study companion:** Start with the [observability and SRE guide](../../read.html?path=preparation/07-observability-sre.md), then test the response path with the [runbook drills](../../read.html?path=preparation/12-labs-and-runbooks.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
 
 ### Centralized observability — supplied PDF page 3
 

@@ -26,4 +26,4 @@ flowchart LR
     NEXT --> PROMPT
 ```
 
-The prompt set is a starting collection, not an exhaustive question bank. Use the linked [curated preparation guides](../preparation/README.md) and [supplemental question sets](../supplemental-practice/README.md) for deeper study.
+The prompt set is a starting collection, not an exhaustive question bank. Use the linked [curated preparation guides](../read.html?path=preparation/README.md) and [supplemental question sets](../read.html?path=supplemental-practice/README.md) for deeper study.

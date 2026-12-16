@@ -262,7 +262,7 @@ The distinction is sustained organizational leverage, not title, meeting count, 
 
 ## Batch 16 reconstructed coverage
 
-This file completes the reconstructed Q161–Q200 sequence in this repository. It does **not** certify that the historical Batch 16 source has been recovered verbatim. See [SOURCE_INVENTORY.md](../../SOURCE_INVENTORY.md).
+This file completes the reconstructed Q161–Q200 sequence in this repository. It does **not** certify that the historical Batch 16 source has been recovered verbatim. See [SOURCE_INVENTORY.md](../../read.html?path=SOURCE_INVENTORY.md).
 
 ## Quick self-check
 

@@ -40,7 +40,7 @@ sequenceDiagram
 
 The control plane distributes configuration and certificates; Envoy proxies carry the request data path. Retries at both the application and mesh layers multiply load, so assign one retry owner, propagate an end-to-end deadline, and retry only operations that are safe to repeat.
 
-Reference: [Istio and Envoy bank](../phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md), [source mesh diagram](../source-materials/visuals/istio-service-mesh-p08.jpg).
+Reference: [Istio and Envoy bank](../read.html?path=phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md), [source mesh diagram](../source-materials/visuals/istio-service-mesh-p08.jpg).
 
 ## Cassandra and distributed databases
 
@@ -68,7 +68,7 @@ flowchart LR
 
 Read and write consistency levels determine how many replicas must respond; replication factor alone does not define the client guarantee. A hot partition remains a key-distribution problem even when average cluster CPU is low. Include replica placement, hinted handoff/repair behavior supported by the chosen version, and what clients observe on timeout.
 
-Reference: [Cassandra bank](../phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md), [distributed data/DR guide](08-data-dr.md).
+Reference: [Cassandra bank](../read.html?path=phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md), [distributed data/DR guide](../read.html?path=preparation/08-data-dr.md).
 
 ## Java/Kotlin/JVM operations
 
@@ -90,7 +90,7 @@ flowchart LR
 
 The container limit covers heap plus native memory, thread stacks, direct buffers, metaspace, and runtime overhead. A bigger heap can reduce collection frequency while making full-heap pauses and container OOM risk worse; tune against allocation rate, live set, pause targets, and the actual memory limit.
 
-Reference: [Java/Kotlin/JVM bank](../phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md), [Linux/process bank](../phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md).
+Reference: [Java/Kotlin/JVM bank](../read.html?path=phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md), [Linux/process bank](../read.html?path=phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md).
 
 ## Ansible and private/hybrid cloud
 
@@ -112,7 +112,7 @@ flowchart LR
 
 Check mode is not a universal prediction of every module's behavior. Keep credentials in a secret manager, limit privilege escalation, and define how disconnected hosts receive trusted packages and how partial rollout is resumed safely.
 
-Reference: [Ansible/private cloud bank](../phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md).
+Reference: [Ansible/private cloud bank](../read.html?path=phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md).
 
 ## Ansible collections, variables, and task-to-task data flow
 
@@ -270,15 +270,15 @@ flowchart LR
 
 Separate model inference from action execution. Establish evaluation data, quality thresholds, timeout behavior, fallback, data-retention rules, and a kill switch before giving an agent tools. Treat generated explanations as untrusted until checked against live evidence.
 
-Reference: [AI/LLM/AIOps bank](../phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md), [LLM inference diagram](../source-materials/visuals/llm-inference-pipeline-p15.jpg), [AIOps diagram](../source-materials/visuals/aiops-architecture-p82.jpg).
+Reference: [AI/LLM/AIOps bank](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md), [LLM inference diagram](../source-materials/visuals/llm-inference-pipeline-p15.jpg), [AIOps diagram](../source-materials/visuals/aiops-architecture-p82.jpg).
 
 ## Cloud providers and IaC
 
 Translate the design into provider-neutral concepts first: identity, network boundaries, routing, managed Kubernetes, load balancing, DNS, encryption, and quotas. Then name the AWS/GCP/Azure service only when it changes the design. For Terraform, explain state ownership, locking, module boundaries, plan review, drift, secret separation, and safe resource replacement.
 
-Reference: [Terraform/AWS/GCP bank](../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [source visual index](../source-materials/visuals/README.md).
+Reference: [Terraform/AWS/GCP bank](../read.html?path=phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [source visual index](../read.html?path=source-materials/visuals/README.md).
 
-For provider-specific network diagrams and an AWS/GCP/Azure service comparison, use the [cloud platform and networking guide](14-cloud-platforms-and-networking.md).
+For provider-specific network diagrams and an AWS/GCP/Azure service comparison, use the [cloud platform and networking guide](../read.html?path=preparation/14-cloud-platforms-and-networking.md).
 
 ## Specialist architect interviewer questions
 

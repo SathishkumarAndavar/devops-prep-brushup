@@ -81,7 +81,10 @@
       document.getElementById("question").textContent = entry.question;
       document.getElementById("answer").textContent = matched.map((item) => item.content).join("\n\n");
       const actions = document.getElementById("actions");
-      [[entry.guide_url,"Open full topic guide","button primary"],[entry.source_url,"Open original question","button"]].forEach(([href,label,classes]) => {
+      const readerUrl = new URL("read.html", location.href);
+      readerUrl.searchParams.set("path", entry.guide_path);
+      readerUrl.searchParams.set("anchor", entry.guide_anchor);
+      [[readerUrl.href,"Open full topic guide","button primary"],[entry.source_url,"Open original question","button"]].forEach(([href,label,classes]) => {
         const a = document.createElement("a"); a.href = href; a.className = classes; a.textContent = label; a.rel = "noopener"; actions.append(a);
       });
       const guideResponse = await fetch(entry.guide_path);

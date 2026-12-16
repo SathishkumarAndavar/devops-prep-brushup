@@ -74,7 +74,7 @@ A useful SLO package includes:
 5. Fast and slow alert burn thresholds.
 6. The owner responsible for review and change decisions.
 
-Related: [observability questions](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE questions](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [source diagrams](../source-materials/visuals/README.md).
+Related: [observability questions](../read.html?path=phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE questions](../read.html?path=phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [source diagrams](../read.html?path=source-materials/visuals/README.md).
 
 ## Senior SRE interviewer questions
 

@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 101-104. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Follow the [curated preparation route](../../preparation/README.md) to connect these resources to focused study and practice.
+**Study companion:** Follow the [curated preparation route](../../read.html?path=preparation/README.md) to connect these resources to focused study and practice.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
 
@@ -24,7 +24,7 @@ flowchart LR
     PRACTICE --> GAP[Record one gap and revisit]
 ```
 
-Use historical material for interview scope, curated notes for a readable explanation, and official documentation when a provider detail can change. The [preparation curriculum](../../preparation/README.md) is the guided route through those sources.
+Use historical material for interview scope, curated notes for a readable explanation, and official documentation when a provider detail can change. The [preparation curriculum](../../read.html?path=preparation/README.md) is the guided route through those sources.
 
 
 ## Original PDF page 101

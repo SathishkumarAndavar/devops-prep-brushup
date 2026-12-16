@@ -1,6 +1,6 @@
 # Open-source platform engineering: tools, trust, and operating trade-offs
 
-Use this as a map of common open-source building blocks, not a list to memorize. Tool names change; the durable interview signal is whether you can explain ownership, APIs, failure modes, security boundaries, and the operational cost of each layer. Existing guides remain the deep dives for [system design](03-system-design.md), [Kubernetes](04-kubernetes.md), [security](05-networking-security.md), [delivery](06-cicd-gitops.md), and [observability](07-observability-sre.md).
+Use this as a map of common open-source building blocks, not a list to memorize. Tool names change; the durable interview signal is whether you can explain ownership, APIs, failure modes, security boundaries, and the operational cost of each layer. Existing guides remain the deep dives for [system design](../read.html?path=preparation/03-system-design.md), [Kubernetes](../read.html?path=preparation/04-kubernetes.md), [security](../read.html?path=preparation/05-networking-security.md), [delivery](../read.html?path=preparation/06-cicd-gitops.md), and [observability](../read.html?path=preparation/07-observability-sre.md).
 
 ## Open-source platform map
 
