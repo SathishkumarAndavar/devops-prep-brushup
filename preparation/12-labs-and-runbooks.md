@@ -1,0 +1,83 @@
+# Hands-on drills and runbook templates
+
+These exercises use read-only inspection commands. Run Kubernetes commands only against a cluster you are authorized to inspect. Replace example names and endpoints with values from a lab environment; do not paste secrets or customer data into notes.
+
+## Drill 1: Linux process and resource triage
+
+**Scenario:** an API host has rising latency, high CPU, and intermittent timeouts.
+
+```bash
+uptime
+top
+ps -eo pid,ppid,stat,%cpu,%mem,cmd --sort=-%cpu | head -20
+free -h
+vmstat 1 5
+ss -s
+journalctl -p warning --since "30 minutes ago"
+```
+
+**Explain:** whether CPU is busy or waiting, whether memory pressure or swap is present, which process/thread dominates, whether sockets or retransmits suggest network pressure, and which timestamped logs support the hypothesis. Do not infer a memory leak from one snapshot.
+
+## Drill 2: Kubernetes rollout diagnosis
+
+**Scenario:** a Deployment has available replicas below its desired count.
+
+```bash
+kubectl rollout status deployment/<name> --timeout=30s
+kubectl describe deployment/<name>
+kubectl get pods -o wide
+kubectl get events --sort-by=.lastTimestamp
+kubectl describe pod/<pod-name>
+kubectl logs pod/<pod-name> --all-containers
+kubectl logs pod/<pod-name> --all-containers --previous
+kubectl get endpointslices
+```
+
+**Explain:** separate admission/image errors, scheduling constraints, startup failure, readiness failure, and service routing. State what evidence would justify a rollback and how you would verify recovery from the user's perspective.
+
+## Drill 3: DNS, TLS, and HTTP path
+
+**Scenario:** one region cannot reach an HTTPS endpoint.
+
+```bash
+dig +short <hostname>
+curl -v --connect-timeout 5 https://<hostname>/health
+openssl s_client -connect <hostname>:443 -servername <hostname> -showcerts
+```
+
+**Explain:** compare resolver answers with a known-good region, identify connection versus certificate versus HTTP failure, inspect certificate subject/chain/expiry, and continue through load balancer, gateway, service endpoints, and application logs. Redact tokens and private host details from shared output.
+
+## Drill 4: SLO and error-budget calculation
+
+Use a request-based success target of 99.9% for a sample of 1,000,000 eligible requests.
+
+1. Calculate the unsuccessful request budget: 0.1% × 1,000,000 = 1,000.
+2. Decide which status codes and request classes count as eligible.
+3. Compare the observed error rate and burn rate over fast and slow windows.
+4. Explain whether a release should proceed, pause, or use a smaller canary.
+
+The exercise is only meaningful when the SLI boundary, time window, and exclusions are explicit.
+
+## Drill 5: Capacity and queue behavior
+
+For a consumer group, write down arrival rate, processing rate per replica, partition count, oldest-message age, and downstream request budget. Estimate replicas, then explain why scaling beyond useful partitions or dependency capacity might make the incident worse. Use the [capacity Q171–Q180 set](../16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md) for a worked discussion.
+
+## Incident runbook template
+
+```text
+Service / incident ID:
+Incident lead / technical lead / communications:
+Start time and current status:
+Customer impact and affected scope:
+SLI/SLO signal and dashboard:
+Recent changes or provider events:
+Current evidence (timestamped):
+Working hypothesis and how it will be tested:
+Mitigation, expected effect, and rollback:
+Verification signal and observation period:
+Next update time and audience:
+Resolution time:
+Follow-up action, owner, due date:
+```
+
+Use the runbook to communicate facts and next actions. Keep hypotheses clearly labelled until evidence supports them. For a full incident flow, see [observability and SRE](07-observability-sre.md) and the [production incident diagram](../diagrams/production-request-path.md).

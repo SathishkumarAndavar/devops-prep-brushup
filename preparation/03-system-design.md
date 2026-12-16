@@ -1,0 +1,110 @@
+# System design: high-availability commerce platform
+
+This is a **supplemental reference design**, not a claim about Rakuten's internal architecture. Start with assumptions and let the interviewer change them.
+
+## 1. Requirements to clarify
+
+- Critical journeys: browse, search, cart, checkout, payment, order status.
+- Traffic: average and peak requests/second, burst duration, read/write mix, geographic spread.
+- Service objectives: user-facing latency percentiles, availability target, and maintenance constraints.
+- Correctness: inventory reservation, duplicate checkout prevention, payment status, order history.
+- Recovery: supported zone/region failures, RTO, RPO, backup restore expectations.
+- Constraints: cloud provider, existing data stores, compliance, budget, team operating model.
+
+## 2. Reference architecture
+
+```mermaid
+flowchart LR
+    U[Web / mobile clients] --> DNS[Global DNS or traffic manager]
+    DNS --> EDGE[CDN and WAF]
+    EDGE --> GLB[Regional load balancer]
+    GLB --> GW[API gateway / ingress]
+    GW --> WEB[Stateless API services]
+    WEB --> CACHE[(Catalog / session cache)]
+    WEB --> CART[(Cart and order database)]
+    WEB --> INV[Inventory reservation service]
+    WEB --> PAY[Payment adapter]
+    WEB --> OUTBOX[(Transactional outbox)]
+    OUTBOX --> BUS[Event broker]
+    BUS --> WORK[Async workers]
+    WORK --> SEARCH[(Search index)]
+    WORK --> NOTIFY[Notifications]
+    WEB -. traces, metrics, logs .-> OTEL[Telemetry collector]
+    GW -. access signals .-> OTEL
+    OTEL --> OBS[Observability platform]
+```
+
+The synchronous path returns a bounded result to the customer. The outbox and event broker move non-critical follow-up work outside the request while preserving an event record with the database transaction.
+
+## 3. Checkout sequence
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant G as Gateway
+    participant O as Order API
+    participant I as Inventory
+    participant P as Payment provider
+    participant DB as Order database
+    participant R as Outbox relay
+    participant Q as Event broker
+
+    C->>G: Checkout + idempotency key
+    G->>O: Authenticated request with deadline
+    O->>DB: Check key / existing order
+    DB-->>O: No prior result
+    O->>I: Reserve items (bounded deadline)
+    I-->>O: Reservation ID or unavailable
+    O->>P: Authorize payment (idempotent provider key)
+    P-->>O: Authorized / declined / unknown
+    alt Authorized
+        O->>DB: Commit order, payment state, and outbox event
+        DB-->>O: Commit
+        O-->>G: Order accepted with stable order ID
+        G-->>C: Response
+        R->>DB: Read and claim pending outbox event
+        DB-->>R: Event payload and ID
+        R->>Q: Publish event
+        Q-->>R: Acknowledge publication
+        R->>DB: Mark event published
+    else Declined or known failure
+        O->>I: Release reservation
+        O-->>G: Controlled failure
+        G-->>C: Retry-safe response
+    else Payment outcome unknown
+        O->>DB: Store pending reconciliation state
+        O-->>G: Pending result with order reference
+        G-->>C: Do not submit a duplicate payment
+    end
+```
+
+The diagram is illustrative: real payment workflows depend on provider semantics. Do not claim a distributed transaction spans the order database and payment provider. Use idempotency, explicit states, reconciliation, and compensation for partial failure.
+
+## 4. Important design decisions
+
+| Concern | Starting point | Failure to prevent |
+|---|---|---|
+| Duplicate requests | Stable idempotency key and stored outcome | Duplicate orders or charges after client retries |
+| Inventory | Time-bounded reservation with explicit release/expiry | Overselling or permanently held stock |
+| Database | Authoritative order state with transactional outbox | State committed without an event, or event without state |
+| Events | At-least-once delivery with idempotent consumers | Duplicate side effects and unbounded retries |
+| Cache | Cache-aside for suitable reads with bounded TTL | Stale price/availability or cache stampede |
+| Backpressure | Queue limits, concurrency bounds, admission control | Overload propagated into databases and providers |
+| Multi-region | Choose write ownership and failover rules per data domain | Split-brain, stale reads, or ambiguous writes |
+
+## 5. Capacity model
+
+For a CPU-bound service, a first estimate is:
+
+\[
+N = \left\lceil \frac{\lambda \cdot c}{u \cdot r} \right\rceil
+\]
+
+Where \(\lambda\) is requests/second, \(c\) is CPU-seconds/request, \(u\) is target utilization, and \(r\) is cores/replica. This is only a starting estimate; validate memory, connections, queueing, network, database capacity, startup time, and failure headroom with representative load tests.
+
+## 6. Interview walkthrough
+
+Draw the architecture, trace one successful checkout, then remove one dependency. Explain customer impact, safe response, idempotency, telemetry, and the recovery procedure. Finish with one trade-off you would validate using a load test or game day.
+
+Related material: [source diagrams](../source-materials/visuals/README.md), [original system design questions](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity study set](../16-capacity-reliability-leadership/README.md).

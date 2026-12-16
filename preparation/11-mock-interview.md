@@ -1,0 +1,30 @@
+# Mock interview plan
+
+Run a 60–75 minute session. Answer aloud without reading. Ask the interviewer to challenge one assumption and introduce one failure during the design.
+
+## Suggested agenda
+
+| Time | Exercise | What to demonstrate |
+|---:|---|---|
+| 5 min | Role and experience introduction | Concise scope, strongest relevant outcomes, motivation |
+| 20 min | Design a high-volume commerce service | Requirements, diagram, capacity, data correctness, failure handling |
+| 15 min | Kubernetes or network incident | Ordered diagnosis, evidence, mitigation, user-facing verification |
+| 10 min | SLO and observability | Correct SLIs, alert behavior, error budget decision |
+| 10 min | Leadership story | Own contribution, conflict/trade-off, outcome, learning |
+| 5–15 min | Specialist follow-up and candidate questions | Clear boundaries, thoughtful trade-offs, questions about role expectations |
+
+## Core prompts
+
+1. Design a highly available checkout path that handles a sudden traffic spike.
+2. A Kubernetes deployment is stuck and p99 latency rises. What do you check first?
+3. DNS resolves and TLS succeeds, but requests return 503. Trace the likely failing layers.
+4. A database replica is lagging during regional failover. What can customers observe?
+5. An error-budget policy conflicts with a release deadline. How do you lead the decision?
+6. A shared platform standard is unpopular with application teams. How do you improve adoption?
+7. How would an AI incident assistant be prevented from taking unsafe action?
+
+## Self-review rubric
+
+Score 1–4 for each: structure, technical correctness, failure analysis, trade-offs, evidence, and communication. A 4 means the answer is clear, specific, and handles follow-up questions. For every score below 3, write one concrete revision and repeat the answer once.
+
+End the mock by redrawing the main architecture from memory and stating three assumptions that would need validation in a real design review.

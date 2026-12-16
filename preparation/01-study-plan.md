@@ -1,0 +1,51 @@
+# Study plans
+
+Choose the plan that matches your available preparation time. Spend most of the time explaining and drawing from memory; rereading alone gives weak evidence of readiness.
+
+## Six focused hours
+
+The supplied interview plan prioritizes system design, Kubernetes, cloud networking, SRE, AI, leadership, and a final review. Use this schedule as a starting point:
+
+| Time | Focus | Deliverable |
+|---:|---|---|
+| 90 min | [System design](03-system-design.md) | Draw one high-availability commerce platform; defend bottlenecks and failure behavior |
+| 75 min | [Kubernetes](04-kubernetes.md) | Explain `kubectl apply` to a ready endpoint and diagnose one failed rollout |
+| 60 min | [Networking and security](05-networking-security.md) | Trace DNS, TLS, load balancing, ingress, service, and Pod |
+| 45 min | [SRE and observability](07-observability-sre.md) | Define one SLI/SLO; walk an incident from detection to verification |
+| 35 min | [Specialist topics](10-specializations.md) | Practice one answer each for AI/LLM, service mesh, and data systems |
+| 35 min | [Leadership and resume](09-capacity-leadership.md) | Prepare two evidence-backed leadership stories and review metrics |
+| 20 min | Final retrieval | Draw the architecture and list the first five signals you would inspect |
+
+## Four-hour compressed plan
+
+| Time | Focus |
+|---:|---|
+| 60 min | System design: requirements, architecture, load/failure trade-offs |
+| 55 min | Kubernetes lifecycle, networking, scheduling, and troubleshooting |
+| 40 min | DNS/TLS/cloud network and security boundaries |
+| 35 min | SLOs, telemetry, and incident response |
+| 25 min | CI/CD/GitOps and safe rollout |
+| 25 min | Resume stories, metrics, and leadership |
+| 20 min | One mock question and final diagram redraw |
+
+## Eighteen-hour window, six hours of study
+
+Do not turn the full window into continuous study. Split the six focused hours into three blocks of about two hours, with food, sleep, and a short reset between blocks.
+
+1. **Block A:** system design and Kubernetes. Finish with one spoken design answer and one Pod lifecycle explanation.
+2. **Block B:** cloud/networking, CI/CD, and observability. Finish with one request trace and one incident walkthrough.
+3. **Block C:** data/DR, capacity, specialist topics, and resume stories. Finish with a 45-minute mock interview and a short list of weak areas.
+
+## Readiness check
+
+Score each item from 0 (cannot explain) to 2 (clear, accurate, and supported by an example). Revisit any item scored 0.
+
+| Skill | Evidence of readiness |
+|---|---|
+| Design | States requirements and assumptions before drawing components |
+| Failure analysis | Explains what fails, what users see, and how service recovers |
+| Kubernetes | Describes control loops and uses events, metrics, and logs in a sensible order |
+| Reliability | Connects SLOs to customer journeys and prioritizes mitigation during impact |
+| Trade-offs | Names cost, complexity, consistency, and operational ownership |
+| Leadership | Gives a specific example, own contribution, evidence, and learning |
+| Communication | Answers directly, then adds depth when asked |
