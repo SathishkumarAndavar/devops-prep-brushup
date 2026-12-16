@@ -14,6 +14,7 @@ Each guide ends with a short **Quick self-check**. Answer it aloud before expand
 6. Use [specialist topic notes](10-specializations.md) and the [mock interview plan](11-mock-interview.md) to close gaps.
 7. Run the [hands-on drills and runbooks](12-labs-and-runbooks.md), then repeat the mock with a new failure scenario.
 8. Use the [node selection, cloud storage, and cache guide](13-node-selection-storage-cache.md) for GKE Autopilot hardware fallbacks, AWS EKS instance types, GCS buckets, Redis/database consistency, and PDB vs. PriorityClass.
+9. Use the [interactive interview drill](../practice-tools/README.md) to practice scenarios aloud, reveal follow-up cues, and track self-scores locally.
 
 ## Curriculum map
 

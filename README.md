@@ -10,6 +10,7 @@ This repository is organized for preparation first and source lookup second. The
 4. Continue with [networking/security](preparation/05-networking-security.md), [CI/CD/GitOps](preparation/06-cicd-gitops.md), [observability/SRE](preparation/07-observability-sre.md), and [data/DR](preparation/08-data-dr.md).
 5. Review [capacity and leadership](preparation/09-capacity-leadership.md), [specialist topics](preparation/10-specializations.md), and the [mock interview](preparation/11-mock-interview.md).
 6. Practice with [hands-on drills and runbooks](preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
+7. Run the [interactive interview drill](practice-tools/README.md) for timed scenario practice and local self-review.
 
 See the [curriculum map](preparation/README.md) for the full route.
 
@@ -52,6 +53,7 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 | `preparation/` | Curated study path, explanations, drills, and mock interview plan |
 | `phase-1-foundations-and-core-batches/`, `phase-2-cloud-platform-sre-and-architecture/`, `phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
 | `supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
+| `practice-tools/` | Offline interactive scenario drill and practice instructions |
 | `diagrams/` | Editable supplemental architecture and incident-flow diagrams |
 | `source-materials/` | Supplied PDF and extracted visual references |
 | `source-archive/` | Page-ordered source extracts and audit trail |
