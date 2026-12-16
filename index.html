@@ -237,7 +237,7 @@
           return response.json();
         }).then((entries) => entries.map((entry) => ({
           ...entry,
-          searchable: `${entry.title} ${entry.section} ${entry.content}`.toLowerCase()
+          searchable: `${entry.question || ""} ${entry.title} ${entry.section} ${entry.content}`.toLowerCase()
         })));
       }
       return indexPromise;
@@ -250,8 +250,10 @@
         const item = document.createElement("li");
         item.className = "search-result";
         const link = document.createElement("a");
-        link.href = entry.url;
-        link.textContent = `${entry.title} · ${entry.section}`;
+        link.href = entry.guide_url || entry.url;
+        link.textContent = entry.kind === "question"
+          ? `${entry.question}${entry.part ? ` (${entry.part})` : ""}`
+          : `${entry.title} · ${entry.section}`;
         const paragraph = document.createElement("p");
         const lowered = entry.content.toLowerCase();
         const firstMatch = query.split(/\s+/).map((term) => lowered.indexOf(term)).filter((position) => position >= 0).sort((a, b) => a - b)[0] ?? 0;
@@ -259,7 +261,14 @@
         const end = Math.min(entry.content.length, start + 260);
         paragraph.textContent = `${start ? "…" : ""}${entry.content.slice(start, end).replace(/\s+/g, " ")}${end < entry.content.length ? "…" : ""}`;
         const meta = document.createElement("small");
-        meta.textContent = `${entry.path} · relevance ${score}`;
+        meta.append(document.createTextNode(entry.kind === "question"
+          ? `Read the explanation and diagram · ${entry.path}, line ${entry.line} · `
+          : `Read the explanation and diagram · ${entry.path} · `));
+        const original = document.createElement("a");
+        original.href = entry.source_url || entry.url;
+        original.textContent = entry.kind === "question" ? "Open this question in the source" : "Open source section";
+        original.style.marginLeft = "8px";
+        meta.append(original, document.createTextNode(` · relevance ${score}`));
         item.append(link, paragraph, meta);
         return item;
       }));
@@ -290,8 +299,10 @@
         for (const entry of entries) {
           if (!terms.every((term) => entry.searchable.includes(term))) continue;
           let score = terms.length;
-          const title = entry.title.toLowerCase();
+          const title = (entry.question || entry.title).toLowerCase();
           const section = entry.section.toLowerCase();
+          if (entry.kind === "question") score += 14;
+          if (entry.path.startsWith("preparation/")) score += 6;
           for (const term of terms) {
             if (title.includes(term)) score += 12;
             if (section.includes(term)) score += 6;
