@@ -127,7 +127,7 @@ flowchart LR
 
 For example, a zonal spread rule balances **Pods**, while a node-group autoscaler balances **compute capacity**. Both are needed for resilient scale-out; neither can create capacity when the zone is out of quota or the required instance type is unavailable. Verify Pod counts by zone, pending events, node-group sizes, subnet IP headroom, and per-zone capacity. For stateful EKS workloads using zonal EBS volumes, follow the EKS guidance for AZ-scoped node groups and balancing similar groups.
 
-For GKE Autopilot, node provisioning behavior depends on the Pod constraints and any ComputeClass priority/fallback rules. See the [node selection, cloud storage, and cache guide](../preparation/13-node-selection-storage-cache.md) for GKE `Pending` cases, GCS choices, AWS instance-type examples, and PDB vs. PriorityClass.
+For GKE Autopilot, node provisioning behavior depends on the Pod constraints and any ComputeClass priority/fallback rules. See the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md) for GKE `Pending` cases, GCS choices, AWS instance-type examples, and PDB vs. PriorityClass.
 
 ## Q173. How do you troubleshoot Kubernetes memory pressure and OOMKilled containers?
 
@@ -281,4 +281,13 @@ Compare scenarios such as normal peak, seasonal peak, one-zone loss, and depende
 
 ## Follow-on questions
 
-Q181–Q190 should cover multi-region capacity, disaster-recovery capacity, failover traffic surges, regional quotas, data replication lag, cache warming, capacity-aware routing, dependency budgets, chaos testing, and reliability reviews.
+Q181–Q190 cover multi-region capacity, disaster-recovery capacity, failover traffic surges, regional quotas, replication lag, cache warming, capacity-aware routing, dependency budgets, chaos testing, and reliability reviews. Q191–Q200 continue with Principal-level prioritization, incident leadership, platform adoption, mentoring, and measurable organizational outcomes.
+
+## Quick self-check
+
+<details>
+<summary>One zone fails during peak traffic. What makes scale-out genuinely balanced?</summary>
+
+Spread eligible replicas across zones and verify that the remaining zones have enough schedulable capacity, quota, network, and storage-compatible nodes to absorb the load. Check provisioner constraints, topology spread, autoscaling lag, and dependency headroom. Balanced Pod placement alone does not create balanced compute capacity or guarantee recovery.
+
+</details>

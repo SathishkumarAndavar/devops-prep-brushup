@@ -2,6 +2,8 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 853-884. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [capacity and leadership guide](../../preparation/09-capacity-leadership.md) and [reconstructed Q161–Q200 practice set](../../supplemental-practice/16-capacity-reliability-leadership/README.md).
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).

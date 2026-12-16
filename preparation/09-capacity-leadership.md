@@ -56,4 +56,13 @@ For a cross-team initiative, cover:
 
 Assign incident roles early: incident lead, operations/technical lead, communications, and scribe as the incident size requires. Keep a timestamped record, state the current impact, and communicate the next update time. Mitigate safely, verify user-facing recovery, then lead the review and track action owners.
 
-Related: [capacity Q161–Q200](../16-capacity-reliability-leadership/README.md), [Principal SRE bank](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [answer framework](02-answer-frameworks.md).
+Related: [capacity Q161–Q200](../supplemental-practice/16-capacity-reliability-leadership/README.md), [Principal SRE bank](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [answer framework](02-answer-frameworks.md).
+
+## Quick self-check
+
+<details>
+<summary>A queue backlog is growing. Should you immediately add consumer replicas?</summary>
+
+Compare arrival rate with processing rate, oldest-message age, useful partition/concurrency limits, and downstream capacity. More consumers help only if the work can be parallelized and dependencies have headroom; otherwise they can amplify overload. Bound retries, shed or defer noncritical work, and state the recovery/catch-up target and its cost.
+
+</details>

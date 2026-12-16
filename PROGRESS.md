@@ -24,11 +24,11 @@
 
 | Content | Repository path | Provenance |
 |---|---|---|
-| Capacity engineering Q161–Q170 | 16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md | Reconstructed supplemental |
-| Autoscaling and overload Q171–Q180 | 16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md | Reconstructed supplemental |
-| Multi-region and Principal leadership Q181–Q200 | 16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md | Reconstructed supplemental |
-| Rakuten resume-based Q1–Q14 | 17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md | Reconstructed from resume and prior interview scope |
-| Rakuten resume-based Q15–Q28 | 17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md | Reconstructed from resume and prior interview scope |
+| Capacity engineering Q161–Q170 | supplemental-practice/16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md | Reconstructed supplemental |
+| Autoscaling and overload Q171–Q180 | supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md | Reconstructed supplemental |
+| Multi-region and Principal leadership Q181–Q200 | supplemental-practice/16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md | Reconstructed supplemental |
+| Rakuten resume-based Q1–Q14 | supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md | Reconstructed from resume and prior interview scope |
+| Rakuten resume-based Q15–Q28 | supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md | Reconstructed from resume and prior interview scope |
 
 ## Historical source recovery still required
 

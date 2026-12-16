@@ -2,11 +2,32 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 745-772. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Pair the source prompts with the [specialist-topic guide](../../preparation/10-specializations.md) and [data/DR guide](../../preparation/08-data-dr.md).
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
+### Supplemental quick glance: Cassandra write and read paths
+
+```mermaid
+flowchart LR
+    APP[Application query] --> COORD[Coordinator selects partition replicas]
+    COORD --> RF[Replica nodes write commit log and memtable]
+    RF --> ACK{Configured consistency level met?}
+    ACK -- Yes --> OK[Acknowledge write]
+    ACK -- No --> ERR[Return timeout or unavailable]
+    COMPACT[Flush memtables] --> SST[(Immutable SSTables)]
+    SST --> MERGE[Compaction and tombstone cleanup]
+    APP --> READ[Read by partition key]
+    READ --> REPLICAS[Read required replicas]
+    REPLICAS --> RECON[Reconcile versions; repair divergence]
+    RECON --> APP
+```
+
+This is a conceptual flow: exact acknowledgement and reconciliation behavior depends on replication factor, consistency level, topology, and database version. Model queries from their partition key and test repair/compaction behavior. The [database selection and sizing guide](../../preparation/08-data-dr.md) compares when a wide-column store fits.
 
 
 ## Original PDF page 745

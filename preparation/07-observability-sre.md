@@ -75,3 +75,12 @@ A useful SLO package includes:
 6. The owner responsible for review and change decisions.
 
 Related: [observability questions](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE questions](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [source diagrams](../source-materials/visuals/README.md).
+
+## Quick self-check
+
+<details>
+<summary>CPU crosses a dashboard threshold, but customer SLIs are healthy. Should this page the on-call?</summary>
+
+Not from utilization alone. Check saturation, queueing, throttling, latency/error trends, and remaining headroom. Keep the condition visible or alert at a lower severity if it predicts risk, but page when customer impact or an actionable imminent SLO risk warrants immediate response. State the metric boundary and the action the alert expects.
+
+</details>

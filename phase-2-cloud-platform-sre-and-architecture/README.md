@@ -14,3 +14,16 @@ Topic pages include a **Visual companion** section where the supplied PDF has a 
 15. [Principal SRE/leadership — Batch 10, Q496–Q550](15-principal-sre-leadership/README.md)
 
 Each topic file retains original PDF page headings. Use those page numbers to locate diagrams in the original source PDF.
+
+## Fast review route
+
+```mermaid
+flowchart LR
+    CLOUD[Cloud and network boundaries] --> OPS[Linux and network operations]
+    OPS --> DELIVERY[CI/CD and GitOps]
+    DELIVERY --> SIGNALS[Observability and incident response]
+    SIGNALS --> DATA[Databases and DR]
+    DATA --> LEAD[Principal SRE leadership]
+```
+
+For each step, explain the customer impact, the evidence you would inspect, and the recovery signal. Use the linked **Study companion** in a topic file when you need the curated walkthrough.

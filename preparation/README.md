@@ -2,13 +2,15 @@
 
 This is the curated route through the repository for a Lead or Principal DevOps/SRE interview. Read these guides in order, draw the diagrams from memory, then use the linked question banks for depth and repetition.
 
+Each guide ends with a short **Quick self-check**. Answer it aloud before expanding the disclosure, then explain which evidence or assumption would change your answer.
+
 ## Start here
 
 1. [Choose a study plan](01-study-plan.md) for the time you have.
 2. Learn the [answer frameworks](02-answer-frameworks.md) so technical and leadership answers stay clear.
 3. Practice the [high-availability commerce design](03-system-design.md) on a whiteboard.
-4. Review [Kubernetes internals](04-kubernetes.md), [networking and security](05-networking-security.md), and [CI/CD and GitOps](06-cicd-gitops.md).
-5. Connect operations through [observability and incident response](07-observability-sre.md), [data and disaster recovery](08-data-dr.md), and [capacity and leadership](09-capacity-leadership.md).
+4. Review [Kubernetes internals](04-kubernetes.md), [networking and security](05-networking-security.md) (DNS records and load-balancer algorithms), and [CI/CD and GitOps](06-cicd-gitops.md).
+5. Connect operations through [observability and incident response](07-observability-sre.md), [data and disaster recovery](08-data-dr.md) (database models and sizing formulas), and [capacity and leadership](09-capacity-leadership.md).
 6. Use [specialist topic notes](10-specializations.md) and the [mock interview plan](11-mock-interview.md) to close gaps.
 7. Run the [hands-on drills and runbooks](12-labs-and-runbooks.md), then repeat the mock with a new failure scenario.
 8. Use the [node selection, cloud storage, and cache guide](13-node-selection-storage-cache.md) for GKE Autopilot hardware fallbacks, AWS EKS instance types, GCS buckets, Redis/database consistency, and PDB vs. PriorityClass.
@@ -28,13 +30,13 @@ flowchart LR
 
 | Order | Skill area | What you should be able to explain | Existing question bank |
 |---:|---|---|---|
-| 1 | System design | Requirements, architecture, request path, bottlenecks, failure behavior, and trade-offs | [Batch 1](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity Q161–Q200](../16-capacity-reliability-leadership/README.md) |
+| 1 | System design | Requirements, architecture, request path, bottlenecks, failure behavior, and trade-offs | [Batch 1](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity Q161–Q200](../supplemental-practice/16-capacity-reliability-leadership/README.md) |
 | 2 | Kubernetes | API object lifecycle, scheduling, networking, storage, scaling, security, and upgrades | [Architecture Batch 2](../phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md), [operations Batch 3](../phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [security Batch 4](../phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md) |
 | 3 | Cloud and networking | DNS, TLS, routing, load balancing, VPC/VNet design, private access, and failure boundaries | [Cloud networking](../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [network operations](../phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md) |
 | 4 | Delivery | Reproducible builds, artifact safety, GitOps reconciliation, progressive release, and rollback | [CI/CD and GitOps](../phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md) |
 | 5 | SRE and observability | SLIs/SLOs, error budgets, telemetry, alert quality, incident command, and learning | [Observability](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md) |
 | 6 | Data and resilience | Consistency, replication, queues, backup/restore, failover, and RTO/RPO | [Data and DR](../phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md) |
-| 7 | Specialist depth | Service mesh, Cassandra, JVM, automation, AI systems, capacity, and resume evidence | [Phase 3](../phase-3-advanced-specializations-and-resume/README.md), [resume practice](../17-resume-based-interview/README.md) |
+| 7 | Specialist depth | Service mesh, Cassandra, JVM, automation, AI systems, capacity, and resume evidence | [Phase 3](../phase-3-advanced-specializations-and-resume/README.md), [resume practice](../supplemental-practice/17-resume-based-interview/README.md) |
 | 8 | Platform follow-ups | Node placement, cloud storage, cache consistency, disruption budgets, and scheduling priority | [Practical follow-up guide](13-node-selection-storage-cache.md) |
 
 ## Source and authorship

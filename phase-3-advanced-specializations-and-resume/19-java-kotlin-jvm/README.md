@@ -2,11 +2,34 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 773-802. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [specialist-topic guide](../../preparation/10-specializations.md) to structure a JVM diagnosis around evidence, limits, and recovery.
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
+### Supplemental quick glance: diagnose JVM memory and latency
+
+```mermaid
+flowchart TD
+    SYM[Latency, restart, or memory alert] --> TIME[Align metric with deploy and traffic timeline]
+    TIME --> HEAP{Heap usage rises after GC?}
+    HEAP -- Yes --> GC[Inspect heap histogram, allocation, and GC pauses]
+    HEAP -- No --> NATIVE{Container memory high outside heap?}
+    NATIVE -- Yes --> OFF[Inspect direct buffers, threads, metaspace, and native libraries]
+    NATIVE -- No --> CPU{CPU throttling or runnable threads?}
+    CPU -- Yes --> THROTTLE[Inspect cgroup limits, run queue, and thread dump]
+    CPU -- No --> IO[Check dependency waits, pools, sockets, and file descriptors]
+    GC --> HYP[Form a testable cause]
+    OFF --> HYP
+    THROTTLE --> HYP
+    IO --> HYP
+    HYP --> VERIFY[Validate with a bounded load or safe change]
+```
+
+Container memory is larger than Java heap alone. Correlate heap after collection, RSS, native memory, GC pauses, CPU throttling, and pool waits before calling an issue a leak. See the [specialist review map](../../preparation/10-specializations.md).
 
 
 ## Original PDF page 773

@@ -2,11 +2,27 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 885-906. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [mock interview plan](../../preparation/11-mock-interview.md) and clearly label reconstructed [resume practice](../../supplemental-practice/17-resume-based-interview/README.md).
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
+### Supplemental quick glance: make a resume claim interview-ready
+
+```mermaid
+flowchart LR
+    CLAIM[Outcome or metric] --> BASE[Baseline, scope, and measurement window]
+    BASE --> ROLE[Your personal role and constraints]
+    ROLE --> DECISION[Technical decision and alternatives]
+    DECISION --> FAILURE[Failure mode, rollback, and trade-off]
+    FAILURE --> PROOF[Evidence and measurable result]
+    PROOF --> FOLLOWUP[What you learned and what you would change]
+```
+
+Keep team outcomes separate from your contribution and be prepared to explain how every metric was measured. The [supplemental resume practice set](../../supplemental-practice/17-resume-based-interview/README.md) adds reconstructed follow-up questions without changing this source extract.
 
 
 ## Original PDF page 885

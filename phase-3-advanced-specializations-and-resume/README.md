@@ -17,3 +17,17 @@ Topic pages include a **Visual companion** section where the supplied PDF has a 
 24. [Repository planning notes](../source-archive/07-conversation-lines-30001-33895.md)
 
 Each topic file retains original PDF page headings. Use those page numbers to locate diagrams in the original source PDF.
+
+The reconstructed capacity/reliability and Rakuten resume question sets are grouped separately under [supplemental practice](../supplemental-practice/README.md); they extend Phase 3 topics without replacing or renumbering these historical source extracts.
+
+## Fast review route
+
+```mermaid
+flowchart LR
+    COVERAGE[Find a topic gap] --> SPECIALIST[Choose a specialist domain]
+    SPECIALIST --> CAPACITY[Practice capacity and failure]
+    CAPACITY --> STORY[Connect decisions to evidence]
+    STORY --> MOCK[Rehearse the resume answer]
+```
+
+Keep the historical source batches and reconstructed supplemental practice separate. Use the [specialist guide](../preparation/10-specializations.md), [capacity guide](../preparation/09-capacity-leadership.md), and [mock interview plan](../preparation/11-mock-interview.md) to move from recall to a spoken answer.

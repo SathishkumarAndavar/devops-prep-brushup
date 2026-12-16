@@ -60,7 +60,7 @@ The exercise is only meaningful when the SLI boundary, time window, and exclusio
 
 ## Drill 5: Capacity and queue behavior
 
-For a consumer group, write down arrival rate, processing rate per replica, partition count, oldest-message age, and downstream request budget. Estimate replicas, then explain why scaling beyond useful partitions or dependency capacity might make the incident worse. Use the [capacity Q171–Q180 set](../16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md) for a worked discussion.
+For a consumer group, write down arrival rate, processing rate per replica, partition count, oldest-message age, and downstream request budget. Estimate replicas, then explain why scaling beyond useful partitions or dependency capacity might make the incident worse. Use the [capacity Q171–Q180 set](../supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md) for a worked discussion.
 
 ## Incident runbook template
 
@@ -102,3 +102,12 @@ Before a drill is complete, say out loud:
 3. What reversible action reduces impact with the least collateral risk?
 4. What signal proves the mitigation worked?
 5. What remains to be repaired or prevented after the immediate recovery?
+
+## Quick self-check
+
+<details>
+<summary>A runbook says “restart the service” but gives no verification step. What is missing?</summary>
+
+It needs a customer-impact signal and scope, evidence to collect first, the restart's expected effect and risk, authorization/owner, rollback or escalation criteria, and a time-bounded verification period. Define what healthy looks like (for example, success rate and latency) and what to do if it does not recover.
+
+</details>

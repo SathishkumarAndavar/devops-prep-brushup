@@ -2,6 +2,8 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 1-29. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [curated study plan](../../preparation/01-study-plan.md) to pace review, then rehearse with the [mock interview plan](../../preparation/11-mock-interview.md).
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).

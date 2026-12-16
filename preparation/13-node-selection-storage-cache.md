@@ -2,6 +2,21 @@
 
 This guide answers practical platform questions that often get compressed into “which node type should I use?” or “how do I keep Redis in sync with the database?” The useful answer starts with the workload's hard requirements, then makes fallback and consistency behavior explicit.
 
+## Follow this question flow
+
+```mermaid
+flowchart LR
+    P[Pod placement] --> G[GKE hardware, fallback and balanced scaling]
+    G --> E[EKS instance types]
+    E --> R[PDB and disruption safety]
+    R --> S[Cloud object storage]
+    S --> C[Redis/database consistency]
+    C --> D[Diagnose and verify]
+    D --> I[Interview practice]
+```
+
+Work from the workload outward: first decide **where a Pod may run**, then **what hardware can be provisioned**, then **how replicas and disruptions are handled**. Finish with data placement, cache consistency, and failure diagnosis.
+
 ## 1. How Kubernetes places a Pod
 
 ```mermaid
@@ -138,122 +153,78 @@ spec:
 
 Prefer stable workload labels over exact EC2 instance names. Use required affinity only for hard needs; use preferred affinity for soft preferences. Add tolerations when a specialized pool is tainted, and topology spread for replica placement.
 
-## 4. GCS bucket options: choose by access, location, and recovery
+### Graviton: why it can cost less, and how to prove the savings
 
-### Location and class are separate choices
+Graviton is AWS's Arm based processor family for EC2. There are two separate savings mechanisms:
 
-| Decision | Options | Choose based on |
-|---|---|---|
-| Location | Region, dual-region, multi-region; zonal Rapid Bucket in supported use cases | Latency, residency, availability, replication, compute locality, and price |
-| Storage class | Standard, Nearline, Coldline, Archive; Rapid for supported zonal buckets | Expected read frequency, retrieval fees, minimum storage duration, and access latency |
-| Class management | Fixed class or Autoclass | Predictability versus automatic transitions based on access pattern |
+1. **Lower instance price:** comparable Graviton EC2 types can have a lower hourly price than x86 alternatives. AWS currently advertises up to 20% lower cost for comparable instances; the exact gap depends on family, size, Region, operating system, and purchase option.
+2. **More useful work for the spend:** a workload may process more requests per dollar because the CPU, memory, and network configuration fits it better. AWS advertises up to 40% better price performance for some workloads. Treat that as a vendor upper bound, not a forecast for your service.
 
-Location is a placement/residency decision, not just a latency setting. Dual/multi-region buckets replicate across regions and have different pricing and data placement properties. Colocate compute and data when latency and transfer cost matter. Choose bucket location at design time; relocation is a planned data operation, not a routine toggle.
-
-### Protection and access controls
-
-- **Uniform bucket-level access:** use IAM consistently at bucket/project scope; it disables object/bucket ACLs. Plan migration because ACL-only grants stop working, and the setting becomes non-disableable after it has been enabled continuously for 90 days.
-- **Public access prevention:** block accidental public exposure where public objects are not required.
-- **Soft delete:** recover recently deleted data during the configured retention period; it is not a substitute for an isolated backup or protection from every account compromise.
-- **Object versioning:** retain noncurrent versions after overwrite/delete. Add lifecycle rules to remove old versions or storage can grow without bound.
-- **Lifecycle management:** transition or delete objects based on age, state, or other supported conditions. Test rules against sample data before broad rollout.
-- **Retention policy/holds:** prevent deletion or replacement for a required period. A locked retention policy has compliance implications; apply deliberately.
-- **Encryption:** Google-managed encryption is default; use CMEK where key control or policy requires it. Ensure the application and recovery process can access the key.
-
-## 5. Redis and database synchronization patterns
-
-For a cache in front of a durable database, the database is usually the source of truth. Redis does not become the primary database merely because the application writes the cache first. A cache and relational database generally do not share one atomic transaction, so choose the inconsistency window and recovery behavior explicitly.
-
-### Read patterns
-
-**Cache-aside / lazy loading**
+The business comparison is **cost per successful unit of work**, not just hourly node price. Include licensing, build/test effort, image pulls, startup time, utilization, and any change in replica count. Graviton uses Arm64, so every application image, sidecar, native library, agent, and vendor dependency must support that architecture. A cheaper node that cannot run the workload has no savings value.
 
 ```mermaid
-sequenceDiagram
-    participant A as Application
-    participant R as Redis
-    participant D as Database
-    A->>R: GET key
-    alt Cache hit
-        R-->>A: Value
-    else Cache miss
-        R-->>A: Miss
-        A->>D: SELECT authoritative row
-        D-->>A: Row + version
-        A->>R: SET value with TTL
-        A-->>A: Return row
-    end
+flowchart LR
+    CANDIDATE[Select representative service] --> COMPAT[Check Arm64 support: app, base image, native libs, sidecars]
+    COMPAT -->|No| BLOCK[Keep x86 or plan dependency upgrade]
+    COMPAT -->|Yes| BUILD[Build and publish Arm64 or multi-arch image]
+    BUILD --> CANARY[Run same workload on x86 and Graviton]
+    CANARY --> MEASURE[Compare throughput, p95/p99, errors, CPU, memory, and startup]
+    MEASURE --> COST[Calculate cost per successful request/job]
+    COST -->|SLO passes and unit cost falls| ROLL[Expand by workload cohort]
+    COST -->|SLO or cost regresses| TUNE[Profile, right-size, or roll back]
 ```
 
-Advantages: simple, cache can be empty/rebuilt, and only hot data is loaded. Costs: first read is slower, stampedes can hit the database, and entries can be stale until invalidation/TTL.
+#### Graviton interview drills
 
-**Read-through** moves the miss-loading responsibility into a cache abstraction/provider. It simplifies callers but requires that layer to own database lookup, serialization, errors, and invalidation behavior. It does not remove the consistency problem.
+**G1. Why might you choose Graviton instead of an x86 EC2 instance?**
 
-### Write patterns
+**Answer:** I would evaluate it when the workload is Linux based and its full software stack supports Arm64. Graviton can have a lower instance price and can deliver more throughput for the same spend, but the result is workload-specific. I would compare matched instance shapes and measure cost per successful request while holding the workload, SLO, and load constant.
 
-| Pattern | Write order | Strength | Main risk |
-|---|---|---|---|
-| Cache-aside with invalidation | Commit DB, then delete cache key | Common, simple; DB remains authoritative | Invalidation can fail or race with a concurrent cache fill |
-| Write-through | Commit/update DB and synchronously refresh cache before acknowledging | Lower stale-read window for that write path | Higher write latency; partial failure between stores still needs repair |
-| Write-behind / write-back | Update cache, acknowledge, persist to DB asynchronously | Low foreground latency and can batch writes | Cache loss/backlog can lose acknowledged writes; ordering and replay are hard |
-| Event-driven invalidation / CDC | Commit DB + outbox/change log, then consume event to invalidate/update cache | Reliable decoupling and works across services | Event lag creates temporary staleness; duplicates/order must be handled |
+**G2. Your API team says moving to Graviton will save 20%. What evidence do you ask for?**
 
-**Cache-aside write sequence:**
+**Answer:** First clarify whether 20% refers to hourly instance price or total service cost. Then run a representative canary and compare throughput, p95/p99 latency, error rate, CPU throttling, memory, startup time, and downstream load. Recalculate the number of replicas needed to meet the same SLO, then include licensing, CI/build changes, and operational costs. Roll out only if the measured unit cost improves without degrading the SLO.
 
-```mermaid
-sequenceDiagram
-    participant A as Application
-    participant D as Database
-    participant R as Redis
-    A->>D: UPDATE row and commit
-    D-->>A: Commit succeeds
-    A->>R: DEL cache key
-    R-->>A: Invalidation result
-    Note over A,R: On delete failure, record/retry invalidation and rely on bounded TTL as a safety net
+**G3. How do you run x86 and Graviton nodes in one EKS cluster safely?**
+
+**Answer:** Publish multi-architecture images (or separate architecture-specific image references), create node pools that advertise their actual architecture, and use `kubernetes.io/arch` node affinity or selectors when a workload has a hard requirement. Keep a workload on one architecture during a comparison so performance results are interpretable. Check DaemonSets, observability agents, admission webhooks, and third-party images too; one x86-only sidecar can block an otherwise compatible Pod.
+
+Example hard placement for an Arm64-only image:
+
+```yaml
+spec:
+  nodeSelector:
+    kubernetes.io/arch: arm64
 ```
 
-Do not delete the cache before the database commit: a concurrent reader could reload the old database value and repopulate the cache. Even deleting after commit has a race where a reader loads an old snapshot before the commit and writes it after invalidation. Mitigations include versioned values, compare-and-set/fencing tokens, outbox-driven invalidation, short TTLs, and read-through to the authoritative store for strict reads.
+For a multi-architecture image, Kubernetes can schedule to either compatible architecture; provisioner requirements still determine which node types can be created. Avoid allowing both architectures for one workload until the image manifest and runtime dependencies have been verified.
 
-### How to choose
+**G4. A Pod moved to an Arm node and now reports `exec format error`. What do you check?**
 
-- Use **cache-aside + post-commit invalidation + TTL** for many read-heavy services when a bounded stale window is acceptable.
-- Add **single-flight/request coalescing**, TTL jitter, and stale-while-revalidate where appropriate to protect the database from stampedes.
-- Use **write-through** when cache freshness after acknowledged writes matters and added write latency is acceptable. Define what happens if DB succeeds and cache update fails.
-- Use **write-behind** only when the business explicitly accepts the durability window and you can monitor queue depth, replay, ordering, and loss. Redis persistence/replication alone does not make an asynchronous database write atomic or equivalent to a committed DB transaction.
-- Use **CDC or transactional outbox invalidation** across services or when direct dual writes are unreliable. Consumers must be idempotent and should use entity versions or ordered partitions when ordering matters.
-- For money, inventory, authorization, or other correctness-critical reads, use the authoritative database/transactional service or a consistency strategy that proves the required guarantee. Do not depend on a best-effort cache invalidation.
+**Answer:** Check the node architecture with `kubectl get nodes -L kubernetes.io/arch`, inspect the image's published manifest list, and verify the selected image layer is `arm64`. Then inspect every init container and sidecar, plus native binaries or dynamically loaded libraries inside the application image. If the image is x86-only, publish an Arm64 or multi-arch build, or constrain the Pod to `amd64` until that work is complete.
 
-## 6. Rapid diagnostic checklist
+**G5. How do you calculate whether the migration reduced cost?**
 
-### Pod remains `Pending`
+**Answer:** Use the same time window and workload mix. Calculate:
 
-1. `kubectl describe pod` → inspect `FailedScheduling` events.
-2. Confirm all selectors, affinities, tolerations, resource requests, topology constraints, and PVC zones can match at least one node.
-3. Check whether the configured autoscaler can provision a node matching all those constraints.
-4. Check GKE ComputeClass fallback/priority, quota, machine family and disk compatibility; or AWS NodePool/node-group instance types, labels, zones, capacity type, subnet/quota.
-5. Remove accidental hard constraints, widen compatible instance families/zones, or request the correct class. Do not remove a real hardware/security requirement just to make the Pod run.
+\[
+\text{cost per million successful requests} = \frac{\text{compute + architecture-specific operating costs}}{\text{successful requests}} \times 1{,}000{,}000
+\]
 
-### Redis stale data or database overload
+For example, if an x86 fleet costs $1.00/hour and serves 1,000 requests/second at the target SLO, its compute cost is about $0.278 per million requests. If a Graviton fleet costs $0.80/hour and serves 1,200 requests/second at the same SLO, it costs about $0.185 per million: roughly 33% lower compute cost per request. These are illustrative numbers; use measured throughput and current regional prices, and include non-compute costs before claiming total savings.
 
-1. Compare cache hit/miss, evictions, TTLs, and Redis latency with database query rate/latency.
-2. Check whether writes commit before invalidation and whether invalidation failures are retried/observed.
-3. Look for stampedes, hot keys, stale repopulation races, and event lag.
-4. Verify behavior after Redis restart/flush: bounded database load, safe cache warmup, and no dependency on cache as the durable source.
-5. State the allowed staleness window and route correctness-critical operations accordingly.
+**G6. A dependency is available only as an x86 binary, but Graviton nodes are cheaper. What do you do?**
 
-## 7. Interview questions and concise answer cues
+**Answer:** Do not force that workload onto Arm. Keep it on an x86 node pool and schedule it using `kubernetes.io/arch: amd64` or an equivalent required affinity. Check whether the vendor has an Arm64 build or whether the dependency can be replaced. Migrate only after compatibility, support, and performance are proven; a mixed-architecture cluster lets compatible services adopt Graviton independently.
 
-1. **Why is a Pod still Pending in Autopilot?** Check `FailedScheduling`, selector and ComputeClass rules, `whenUnsatisfiable`, storage compatibility, resource limits, quota, location, and provider capacity. Autopilot may use a configured fallback, or leave the Pod pending; it is not one universal behavior.
-2. **When would you use Balanced versus Scale-Out?** Balanced for a larger CPU/memory envelope and supported CPU platform choices; Scale-Out for its single-thread-per-core profile and horizontal workloads. Verify architecture/image compatibility and current backing options.
-3. **Does `nodeSelector` create a node?** No. It constrains placement. A cluster autoscaler/provisioner must be configured to create matching capacity.
-4. **How do you spread replicas across zones?** Define topology spread/anti-affinity and eligible zones, then ensure autoscaling, quotas, storage topology, and surviving capacity can honor the policy.
-5. **How do you pass AWS instance types to EKS?** Define the allowed types in the managed node group or provisioner; schedule Pods using stable labels/requirements. Do not set a single type in a launch template and also pass a separate instance-type list.
-6. **How do you choose a GCS bucket configuration?** Start from location/residency, latency, read frequency, retrieval economics, retention/recovery, and IAM policy; then set class/autoclass and lifecycle.
-7. **How do you keep Redis synchronized with a database?** State the source of truth, write order, invalidation mechanism, stale window, failure repair, and cache-loss behavior. There is no generic atomic Redis+SQL commit.
-8. **When is write-behind unacceptable?** When acknowledged data cannot be lost or delayed, such as ledger-like state, unless the write pipeline has a durable log and a separately proven recovery contract.
-9. **How is a PDB different from a PriorityClass?** A PDB limits voluntary evictions; a PriorityClass orders scheduling and can allow preemption. Neither reserves capacity or guarantees availability.
+**G7. Would you put Graviton and x86 instance types in one Karpenter pool?**
 
-### PDB vs. PriorityClass
+**Answer:** Only if the workload images support both architectures and the performance difference is acceptable. For a clean cost/performance experiment, use separate pools or constrain each canary cohort so placement is known. If the objective is flexible capacity, multi-arch images let Karpenter choose among compatible options, but monitor per-architecture latency and cost and avoid silently mixing performance profiles for latency-critical services.
+
+**G8. When might Graviton fail to reduce the bill even if the node price is lower?**
+
+**Answer:** Savings can disappear if the workload needs more Arm nodes to meet its SLO, has per-core or architecture-based licensing, depends on unsupported native software, suffers longer startup/image-pull times, or remains underutilized. Compare the full service cost and capacity required at the same reliability target, not the list price of one instance.
+
+## 4. PDB vs. PriorityClass: protect service during disruption
 
 These are separate controls and neither replaces replicas, capacity, or topology-aware placement.
 
@@ -317,10 +288,188 @@ Use a documented priority policy and restrict who can assign high-priority class
 
 See the Kubernetes documentation for [Pod disruptions and PDBs](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) and [Pod priority and preemption](https://kubernetes.io/docs/concepts/scheduling-eviction/pod-priority-preemption/).
 
+## 5. GCS bucket options: choose by access, location, and recovery
+
+### Location and class are separate choices
+
+| Decision | Options | Choose based on |
+|---|---|---|
+| Location | Region, dual-region, multi-region; zonal Rapid Bucket in supported use cases | Latency, residency, availability, replication, compute locality, and price |
+| Storage class | Standard, Nearline, Coldline, Archive; Rapid for supported zonal buckets | Expected read frequency, retrieval fees, minimum storage duration, and access latency |
+| Class management | Fixed class or Autoclass | Predictability versus automatic transitions based on access pattern |
+
+Location is a placement/residency decision, not just a latency setting. Dual/multi-region buckets replicate across regions and have different pricing and data placement properties. Colocate compute and data when latency and transfer cost matter. Choose bucket location at design time; relocation is a planned data operation, not a routine toggle.
+
+### Protection and access controls
+
+- **Uniform bucket-level access:** use IAM consistently at bucket/project scope; it disables object/bucket ACLs. Plan migration because ACL-only grants stop working, and the setting becomes non-disableable after it has been enabled continuously for 90 days.
+- **Public access prevention:** block accidental public exposure where public objects are not required.
+- **Soft delete:** recover recently deleted data during the configured retention period; it is not a substitute for an isolated backup or protection from every account compromise.
+- **Object versioning:** retain noncurrent versions after overwrite/delete. Add lifecycle rules to remove old versions or storage can grow without bound.
+- **Lifecycle management:** transition or delete objects based on age, state, or other supported conditions. Test rules against sample data before broad rollout.
+- **Retention policy/holds:** prevent deletion or replacement for a required period. A locked retention policy has compliance implications; apply deliberately.
+- **Encryption:** Google-managed encryption is default; use CMEK where key control or policy requires it. Ensure the application and recovery process can access the key.
+
+### Give workloads bucket access without static keys
+
+Use a distinct Kubernetes ServiceAccount for each workload and grant only the bucket permissions it needs. On GKE, Workload Identity Federation for GKE lets that Kubernetes identity access Google Cloud APIs through IAM. On EKS, use EKS Pod Identity or IAM Roles for Service Accounts (IRSA) to associate a Kubernetes ServiceAccount with a narrowly scoped IAM role. Both approaches avoid storing long-lived cloud key files in Kubernetes Secrets.
+
+```mermaid
+flowchart LR
+    POD[Application Pod] --> KSA[Kubernetes ServiceAccount]
+    KSA -->|federated, short-lived identity| IAM[Cloud IAM role / principal]
+    IAM -->|least-privilege object permissions| BUCKET[(GCS bucket or S3 bucket)]
+    IAM -. audit logs .-> LOG[Cloud audit trail]
+```
+
+The Pod identity is separate from the node identity. Avoid granting broad bucket access to the entire node pool, and check that the application cannot fall back to a more powerful node credential. Test both allowed and denied object operations, and verify the principal in cloud audit logs. On GKE, direct resource access is supported for most Google Cloud APIs; service account impersonation can be used where API limitations require it. On EKS, choose Pod Identity or IRSA based on cluster and account requirements.
+
+## 6. Redis and database synchronization patterns
+
+For a cache in front of a durable database, the database is usually the source of truth. Redis does not become the primary database merely because the application writes the cache first. A cache and relational database generally do not share one atomic transaction, so choose the inconsistency window and recovery behavior explicitly.
+
+### Read patterns
+
+**Cache-aside / lazy loading**
+
+```mermaid
+sequenceDiagram
+    participant A as Application
+    participant R as Redis
+    participant D as Database
+    A->>R: GET key
+    alt Cache hit
+        R-->>A: Value
+    else Cache miss
+        R-->>A: Miss
+        A->>D: SELECT authoritative row
+        D-->>A: Row + version
+        A->>R: SET value with TTL
+        A-->>A: Return row
+    end
+```
+
+Advantages: simple, cache can be empty/rebuilt, and only hot data is loaded. Costs: first read is slower, stampedes can hit the database, and entries can be stale until invalidation/TTL.
+
+**Read-through** moves the miss-loading responsibility into a cache abstraction/provider. It simplifies callers but requires that layer to own database lookup, serialization, errors, and invalidation behavior. It does not remove the consistency problem.
+
+### Write patterns
+
+| Pattern | Write order | Strength | Main risk |
+|---|---|---|---|
+| Cache-aside with invalidation | Commit DB, then delete cache key | Common, simple; DB remains authoritative | Invalidation can fail or race with a concurrent cache fill |
+| Write-through | Commit/update DB and synchronously refresh cache before acknowledging | Lower stale-read window for that write path | Higher write latency; partial failure between stores still needs repair |
+| Write-behind / write-back | Update cache, acknowledge, persist to DB asynchronously | Low foreground latency and can batch writes | Cache loss/backlog can lose acknowledged writes; ordering and replay are hard |
+| Event-driven invalidation / CDC | Commit DB + outbox/change log, then consume event to invalidate/update cache | Reliable decoupling and works across services | Event lag creates temporary staleness; duplicates/order must be handled |
+
+**Cache-aside write sequence:**
+
+```mermaid
+sequenceDiagram
+    participant A as Application
+    participant D as Database
+    participant R as Redis
+    A->>D: UPDATE row and commit
+    D-->>A: Commit succeeds
+    A->>R: DEL cache key
+    R-->>A: Invalidation result
+    Note over A,R: On delete failure, record/retry invalidation and rely on bounded TTL as a safety net
+```
+
+Do not delete the cache before the database commit: a concurrent reader could reload the old database value and repopulate the cache. Even deleting after commit has a race where a reader loads an old snapshot before the commit and writes it after invalidation. Mitigations include versioned values, compare-and-set/fencing tokens, outbox-driven invalidation, short TTLs, and read-through to the authoritative store for strict reads.
+
+### How to choose
+
+- Use **cache-aside + post-commit invalidation + TTL** for many read-heavy services when a bounded stale window is acceptable.
+- Add **single-flight/request coalescing**, TTL jitter, and stale-while-revalidate where appropriate to protect the database from stampedes.
+- Use **write-through** when cache freshness after acknowledged writes matters and added write latency is acceptable. Define what happens if DB succeeds and cache update fails.
+- Use **write-behind** only when the business explicitly accepts the durability window and you can monitor queue depth, replay, ordering, and loss. Redis persistence/replication alone does not make an asynchronous database write atomic or equivalent to a committed DB transaction.
+- Use **CDC or transactional outbox invalidation** across services or when direct dual writes are unreliable. Consumers must be idempotent and should use entity versions or ordered partitions when ordering matters.
+- For money, inventory, authorization, or other correctness-critical reads, use the authoritative database/transactional service or a consistency strategy that proves the required guarantee. Do not depend on a best-effort cache invalidation.
+
+## 7. Rapid diagnostic checklist
+
+### Pod remains `Pending`
+
+1. `kubectl describe pod` → inspect `FailedScheduling` events.
+2. Confirm all selectors, affinities, tolerations, resource requests, topology constraints, and PVC zones can match at least one node.
+3. Check whether the configured autoscaler can provision a node matching all those constraints.
+4. Check GKE ComputeClass fallback/priority, quota, machine family and disk compatibility; or AWS NodePool/node-group instance types, labels, zones, capacity type, subnet/quota.
+5. Remove accidental hard constraints, widen compatible instance families/zones, or request the correct class. Do not remove a real hardware/security requirement just to make the Pod run.
+
+### Redis stale data or database overload
+
+1. Compare cache hit/miss, evictions, TTLs, and Redis latency with database query rate/latency.
+2. Check whether writes commit before invalidation and whether invalidation failures are retried/observed.
+3. Look for stampedes, hot keys, stale repopulation races, and event lag.
+4. Verify behavior after Redis restart/flush: bounded database load, safe cache warmup, and no dependency on cache as the durable source.
+5. State the allowed staleness window and route correctness-critical operations accordingly.
+
+## 8. Interview questions and concise answer cues
+
+1. **Why is a Pod still Pending in Autopilot?** Check `FailedScheduling`, selector and ComputeClass rules, `whenUnsatisfiable`, storage compatibility, resource limits, quota, location, and provider capacity. Autopilot may use a configured fallback, or leave the Pod pending; it is not one universal behavior.
+2. **When would you use Balanced versus Scale-Out?** Balanced for a larger CPU/memory envelope and supported CPU platform choices; Scale-Out for its single-thread-per-core profile and horizontal workloads. Verify architecture/image compatibility and current backing options.
+3. **Does `nodeSelector` create a node?** No. It constrains placement. A cluster autoscaler/provisioner must be configured to create matching capacity.
+4. **How do you spread replicas across zones?** Define topology spread/anti-affinity and eligible zones, then ensure autoscaling, quotas, storage topology, and surviving capacity can honor the policy.
+5. **How do you pass AWS instance types to EKS?** Define the allowed types in the managed node group or provisioner; schedule Pods using stable labels/requirements. Do not set a single type in a launch template and also pass a separate instance-type list.
+6. **How do you choose a GCS bucket configuration?** Start from location/residency, latency, read frequency, retrieval economics, retention/recovery, and IAM policy; then set class/autoclass and lifecycle.
+7. **How do you keep Redis synchronized with a database?** State the source of truth, write order, invalidation mechanism, stale window, failure repair, and cache-loss behavior. There is no generic atomic Redis+SQL commit.
+8. **When is write-behind unacceptable?** When acknowledged data cannot be lost or delayed, such as ledger-like state, unless the write pipeline has a durable log and a separately proven recovery contract.
+9. **How is a PDB different from a PriorityClass?** A PDB limits voluntary evictions; a PriorityClass orders scheduling and can allow preemption. Neither reserves capacity or guarantees availability.
+10. **How should a Pod access GCS or S3?** Give it a dedicated Kubernetes ServiceAccount, federate that identity to a least-privilege cloud principal, and avoid long-lived key files or broad node roles. Verify access through cloud audit logs.
+
+## Click-to-reveal practice
+
+Try answering each scenario aloud before opening the answer. These native Markdown disclosures work in GitHub and most Markdown previews; no JavaScript or extra tooling is needed.
+
+<details>
+<summary>A GKE Autopilot Pod needs an exact machine family, but that capacity is unavailable. What happens?</summary>
+
+A hard selector/affinity cannot be ignored. The Pod may remain `Pending` while scale-up fails or retries. A configured ComputeClass fallback can use another family only if it is permitted and still satisfies the Pod's hard resource, accelerator, storage, and placement requirements. Check Pod events, ComputeClass rules, quota, and zone capacity.
+
+</details>
+
+<details>
+<summary>Does Autopilot `Balanced`, the Standard autoscaling profile `balanced`, or topology spread balance the same thing?</summary>
+
+No. Autopilot `Balanced` is a workload compute class; the Standard autoscaling profile `balanced` retains more spare capacity; topology spread distributes matching Pods across eligible zones or nodes. Only the last one directly expresses replica placement balance.
+
+</details>
+
+<details>
+<summary>A Pod has a high PriorityClass, but a node drain is blocked by its PDB. Does priority override the PDB?</summary>
+
+No. Priority affects scheduling order and possible preemption. A PDB limits voluntary eviction through the Eviction API. If `disruptionsAllowed` is zero, add healthy replicas/capacity or change the maintenance plan; do not assume higher priority makes the drain safe.
+
+</details>
+
+<details>
+<summary>Where do you configure an EKS EC2 type, and what should the Pod select?</summary>
+
+Configure allowed instance types in the managed node group, launch-template path, or provisioner such as Karpenter. The Pod should normally select a stable workload label/affinity, not assume a `nodeSelector` will create an EC2 instance. Confirm the autoscaler can provision matching capacity.
+
+</details>
+
+<details>
+<summary>A GCS bucket's access pattern is unknown and the data must be recoverable. What do you choose?</summary>
+
+Evaluate Autoclass against an explicit class/lifecycle policy; choose the bucket location separately for residency and recovery needs. Add least-privilege IAM, public access prevention, and the required versioning/soft-delete/retention controls. Test restore—the storage class and encryption setting alone are not a recovery plan.
+
+</details>
+
+<details>
+<summary>A service writes to its database and Redis cache. Which write pattern is the safe default?</summary>
+
+For a cache, commonly commit the database first and then invalidate Redis, with a TTL as a backstop. This is still eventually consistent and has stale-fill races. Use an outbox/CDC path for reliable asynchronous invalidation when needed; reserve write-behind for workloads with an explicitly accepted durability window.
+
+</details>
+
 ## References
 
 - [Kubernetes Pod assignment](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), [taints and tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), and [topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).
 - GKE [Balanced and Scale-Out ComputeClasses](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/balanced-scale-out-autopilot), [ComputeClasses and fallback behavior](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-compute-classes), [Autopilot troubleshooting](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/autopilot-clusters), and [cluster autoscaling profiles](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler).
 - EKS [managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html), [launch templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html), and [EKS Auto Mode NodePools](https://docs.aws.amazon.com/eks/latest/userguide/create-node-pool.html).
+- Graviton [price/performance overview](https://aws.amazon.com/ec2/graviton/) and [EKS compute cost optimization guidance](https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html); use the [EC2 On-Demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/) for current regional prices.
 - Cloud Storage [locations](https://docs.cloud.google.com/storage/docs/locations), [storage classes](https://docs.cloud.google.com/storage/docs/storage-classes), [uniform bucket-level access](https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access), [object versioning](https://docs.cloud.google.com/storage/docs/object-versioning), [soft delete](https://docs.cloud.google.com/storage/docs/soft-delete), and [lifecycle management](https://docs.cloud.google.com/storage/docs/lifecycle).
+- Workload identity: [Workload Identity Federation for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity), [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-association.html), and [IAM Roles for Service Accounts (IRSA)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html).
 - Redis caching: [AWS database caching strategies](https://docs.aws.amazon.com/whitepapers/latest/database-caching-strategies-using-redis/types-of-database-caching.html) and [ElastiCache caching strategies](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html).

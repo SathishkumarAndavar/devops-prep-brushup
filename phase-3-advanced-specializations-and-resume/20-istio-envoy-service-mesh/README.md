@@ -2,6 +2,8 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 803-830. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [specialist-topic guide](../../preparation/10-specializations.md) to discuss mesh ownership, failure modes, and operational trade-offs.
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).

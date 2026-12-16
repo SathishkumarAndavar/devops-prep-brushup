@@ -2,11 +2,34 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 161-169. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Pair this bank with the [hands-on Linux and incident drills](../../preparation/12-labs-and-runbooks.md).
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
+### Supplemental quick glance: Linux incident triage
+
+```mermaid
+flowchart TD
+    IMPACT[Confirm scope and start time] --> CPU{CPU pressure?}
+    CPU -- Yes --> PROC[Find hot process/thread and run queue]
+    CPU -- No --> MEM{Memory or swap pressure?}
+    MEM -- Yes --> OOM[Check RSS, reclaim, OOM events, and limits]
+    MEM -- No --> IO{Disk or network wait?}
+    IO -- Disk --> DISK[Check latency, queue, space, and inode use]
+    IO -- Network --> NET[Check sockets, retransmits, routes, and listener]
+    PROC --> CHANGE[Correlate evidence with changes]
+    OOM --> CHANGE
+    DISK --> CHANGE
+    NET --> CHANGE
+    CHANGE --> MIT[Apply reversible mitigation]
+    MIT --> VERIFY[Verify service-level recovery]
+```
+
+The branch is a starting order, not a claim that only one resource can be constrained. Use the [hands-on runbook drills](../../preparation/12-labs-and-runbooks.md) for commands and evidence prompts.
 
 
 ## Original PDF page 161

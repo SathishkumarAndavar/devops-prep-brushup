@@ -2,9 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 278-325. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [Kubernetes request-to-ready guide](../../preparation/04-kubernetes.md), then practice the [node selection and cloud hardware follow-ups](../../preparation/13-node-selection-storage-cache.md).
+
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md), the [editable supplemental flows](../../diagrams/README.md), and the [node selection and GKE/EKS hardware guide](../../preparation/13-node-selection-storage-cache.md).
 
 ### Kubernetes control plane — supplied PDF page 5
 

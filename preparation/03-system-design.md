@@ -138,4 +138,13 @@ Where \(\lambda\) is requests/second, \(c\) is CPU-seconds/request, \(u\) is tar
 
 Draw the architecture, trace one successful checkout, then remove one dependency. Explain customer impact, safe response, idempotency, telemetry, and the recovery procedure. Finish with one trade-off you would validate using a load test or game day.
 
-Related material: [source diagrams](../source-materials/visuals/README.md), [original system design questions](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity study set](../16-capacity-reliability-leadership/README.md).
+Related material: [source diagrams](../source-materials/visuals/README.md), [original system design questions](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity study set](../supplemental-practice/16-capacity-reliability-leadership/README.md).
+
+## Quick self-check
+
+<details>
+<summary>The payment provider times out after receiving an authorization request. How does checkout avoid a duplicate charge?</summary>
+
+Do not treat a timeout as a decline. Persist a pending/reconciliation state, retry with the provider's idempotency key where supported, and query or reconcile the provider result before creating another authorization. Return a stable order reference and make customer retries idempotent. State which data is authoritative and how an operator resolves an ambiguous outcome.
+
+</details>

@@ -47,32 +47,39 @@ These diagrams are whiteboard references from the supplied PDF, not evidence tha
 
 ### Multi-region design — Q12
 
-![Source diagram of multi-region routing, primary and secondary regions, and replicated data](../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
+![Source diagram of multi-region routing, primary and secondary regions, and replicated data](../../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
 
 Use it to explain routing health, write ownership, replication lag, failover criteria, recovery objectives, and failback testing.
 
 ### Kubernetes platform — Q5, Q13, and Q15
 
-![Source diagram of a Kubernetes production platform with control plane, worker nodes, ingress, and workloads](../source-materials/visuals/kubernetes-production-architecture-p81.jpg)
+![Source diagram of a Kubernetes production platform with control plane, worker nodes, ingress, and workloads](../../source-materials/visuals/kubernetes-production-architecture-p81.jpg)
 
 Use it to explain cluster boundaries, workload placement, platform ownership, rollout safety, and operational signals.
 
 ### Reliability and observability — Q6 through Q8
 
-![Source diagram of centralized telemetry flowing through an OpenTelemetry collector into metrics, logs, traces, dashboards, and alerts](../source-materials/visuals/centralized-observability-p03.jpg)
+![Source diagram of centralized telemetry flowing through an OpenTelemetry collector into metrics, logs, traces, dashboards, and alerts](../../source-materials/visuals/centralized-observability-p03.jpg)
 
 Use it to connect SLIs to user journeys, explain alerting and incident response, and distinguish service objectives from a contractual SLA.
 
 ### CI/CD and GitOps — Q14 and Q17
 
-![Source diagram of CI building an image and GitOps delivery to Kubernetes environments](../source-materials/visuals/cicd-gitops-p03.jpg)
+![Source diagram of CI building an image and GitOps delivery to Kubernetes environments](../../source-materials/visuals/cicd-gitops-p03.jpg)
 
 Use it to explain immutable artifacts, environment promotion, approval gates, rollback, and reconciliation. The source illustration has a spelling error in its title; “Continuous” is the correct spelling.
 
 ### LLM and AIOps — Q20
 
-![Source diagram of an AI-assisted Kubernetes incident response architecture](../source-materials/visuals/aiops-architecture-p82.jpg)
+![Source diagram of an AI-assisted Kubernetes incident response architecture](../../source-materials/visuals/aiops-architecture-p82.jpg)
 
 Use it to discuss bounded tool permissions, human approval for risky actions, evidence quality, audit logs, and how to measure whether AI improves incident outcomes.
 
-The complete [source visual index](../source-materials/visuals/README.md) includes page references and design review prompts. The [production request path, sequence, and incident flow](../diagrams/production-request-path.md) provides an editable supplemental walkthrough.
+The complete [source visual index](../../source-materials/visuals/README.md) includes page references and design review prompts. The [production request path, sequence, and incident flow](../../diagrams/production-request-path.md) provides an editable supplemental walkthrough.
+
+<details>
+<summary>Quick self-check: how do you make a resume metric credible under follow-up?</summary>
+
+Give the metric's definition, scope, baseline, time window, and measurement source; distinguish your contribution from the team's outcome. If one element is unknown, qualify the claim rather than inventing precision.
+
+</details>

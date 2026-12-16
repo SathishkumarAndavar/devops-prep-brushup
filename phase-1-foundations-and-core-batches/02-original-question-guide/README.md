@@ -2,11 +2,25 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 30-100. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [answer frameworks](../../preparation/02-answer-frameworks.md) to practice concise, evidence-based responses.
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
+### Supplemental quick glance: structure an interview answer
+
+```mermaid
+flowchart LR
+    Q[Clarify the question] --> A[State assumptions]
+    A --> D[Explain design or diagnosis]
+    D --> F[Trace one failure]
+    F --> T[Name trade-off and evidence]
+```
+
+Use this as a speaking aid, not as a replacement for the historical source text. For a fuller answer framework, see [answer frameworks](../../preparation/02-answer-frameworks.md).
 
 
 ## Original PDF page 30

@@ -13,6 +13,16 @@ This repository is organized for preparation first and source lookup second. The
 
 See the [curriculum map](preparation/README.md) for the full route.
 
+```mermaid
+flowchart LR
+    P[Pick a study plan] --> F[Learn an answer framework]
+    F --> D[Draw and explain a design]
+    D --> O[Practice operations and failures]
+    O --> B[Use source banks for retrieval]
+    B --> M[Run a mock and review weak areas]
+    M --> D
+```
+
 ## Reference library
 
 The source-preserving question sets are grouped by their original phases. Their numbering and ordering remain unchanged.
@@ -20,8 +30,7 @@ The source-preserving question sets are grouped by their original phases. Their 
 1. [Phase 1 — Foundations and core interview batches](phase-1-foundations-and-core-batches/README.md)
 2. [Phase 2 — Cloud, platform, SRE and architecture](phase-2-cloud-platform-sre-and-architecture/README.md)
 3. [Phase 3 — Advanced specializations and resume-based interview](phase-3-advanced-specializations-and-resume/README.md)
-4. [Supplemental capacity and reliability questions](16-capacity-reliability-leadership/README.md)
-5. [Resume-based interview practice](17-resume-based-interview/README.md)
+4. [Supplemental practice sets](supplemental-practice/README.md): capacity/reliability and resume-based Q&A
 
 ## Diagrams and page visuals
 
@@ -36,7 +45,18 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 - New material must be clearly labelled **Supplemental** or **Reconstructed**.
 - The seven source-archive parts remain available as a page-ordered audit trail.
 
-## Start here
+## Folder map
+
+| Folder | Purpose |
+|---|---|
+| `preparation/` | Curated study path, explanations, drills, and mock interview plan |
+| `phase-1-foundations-and-core-batches/`, `phase-2-cloud-platform-sre-and-architecture/`, `phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
+| `supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
+| `diagrams/` | Editable supplemental architecture and incident-flow diagrams |
+| `source-materials/` | Supplied PDF and extracted visual references |
+| `source-archive/` | Page-ordered source extracts and audit trail |
+
+## Repository references
 
 - [Phase map and source coverage](source-archive/README.md)
 - [Progress tracker](PROGRESS.md)

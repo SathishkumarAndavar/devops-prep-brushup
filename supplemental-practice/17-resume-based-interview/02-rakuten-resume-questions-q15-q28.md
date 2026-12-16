@@ -241,3 +241,12 @@ For each answer, prepare:
 - What you would improve if doing it again.
 
 Do not memorize metrics without being able to explain how they were measured.
+
+## Quick self-check
+
+<details>
+<summary>The SQL write commits, but Redis invalidation times out. What consistency contract do you explain?</summary>
+
+Treat SQL as authoritative, acknowledge that Redis may serve stale data temporarily, and make invalidation retryable through an outbox/CDC path with idempotent consumers. State the TTL/version safeguards, the stale window, and how concurrent cache fills avoid restoring an older value. For correctness-critical reads, bypass or validate the cache; do not describe the two writes as atomic.
+
+</details>

@@ -67,3 +67,12 @@ Examples of follow-up-proof claims:
 ## Principal-level discussion
 
 Connect local engineering work to service outcomes. Explain who owns a system, how teams adopt the change, what gets measured, what risks remain, and how you avoid creating a central team as a delivery bottleneck.
+
+## Quick self-check
+
+<details>
+<summary>A deployment doubled p95 latency. What is your first-minute answer?</summary>
+
+State the affected customer journey and scope, compare latency/errors/traffic/saturation with a known-good window, and correlate the change timeline. Offer one testable hypothesis and the smallest safe mitigation; name the user-facing signal that will verify recovery. Keep root cause labelled as a hypothesis until evidence supports it.
+
+</details>

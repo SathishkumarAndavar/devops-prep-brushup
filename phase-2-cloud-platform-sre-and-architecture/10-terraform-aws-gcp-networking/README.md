@@ -2,6 +2,8 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 429-478. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Pair these prompts with the [networking and security guide](../../preparation/05-networking-security.md) and its request-path troubleshooting flow.
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md), the [editable supplemental flows](../../diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md).

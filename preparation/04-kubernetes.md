@@ -102,6 +102,52 @@ Probe configuration is part of application reliability:
 | Mass endpoint loss | MaxUnavailable, draining, and external rate limits | Existing connections drain; traffic remains served |
 | Cluster/node outage | Multi-zone placement and spare capacity | Replicas remain distributed and customer SLIs recover |
 
+## PDB vs. PriorityClass: disruption budget is not scheduling priority
+
+| Control | What it controls | Example | Does not provide |
+|---|---|---|---|
+| **PodDisruptionBudget (PDB)** | How many selected Pods may be voluntarily evicted at once through the Eviction API | A three-replica service with `minAvailable: 2` normally permits one voluntary eviction while all replicas are healthy | Protection from node failure, direct Pod deletion, enough replacement capacity, or Deployment rollout limits |
+| **PriorityClass** | The relative scheduling priority of Pods; a pending high-priority Pod may preempt lower-priority Pods | A critical API Pod can be scheduled ahead of a batch Pod when capacity is constrained | Reserved capacity, a particular node, or protection from voluntary eviction |
+
+**Interview scenario:** A node drain is blocked even though replacement Pods have high priority. Check the PDB's `disruptionsAllowed`, healthy replica count, selector, and whether replacement capacity can satisfy the Pod's constraints. Priority does not override a PDB or create capacity. Conversely, a PDB does not guarantee that a pending high-priority Pod can be scheduled.
+
+```mermaid
+flowchart LR
+    DRAIN[Node drain requests eviction] --> PDB{PDB allows disruption?}
+    PDB -- No --> WAIT[Drain waits; restore healthy replicas or capacity]
+    PDB -- Yes --> EVICT[Evict Pod through API]
+    EVICT --> SCHED[Replacement Pod enters scheduler queue]
+    SCHED --> PRIO[PriorityClass orders Pod]
+    PRIO --> FIT{Matching node capacity?}
+    FIT -- Yes --> READY[Replacement becomes Ready]
+    FIT -- No --> PENDING[Pod stays Pending; provision feasible capacity]
+```
+
+```yaml
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: checkout
+spec:
+  minAvailable: 2
+  selector:
+    matchLabels:
+      app: checkout
+```
+
+```yaml
+apiVersion: scheduling.k8s.io/v1
+kind: PriorityClass
+metadata:
+  name: customer-critical
+value: 100000
+globalDefault: false
+preemptionPolicy: PreemptLowerPriority
+description: "For approved customer-critical workloads."
+```
+
+Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparingly and govern who can assign them; neither is an availability guarantee. See the deeper [PDB vs. PriorityClass explanation and eviction flow](13-node-selection-storage-cache.md#4-pdb-vs-priorityclass-protect-service-during-disruption).
+
 ## Operational details interviewers probe
 
 - **Requests and limits:** requests guide scheduling; CPU limits can throttle; memory limit breaches can trigger OOM kills.
@@ -111,4 +157,13 @@ Probe configuration is part of application reliability:
 - **Security:** least-privilege RBAC, workload identity, admission controls, image provenance, restricted Pod settings, and network policies.
 - **Upgrade:** validate API deprecations, control-plane/node skew policy, add-on compatibility, surge capacity, drain behavior, and rollback limits.
 
-Related: [Kubernetes question banks](../phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md), [operations and networking](../phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [security](../phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md), [source visual index](../source-materials/visuals/README.md).
+Related: [Kubernetes question banks](../phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md), [operations and networking](../phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [security](../phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md), [GKE Autopilot, EKS, and PDB follow-ups](13-node-selection-storage-cache.md), [source visual index](../source-materials/visuals/README.md).
+
+## Quick self-check
+
+<details>
+<summary>A Pod is Pending, and node autoscaling is enabled. What do you check before changing the selector?</summary>
+
+Read Pod events and scheduler reasons first. Check the combined resource requests, hard affinity/selector rules, taints/tolerations, topology and volume constraints, quota, and eligible node-group/provisioner limits. Autoscaling can add only configured compatible capacity; do not weaken a hard requirement until you confirm it is accidental and safe to change.
+
+</details>

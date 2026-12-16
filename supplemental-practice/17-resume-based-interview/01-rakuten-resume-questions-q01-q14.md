@@ -170,7 +170,7 @@ Provide standard cluster lifecycle automation, identity and RBAC, network polici
 
 Measure adoption, deployment lead time, incident rate, platform availability, upgrade compliance, and developer effort. Platform success is not the number of clusters created; it is the reduction in cognitive load and operational risk for product teams.
 
-For deeper follow-up on GKE node placement, Autopilot hardware constraints, balanced scale-out, and PDBs versus PriorityClasses, see the [node selection, cloud storage, and cache guide](../preparation/13-node-selection-storage-cache.md).
+For deeper follow-up on GKE node placement, Autopilot hardware constraints, balanced scale-out, and PDBs versus PriorityClasses, see the [node selection, cloud storage, and cache guide](../../preparation/13-node-selection-storage-cache.md).
 
 ## Q14. How do you make GitOps reliable at scale?
 
@@ -181,3 +181,12 @@ Keep desired state in version control, use reviewed changes, and reconcile conti
 Use repository structure and ownership boundaries that support many teams. Add policy validation, secret references rather than plaintext secrets, drift detection, health checks, progressive delivery, and clear rollback procedures. Control controller concurrency and API-server load at scale, and monitor reconciliation lag and failed syncs.
 
 GitOps does not remove the need for change management. It makes the desired state and its history explicit; operational safety still depends on validation, rollout strategy, and recovery design.
+
+## Quick self-check
+
+<details>
+<summary>How do you answer a resume question about a large migration without inventing impact?</summary>
+
+Separate your personal ownership from the team's work, describe the starting constraint and decision, then give only outcomes you can substantiate. Define each metric's baseline, time window, scope, and source. If an outcome was not measured, say what evidence you have and what you would measure next; do not convert an estimate into a claimed result.
+
+</details>

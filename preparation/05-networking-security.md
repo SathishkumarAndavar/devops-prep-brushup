@@ -45,6 +45,62 @@ sequenceDiagram
 4. TLS negotiates cryptographic parameters and proves server identity using a certificate chain and client trust store. Certificate expiry, hostname mismatch, or an incomplete chain is a certificate result, not a network-route failure.
 5. HTTP routing then uses host, path, method, authentication, and gateway policy. A successful handshake can still be followed by 401, 403, 404, 429, 503, or application timeout.
 
+## DNS record types: what each one answers
+
+DNS records map a name to data. Think about the **owner name**, **record type**, **value**, and **TTL** together. A resolver may keep an answer until its TTL expires, so changing an authoritative record does not instantly update every client.
+
+| Record | Purpose | Example / interview detail |
+|---|---|---|
+| `A` | Hostname to IPv4 address | `api.example.com → 192.0.2.10` |
+| `AAAA` | Hostname to IPv6 address | `api.example.com → 2001:db8::10` |
+| `CNAME` | Alias one DNS name to another name | `www → edge.example.net`; a CNAME owner generally cannot also have other record types, and is not normally used at a zone apex |
+| `MX` | Mail exchanger and preference for a domain | Lower preference value is tried first; mail targets should resolve to address records |
+| `TXT` | Arbitrary text used by verification and email policy | SPF, DKIM, DMARC, and domain ownership checks commonly use TXT records |
+| `NS` | Nameservers authoritative for a zone or delegated subdomain | Delegation tells resolvers which servers to ask next |
+| `SOA` | Zone authority metadata and serial/timer values | Used in zone administration and secondary refresh behavior |
+| `PTR` | Reverse lookup from IP address to name | IPv4 uses `in-addr.arpa`; IPv6 uses `ip6.arpa`; commonly used for diagnostics and mail checks |
+| `SRV` | Service discovery with priority, weight, port, and target | `_service._proto.name`; used by protocols that define SRV lookup |
+| `CAA` | Which certificate authorities may issue certificates for a domain | Helps constrain certificate issuance; it is not a TLS certificate itself |
+
+Cloud DNS products may offer `ALIAS`, `ANAME`, or alias/flattening features to point a zone apex at a changing service endpoint. These are provider features, not a standard DNS record type. Do not confuse a DNS alias with a CNAME when explaining portability or zone-file behavior.
+
+**Quick interview checks:** `A` is IPv4 and `AAAA` is IPv6; `MX` routes email; `NS` delegates authority; `PTR` is reverse DNS; `CNAME` aliases a name; TTL bounds resolver caching. DNS chooses or advertises an endpoint, while the load balancer handles health-aware traffic distribution after the client resolves and connects.
+
+## Load-balancer algorithms and when to use them
+
+First say which layer is balancing. A Layer 4 balancer sees connection-level data such as IPs and ports. A Layer 7 balancer can route HTTP requests using host, path, headers, cookies, and application health. The configured algorithm only works as intended when health checks, draining, and endpoint capacity are also correct.
+
+| Algorithm | How it chooses | Useful for | Watch out for |
+|---|---|---|---|
+| **Round robin** | Sends each new eligible connection/request to the next target | Similar targets and short, similar requests | Uneven target size or long-lived connections can create imbalance |
+| **Weighted round robin** | Sends traffic in configured proportions | Targets with different capacity, such as 2:1:1 | Weights become stale if actual capacity or load changes |
+| **Least connections** | Chooses the target with fewer active connections | Long-lived or variable-duration connections | Connection count may not reflect CPU or request cost |
+| **Weighted least connections** | Considers active connections relative to target weight/capacity | Unequal servers with persistent connections | Requires sensible weights and accurate health state |
+| **Least outstanding requests / least requests** | Chooses a target with fewer in-flight requests, sometimes weighted | HTTP workloads with requests of different durations | Availability and precise behavior are implementation-specific |
+| **IP hash / consistent hash** | Hashes client or request key to a target | Locality or cache affinity when key stability matters | Hot keys and membership changes can skew traffic; do not use as a substitute for shared session storage |
+| **Random two choices** | Samples two targets and picks the less loaded one | Large pools where low coordination is useful | Load signal and tie-breaking vary by implementation |
+| **Least response time / latency-aware** | Prefers targets with better observed response time, often with active-connection weighting | Heterogeneous targets and latency-sensitive traffic | Can amplify noisy measurements or oscillate without smoothing |
+
+```mermaid
+flowchart TD
+    REQ[Incoming connection or request] --> LAYER{What can the balancer inspect?}
+    LAYER -->|IP, port, connection state| L4[Layer 4: connection algorithm]
+    LAYER -->|HTTP host/path/header/cookie| L7[Layer 7: request routing and algorithm]
+    L4 --> HEALTH[Remove unhealthy targets; respect draining]
+    L7 --> HEALTH
+    HEALTH --> ALG{Traffic pattern and target capacity?}
+    ALG -->|Similar short work| RR[Round robin]
+    ALG -->|Unequal capacity| WRR[Weighted algorithm]
+    ALG -->|Long or variable connections| LC[Least connections / outstanding requests]
+    ALG -->|Affinity required| HASH[Consistent hash; plan for hot keys]
+    RR --> METRIC[Validate latency, errors, active work, and distribution]
+    WRR --> METRIC
+    LC --> METRIC
+    HASH --> METRIC
+```
+
+**Practical scenario:** If one target handles WebSockets lasting hours and another handles short requests, round robin by connection can look numerically balanced while active work is not. Compare active connections and resource saturation; consider least connections or a request-aware algorithm, and confirm connection draining during deployments. For ordinary stateless HTTP services, start with a simple algorithm and prove a more complex one improves measured latency or utilization.
+
 When answering, distinguish the OSI-ish hop, where it failed, and what evidence proves that conclusion:
 
 | Symptom | Strong evidence | Next check |
@@ -68,6 +124,8 @@ flowchart LR
 ```
 
 Describe identity as a chain of **principal + authentication + authorization + resource scope + audit trail**. A service account name is not enough: explain audience, token lifetime, issuer trust, role binding, namespace scope, network reachability, and revoke/rotate behavior.
+
+For a Pod calling cloud APIs, use workload identity instead of a static cloud key in a Secret: GKE Workload Identity Federation for GKE, or EKS Pod Identity/IRSA. See the [platform guide's bucket access flow](13-node-selection-storage-cache.md#give-workloads-bucket-access-without-static-keys) for the identity-to-IAM-to-bucket sequence.
 
 For a security interview, cover both **authentication** and **authorization**:
 
@@ -142,4 +200,13 @@ flowchart TD
 
 Use mitigation first when impact is clear and the action is reversible. Preserve packet/TCP/TLS evidence or trace IDs for the review, but never copy secrets or private payloads into interview notes.
 
-Related: [cloud networking question bank](../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [DNS/TLS source diagrams](../source-materials/visuals/README.md), [Kubernetes operations](04-kubernetes.md).
+Related: [cloud networking question bank](../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [DNS/TLS source diagrams](../source-materials/visuals/README.md), [Kubernetes operations](04-kubernetes.md), [database types and sizing formulas](08-data-dr.md#database-types-use-cases-and-first-order-sizing-formulas).
+
+## Quick self-check
+
+<details>
+<summary>DNS resolves and TLS succeeds, but the client gets HTTP 503. Which layer do you investigate next?</summary>
+
+Move inward from the gateway/load balancer: inspect backend health, routing rules, readiness, EndpointSlices, connection draining, and upstream timeout/reset evidence. Correlate a request or trace ID with application and dependency signals. DNS and TLS success prove earlier hops, not that a healthy application endpoint served the request.
+
+</details>

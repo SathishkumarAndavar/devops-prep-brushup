@@ -17,3 +17,17 @@ Topic pages include a **Visual companion** section where the supplied PDF has a 
 9. [Kubernetes security — Batch 4, Q166–Q220](09-kubernetes-security-batch-4/README.md)
 
 Each topic file retains original PDF page headings. Use those page numbers to locate diagrams in the original source PDF.
+
+## Fast review route
+
+```mermaid
+flowchart LR
+    PLAN[Interview plan] --> FUND[Core concepts and resources]
+    FUND --> LINUX[Linux troubleshooting]
+    LINUX --> DESIGN[System design]
+    DESIGN --> K8S[Kubernetes architecture and operations]
+    K8S --> SEC[Security]
+    SEC --> RETRIEVE[Return to weak questions]
+```
+
+Use the source banks to test recall, then follow each topic's **Study companion** link for a structured explanation or hands-on drill. Keep source wording and numbering intact.

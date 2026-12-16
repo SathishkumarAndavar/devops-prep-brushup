@@ -71,3 +71,12 @@ After every practice answer, use the following order of review:
 4. Did I explain what fails, what the customer sees, and how recovery works?
 5. Did I define one key trade-off and its operating cost?
 6. Could I answer three likely follow-ups without relying on a script?
+
+## Quick self-check
+
+<details>
+<summary>You have 30 minutes left before a mock interview. How do you use them?</summary>
+
+**A useful answer:** spend the first few minutes listing weak areas from prior practice, then rehearse one core answer aloud without notes, draw its critical path from memory, and inject one failure. Use the remaining time to verify the recovery and trade-off, then write one concrete improvement. Avoid starting a new topic or rereading passively.
+
+</details>

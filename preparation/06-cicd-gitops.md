@@ -68,3 +68,12 @@ Track deployment frequency, change lead time, change failure rate, time to resto
 Common failures include mutable tags, untrusted build inputs, long-lived credentials, hidden manual changes, stale GitOps reconciliation, incompatible database migrations, and automated rollouts without a meaningful customer-health signal.
 
 Related: [CI/CD and GitOps questions](../phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md), [source CI/CD visual](../source-materials/visuals/cicd-gitops-p03.jpg), [production request and incident flow](../diagrams/production-request-path.md).
+
+## Quick self-check
+
+<details>
+<summary>A canary passes Pod health checks, but checkout success falls. Do you continue rollout?</summary>
+
+Pause or abort against the customer/business guardrail. Pod health is not proof of journey health. Verify the SLI and rollout population, check recent artifact/config/schema changes, and use the predefined rollback or traffic-shift path. Confirm recovery from the customer journey and account for any irreversible data or external side effects.
+
+</details>

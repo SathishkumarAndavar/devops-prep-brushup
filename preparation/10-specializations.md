@@ -49,3 +49,12 @@ Reference: [AI/LLM/AIOps bank](../phase-3-advanced-specializations-and-resume/17
 Translate the design into provider-neutral concepts first: identity, network boundaries, routing, managed Kubernetes, load balancing, DNS, encryption, and quotas. Then name the AWS/GCP/Azure service only when it changes the design. For Terraform, explain state ownership, locking, module boundaries, plan review, drift, secret separation, and safe resource replacement.
 
 Reference: [Terraform/AWS/GCP bank](../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [source visual index](../source-materials/visuals/README.md).
+
+## Quick self-check
+
+<details>
+<summary>An incident assistant recommends restarting a production database. What guardrails do you require?</summary>
+
+Keep the assistant read-only by default, require evidence links and an explicit confidence/uncertainty statement, and scope tools to least privilege. A restart is a high-impact action: require human approval, a documented runbook, a preflight check, an auditable action record, and a verification/rollback plan. Measure whether the assistant improves time-to-triage without increasing unsafe actions.
+
+</details>

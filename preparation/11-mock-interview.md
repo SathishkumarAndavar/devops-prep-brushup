@@ -50,3 +50,12 @@ For each score below 3, write the specific revision before retrying:
 | Trade-offs | “What cost or limitation did I avoid naming?” |
 | Evidence | “Which metric or event would prove this statement?” |
 | Communication | “Where did I become too abstract or too detailed?” |
+
+## Quick self-check
+
+<details>
+<summary>You have 20 minutes to design a checkout service. What sequence keeps the answer focused?</summary>
+
+Clarify the journey and SLOs; state assumptions; draw the synchronous request path and authoritative data; estimate one bottleneck; explain idempotency and one failure; then name telemetry, recovery, and a trade-off to validate. Invite a constraint change rather than listing every technology you know.
+
+</details>

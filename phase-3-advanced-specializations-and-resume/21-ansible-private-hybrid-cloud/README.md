@@ -2,11 +2,29 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 831-852. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
+**Study companion:** Use the [specialist-topic guide](../../preparation/10-specializations.md) to rehearse idempotence, staged rollout, and partial-failure recovery.
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
+### Supplemental quick glance: safe Ansible rollout
+
+```mermaid
+flowchart LR
+    INV[Resolve inventory and groups] --> CHECK[Validate syntax, variables, and secrets]
+    CHECK --> PLAN[Check mode or targeted preflight]
+    PLAN --> BATCH[Apply to a small serial batch]
+    BATCH --> ASSERT[Assert service health and desired state]
+    ASSERT -->|Healthy| NEXT[Continue to next batch]
+    ASSERT -->|Failure| STOP[Stop rollout and preserve evidence]
+    STOP --> RECOVER[Rollback or repair with an explicit recovery plan]
+    NEXT --> DONE[Verify fleet convergence and drift]
+```
+
+Idempotence means repeating a play converges to the declared state; it does not make a multi-host rollout atomic. Bound batch size, protect credentials, and define recovery for partial completion.
 
 
 ## Original PDF page 831

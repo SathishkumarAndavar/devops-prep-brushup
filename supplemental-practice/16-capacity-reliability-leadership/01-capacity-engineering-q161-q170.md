@@ -264,3 +264,12 @@ If impact is ongoing, roll back or mitigate the regression before attempting to 
 ## Follow-on questions
 
 The next reconstructed installment should continue with Q171–Q180: autoscaling signals and lag, Kubernetes capacity, memory pressure and OOM behavior, load shedding, graceful degradation, retry amplification, tail latency, concurrency limits, capacity testing during dependency failure, and cost-versus-headroom decisions.
+
+## Quick self-check
+
+<details>
+<summary>Peak demand doubles, but p99 latency rises fourfold. What would you measure before buying more capacity?</summary>
+
+Compare arrival rate, service time, queue depth, concurrency, and saturation at each dependency. Check for nonlinear contention, retries, hot keys, connection-pool limits, and cache-miss amplification. Load-test a representative traffic mix, then compare the least-cost safe mitigation—optimization, admission control, or added capacity—against the same latency and failure target.
+
+</details>

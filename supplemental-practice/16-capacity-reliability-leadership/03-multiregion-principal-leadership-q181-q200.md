@@ -262,4 +262,13 @@ The distinction is sustained organizational leverage, not title, meeting count, 
 
 ## Batch 16 reconstructed coverage
 
-This file completes the reconstructed Q161–Q200 sequence in this repository. It does **not** certify that the historical Batch 16 source has been recovered verbatim. See [SOURCE_INVENTORY.md](../SOURCE_INVENTORY.md).
+This file completes the reconstructed Q161–Q200 sequence in this repository. It does **not** certify that the historical Batch 16 source has been recovered verbatim. See [SOURCE_INVENTORY.md](../../SOURCE_INVENTORY.md).
+
+## Quick self-check
+
+<details>
+<summary>The primary region is unavailable and the replica is behind. Do you fail over immediately?</summary>
+
+Use the service's agreed RTO/RPO and the measured replication lag to quantify customer impact; confirm the old writer can be fenced and the target has capacity and quota. Follow the documented decision owner and consistency policy, then verify reads, writes, and reconciliation after promotion. If the replica is outside the acceptable loss window, explain the recovery choice rather than implying zero data loss.
+
+</details>
