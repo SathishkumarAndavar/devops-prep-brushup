@@ -62,6 +62,11 @@
     .cue-box { margin-top: 20px; padding: 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--surface-raised); }
     .cue-box[hidden] { display: none; }
     .cue-box h3 { margin: 0 0 8px; font-size: 1rem; }
+    .sample-answer { margin-top: 20px; padding: 18px; border: 1px solid var(--accent); border-radius: 12px; background: var(--surface-raised); }
+    .sample-answer[hidden] { display: none; }
+    .sample-answer h3 { margin: 0 0 10px; font-size: 1.05rem; }
+    .sample-answer p { margin: 10px 0; }
+    .answer-flow { overflow-x: auto; margin: 14px 0 0; padding: 14px; border-radius: 8px; background: var(--surface); font: .9rem/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre; }
     .cue-box ul { margin: 0; padding-left: 22px; }
     .cue-box li + li { margin-top: 5px; }
     .answer-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
@@ -106,7 +111,7 @@
     <header>
       <p class="eyebrow">Offline interview practice</p>
       <h1>Practice the reasoning, not the script.</h1>
-      <p class="intro">Preview the question map across 18 topics, follow a guided path or shuffle scenarios, answer aloud, then reveal a structured answer outline and follow-up points.</p>
+      <p class="intro">Preview the question map across 18 topics, follow a guided path or shuffle scenarios, answer aloud, then reveal a worked sample answer where available or review the follow-up checklist.</p>
     </header>
 
     <section class="toolbar" aria-label="Drill controls">
@@ -152,17 +157,23 @@
         <span class="timer" id="timer" role="timer" aria-label="Two minutes remaining">02:00</span>
         <button id="timer-toggle" type="button">Start timer</button>
         <button class="quiet" id="timer-reset" type="button">Reset timer</button>
-        <button class="quiet" id="cue-toggle" type="button" aria-expanded="false" aria-controls="cues">Reveal answer outline</button>
+        <button class="quiet" id="cue-toggle" type="button" aria-expanded="false" aria-controls="sample-answer cues">Reveal answer</button>
       </div>
 
+      <section class="sample-answer" id="sample-answer" hidden aria-live="polite">
+        <h3>Sample interview answer</h3>
+        <div id="answer-paragraphs"></div>
+        <pre class="answer-flow" id="answer-flow" hidden></pre>
+      </section>
+
       <section class="cue-box" id="cues" hidden aria-live="polite">
-        <h3>Answer outline · key points to explain</h3>
+        <h3>Interviewer follow-up checklist</h3>
         <ul id="cue-list"></ul>
       </section>
 
       <section class="score-area" aria-labelledby="score-heading">
         <h2 id="score-heading">How strong was your answer?</h2>
-        <p>Score yourself after comparing your response with the answer outline: 1 = missed the core issue; 4 = clear, accurate, and ready for follow-ups.</p>
+        <p>Score yourself after comparing your response with the sample answer or review checklist: 1 = missed the core issue; 4 = clear, accurate, and ready for follow-ups.</p>
         <div class="scores" role="group" aria-label="Self-score this answer from one to four">
           <button class="score-button" type="button" data-score="1" aria-pressed="false">1 · Retry</button>
           <button class="score-button" type="button" data-score="2" aria-pressed="false">2 · Gaps</button>
@@ -191,7 +202,7 @@
 
   <script>
     const questions = [
-      { id: "system-design", topic: "System design", level: "Architecture scenario", title: "Design a checkout service that stays available during a regional failure. Where do you start?", scenario: "The business wants fast checkout, no duplicate charges, and a recovery target under 15 minutes.", cues: ["Clarify traffic, consistency, latency, availability, RTO/RPO, and regulatory constraints before drawing components.", "Trace the request through edge, stateless services, queues, payment provider, and authoritative data stores.", "Identify failure domains, idempotency boundaries, backpressure, and how cross-region writes behave.", "Compare active-active with warm-standby costs and operational complexity; state measurable recovery tests."] },
+      { id: "system-design", topic: "System design", level: "Architecture scenario", title: "Design a checkout service that stays available during a regional failure. Where do you start?", scenario: "The business wants fast checkout, no duplicate charges, and a recovery target under 15 minutes.", answer: ["I would first confirm peak checkout rate, latency and availability targets, payment-provider limits, data residency, and the required RTO/RPO. I would treat preventing duplicate charges as a correctness requirement: every client submission carries an idempotency key, and the order/payment state machine records that key with a unique constraint.", "For the request path, global DNS or an anycast edge sends users to a healthy region. A regional load balancer routes to stateless checkout services. The service validates the cart and reserves inventory, writes a durable order record, and publishes work through a transactional outbox to a queue. A payment worker calls the provider with the same idempotency key; the result updates the order and emits an event for confirmation. Retries use bounded backoff and never create a second charge. The database remains the source of truth; Redis may cache catalog or session data but is not authoritative for payment state.", "I would deploy the application and queue consumers in at least two regions, keep images/configuration available in both, and replicate the order data using a design whose consistency matches the business rule. I would avoid unconstrained dual writes to two regional databases: during a partition that can create conflicting orders. A practical baseline is one writable primary region with tested cross-region replication and a warm, pre-provisioned standby that can be promoted. If the business requires active-active writes, I would define ownership/sharding or conflict resolution explicitly and test payment idempotency across regions.", "On regional failure, health checks remove the failed region from traffic, the surviving region accepts requests, and operators or automation promote the replica only after fencing the old writer to prevent split brain. The recovery runbook verifies replication lag and data integrity, resumes queue processing safely, and reconciles uncertain payment outcomes with the provider before retrying. I would test this with regular game days and measure failover time, lost/duplicated orders, payment reconciliation, and recovery against the 15-minute RTO and agreed RPO.", "I would start with warm standby because it has simpler data ownership and lower conflict risk. I would choose active-active only if measured availability or latency needs justify its extra write-consistency and operational complexity. In either design, I would load-test failover capacity and include database, queue, DNS/client caching, credentials, quotas, and payment-provider dependencies in the recovery exercise."], answerFlow: "Client → Global routing → Healthy regional LB → Checkout API\n                                        ├─ Order DB (idempotency key + state machine)\n                                        ├─ Transactional outbox → Queue → Payment worker → Payment provider\n                                        └─ Cache for rebuildable reads only\n\nRegion A (writer) ── tested replication ──> Region B (warm standby)\nFailure: route traffic → fence old writer → promote/verify → drain queue → reconcile payments", cues: ["Clarify traffic, consistency, latency, availability, RTO/RPO, and regulatory constraints before drawing components.", "Trace the request through edge, stateless services, queues, payment provider, and authoritative data stores.", "Identify failure domains, idempotency boundaries, backpressure, and how cross-region writes behave.", "Compare active-active with warm-standby costs and operational complexity; state measurable recovery tests."] },
       { id: "linux-oom", topic: "Linux", level: "Troubleshooting scenario", title: "A Linux service is slow, but CPU is mostly idle. What do you inspect next?", scenario: "Users see latency spikes and occasional restarts; a CPU dashboard shows no sustained saturation.", cues: ["Check memory pressure, OOM kills, swap, major faults, and cgroup limits.", "Inspect disk latency, queue depth, file descriptors, socket states, and process/thread counts.", "Use tools such as vmstat, iostat, pidstat, ss, journal logs, and per-process metrics to narrow the cause.", "Correlate host signals with service latency and recent changes; mitigate the bottleneck and verify recovery."] },
       { id: "dns-failover", topic: "Networking", level: "DNS scenario", title: "DNS failover completed, but some clients still connect to the old region. Why?", scenario: "The authoritative record was updated five minutes ago, and health checks show the new region is serving traffic.", cues: ["Check recursive resolver, OS, browser, and application caches against the record TTL and actual answers.", "A TTL is a cache lifetime guidance, not a guarantee of instantaneous global convergence.", "Check record type, health-check policy, client connection reuse, and whether the old endpoint still accepts connections.", "Explain the full recovery path and test with resolver-specific lookups from affected regions."] },
       { id: "tls-handshake", topic: "Networking", level: "Protocol and security", title: "Walk through a TLS 1.2 and TLS 1.3 handshake. Why can one client fail while another succeeds?", scenario: "A service works from a modern browser but a legacy client reports handshake failure after a security policy change.", cues: ["Explain ClientHello negotiation, ephemeral key agreement, certificate identity/signature validation, Finished transcript checks, then symmetric AEAD application traffic.", "TLS 1.3 normally sends key shares in ClientHello and encrypts handshake messages after ServerHello; a common full TLS 1.2 ECDHE handshake uses more round trips.", "Compare supported versions, cipher suites, signature algorithms, SNI, ALPN, trust chain, hostname, and clock between clients.", "Use openssl s_client with -servername and version flags; separate TLS success from later HTTP routing or authorization failures."] },
@@ -254,6 +265,9 @@
     const cueBox = document.getElementById("cues");
     const cueList = document.getElementById("cue-list");
     const cueToggle = document.getElementById("cue-toggle");
+    const sampleAnswer = document.getElementById("sample-answer");
+    const answerParagraphs = document.getElementById("answer-paragraphs");
+    const answerFlow = document.getElementById("answer-flow");
     const timerDisplay = document.getElementById("timer");
     const announcer = document.getElementById("announcer");
     const scoreButtons = [...document.querySelectorAll(".score-button")];
@@ -383,8 +397,16 @@
         return item;
       }));
       cueBox.hidden = true;
+      sampleAnswer.hidden = true;
+      answerParagraphs.replaceChildren(...(question.answer || []).map((paragraph) => {
+        const item = document.createElement("p");
+        item.textContent = paragraph;
+        return item;
+      }));
+      answerFlow.textContent = question.answerFlow || "";
+      answerFlow.hidden = !question.answerFlow;
       cueToggle.setAttribute("aria-expanded", "false");
-      cueToggle.textContent = "Reveal answer outline";
+      cueToggle.textContent = question.answer ? "Reveal sample answer" : "Reveal interviewer cues";
       document.getElementById("saved-note").textContent = "";
       scoreButtons.forEach((button) => button.setAttribute("aria-pressed", String(store.scores[question.id] === Number(button.dataset.score))));
       resetTimer();
@@ -474,9 +496,11 @@
       renderQuestion(activePool()[0]);
     });
     cueToggle.addEventListener("click", () => {
-      cueBox.hidden = !cueBox.hidden;
-      cueToggle.setAttribute("aria-expanded", String(!cueBox.hidden));
-      cueToggle.textContent = cueBox.hidden ? "Reveal answer outline" : "Hide answer outline";
+      const reveal = sampleAnswer.hidden && cueBox.hidden;
+      sampleAnswer.hidden = !reveal;
+      cueBox.hidden = !reveal;
+      cueToggle.setAttribute("aria-expanded", String(reveal));
+      cueToggle.textContent = reveal ? "Hide answer and follow-ups" : current.answer ? "Reveal sample answer" : "Reveal interviewer cues";
     });
     document.getElementById("timer-toggle").addEventListener("click", (event) => {
       if (interval !== null) {

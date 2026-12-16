@@ -6,7 +6,7 @@ Open [interview-drill.html](interview-drill.html) in a browser for a fast retrie
 
 Open **Browse all topics and question prompts** to see the question map at a glance. Search titles and scenarios, select any prompt to preview it, or open its study guide and original question folder. The current drill contains 28 supplemental scenarios across 18 topic areas; the linked question folders contain the larger source banks. Topic cards on the root dashboard can open the drill with that topic preselected.
 
-For each prompt, answer aloud before starting the two-minute timer. **Reveal answer outline** shows the key points already attached to that scenario; the study-guide link opens the fuller explanation for the topic. Compare your response, score yourself from 1–4, then continue. The guided path loops after its final scenario; saved scores mark completed scenarios across both modes.
+For each prompt, answer aloud before starting the two-minute timer. **Reveal sample answer** opens a worked response where one is provided; **Reveal interviewer cues** shows the review checklist for other scenarios. The study-guide link opens the fuller topic explanation. Compare your response, score yourself from 1–4, then continue. The guided path loops after its final scenario; saved scores mark completed scenarios across both modes.
 
 The drill runs locally in the browser with no server or external dependencies. Your completed-question scores are stored in that browser's local storage; they are not sent anywhere. Use **Clear saved progress** if you want to reset the local score history.
 
