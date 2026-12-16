@@ -2,6 +2,10 @@
 
 Original pages 705–922. Advanced batch numbering is intentionally independent from Batches 1–10.
 
+## Visual study aids
+
+Topic pages include a **Visual companion** section where the supplied PDF has a relevant diagram. Browse the [source visual index](../source-materials/visuals/README.md) for LLM/AIOps and service-mesh visuals. The [editable request path, sequence, and incident flow](../diagrams/production-request-path.md) is a supplemental reference. Supplied-PDF physical page numbers refer to its 775-page edition; the ranges below refer to the separate historical 922-page edition.
+
 16. [Batch coverage/progress notes](16-batch-coverage-progress/README.md)
 17. [AI/LLM-driven SRE and AIOps — Batch 11](17-ai-llm-aiops/README.md)
 18. [Cassandra/distributed databases — Batch 12](18-cassandra-distributed-databases/README.md)

@@ -1,6 +1,17 @@
-# 12 cicd gitops release engineering
+# CI/CD, GitOps, and Release Engineering
 
-**Source:** Interview Preparation Plan.pdf, pages 519-565. Original numbering, answers, code, commands and ordering are retained. Use the matching phase PDF for all diagrams and page visuals.
+**Source:** Interview Preparation Plan.pdf, pages 519-565. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### CI/CD and GitOps — supplied PDF page 3
+
+![CI/CD and GitOps, extracted from supplied PDF physical page 3](../../source-materials/visuals/cicd-gitops-p03.jpg)
+
+**Review:** Trace commit-to-artifact-to-deployment promotion; verify provenance, approval, rollback, and reconciliation ownership.
+
 
 ## Original PDF page 519
 

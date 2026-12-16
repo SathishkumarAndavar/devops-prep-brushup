@@ -1,6 +1,23 @@
-# istio envoy and advanced service mesh
+# Istio, Envoy, and Service Mesh
 
-**Source:** Interview Preparation Plan.pdf, pages 803-830. Original question numbering, answers, examples, code and order are retained. See the Phase 3 source PDF for page diagrams and visuals.
+**Source:** Interview Preparation Plan.pdf, pages 803-830. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### Istio service mesh — supplied PDF page 8
+
+![Istio service mesh, extracted from supplied PDF physical page 8](../../source-materials/visuals/istio-service-mesh-p08.jpg)
+
+**Review:** Separate control-plane configuration from data-plane traffic; review certificate rotation, telemetry, and failure behavior.
+
+### Multi-cluster Kubernetes — supplied PDF page 3
+
+![Multi-cluster Kubernetes, extracted from supplied PDF physical page 3](../../source-materials/visuals/multicluster-kubernetes-p03.jpg)
+
+**Review:** Mark cluster trust boundaries, global routing ownership, cross-cluster identity, and behavior when the global control plane is unavailable.
+
 
 ## Original PDF page 803
 

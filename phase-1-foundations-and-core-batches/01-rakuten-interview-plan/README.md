@@ -1,6 +1,23 @@
-# 01 rakuten interview plan
+# Rakuten Interview Plan
 
-**Source:** Interview Preparation Plan.pdf, pages 1-29. Original question numbering, answers, examples and ordering are retained. See the phase source PDF for diagrams on these pages; no question sets are merged or renumbered.
+**Source:** Interview Preparation Plan.pdf, pages 1-29. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### E-commerce request architecture — supplied PDF page 3
+
+![E-commerce request architecture, extracted from supplied PDF physical page 3](../../source-materials/visuals/ecommerce-request-architecture-p03.jpg)
+
+**Review:** Trace the synchronous request path separately from queued background work; identify payment idempotency and data ownership.
+
+### Multi-cluster Kubernetes — supplied PDF page 3
+
+![Multi-cluster Kubernetes, extracted from supplied PDF physical page 3](../../source-materials/visuals/multicluster-kubernetes-p03.jpg)
+
+**Review:** Mark cluster trust boundaries, global routing ownership, cross-cluster identity, and behavior when the global control plane is unavailable.
+
 
 ## Original PDF page 1
 

@@ -1,6 +1,29 @@
-# 08 kubernetes operations networking batch 3
+# Kubernetes Operations and Networking — Batch 3
 
-**Source:** Interview Preparation Plan.pdf, pages 326-374. Original question numbering, answers, examples and ordering are retained. See the phase source PDF for diagrams on these pages; no question sets are merged or renumbered.
+**Source:** Interview Preparation Plan.pdf, pages 326-374. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### DNS and TLS request flow — supplied PDF page 9
+
+![DNS and TLS request flow, extracted from supplied PDF physical page 9](../../source-materials/visuals/dns-tls-request-flow-p09.jpg)
+
+**Review:** Follow cache lookup, recursive resolution, TCP establishment, TLS negotiation, and the HTTPS request.
+
+### Istio service mesh — supplied PDF page 8
+
+![Istio service mesh, extracted from supplied PDF physical page 8](../../source-materials/visuals/istio-service-mesh-p08.jpg)
+
+**Review:** Separate control-plane configuration from data-plane traffic; review certificate rotation, telemetry, and failure behavior.
+
+### TLS handshake sequence — supplied PDF page 46
+
+![TLS handshake sequence, extracted from supplied PDF physical page 46](../../source-materials/visuals/tls-handshake-sequence-p46.jpg)
+
+**Review:** Review certificate validation, negotiated keys, trust roots, and when application data can safely flow.
+
 
 ## Original PDF page 326
 

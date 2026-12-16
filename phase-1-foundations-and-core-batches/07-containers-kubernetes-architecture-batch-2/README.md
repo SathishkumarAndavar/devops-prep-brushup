@@ -1,6 +1,29 @@
-# 07 containers kubernetes architecture batch 2
+# Containers and Kubernetes Architecture — Batch 2
 
-**Source:** Interview Preparation Plan.pdf, pages 278-325. Original question numbering, answers, examples and ordering are retained. See the phase source PDF for diagrams on these pages; no question sets are merged or renumbered.
+**Source:** Interview Preparation Plan.pdf, pages 278-325. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### Kubernetes control plane — supplied PDF page 5
+
+![Kubernetes control plane, extracted from supplied PDF physical page 5](../../source-materials/visuals/kubernetes-control-plane-p05.jpg)
+
+**Review:** Separate API persistence, scheduling, reconciliation, node management, and runtime responsibilities.
+
+### Kubernetes Pod lifecycle — supplied PDF page 32
+
+![Kubernetes Pod lifecycle, extracted from supplied PDF physical page 32](../../source-materials/visuals/kubernetes-pod-lifecycle-p32.jpg)
+
+**Review:** Follow manifest admission, scheduling, sandbox and container startup, readiness, and graceful termination.
+
+### Kubernetes production architecture — supplied PDF page 81
+
+![Kubernetes production architecture, extracted from supplied PDF physical page 81](../../source-materials/visuals/kubernetes-production-architecture-p81.jpg)
+
+**Review:** Identify cluster boundaries, ingress, workload placement, and how delivery tooling reaches environments.
+
 
 ## Original PDF page 278
 

@@ -1,21 +1,17 @@
-# Diagram and visual preservation index
+# Architecture and diagram index
 
-**Do not replace original diagrams with recreated approximations.** The source PDF is the visual authority. Every topic extract includes its exact original PDF page heading; open that page in the source PDF to view the diagram in its original context.
+The [supplied PDF](../source-materials/Interview%20Preparation%20Plan.pdf) is included in this repository. Its extracted diagrams are indexed in the [source visual library](../source-materials/visuals/README.md). Those images preserve the supplied source; the supplemental diagrams below are editable reference flows and do not claim to reproduce source illustrations.
 
-## Diagram-bearing source areas
+## Supplemental diagrams
 
-- Pages 1–29: initial system-design, Kubernetes architecture, deployment pipeline and platform diagrams.
-- Pages 30–704: diagrams and illustrations embedded in the original question/answer batches; use the exact page headings in each topic folder.
-- Pages 705–906: advanced topic and resume-based material; use page headings in Phase 3.
-- Pages 907–922: repository-planning discussion.
+| Diagram | What it explains | Related study material |
+|---|---|---|
+| [Production request path, sequence, and incident flow](production-request-path.md) | Edge-to-database architecture, successful and failed request behavior, and a signal-led incident decision flow | [System design](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [Kubernetes operations](../phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [observability](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [capacity engineering](../16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md) |
 
-## Topic-to-source map
+## Finding original page visuals
 
-See the [source inventory](../SOURCE_INVENTORY.md) for the exact page ranges of all 23 topic folders. The page-ordered archive is retained under [source-archive](../source-archive/README.md).
+The [source visual library](../source-materials/visuals/README.md) maps extracted images to physical pages in the supplied 775-page PDF. The [source inventory](../SOURCE_INVENTORY.md) maps historical topic folders to the separate 922-page edition; do not cross-apply those page numbers. The page-ordered audit trail is in [source-archive](../source-archive/README.md).
 
-## Visual QA status
+## Rendering
 
-- The original source is 922 pages.
-- Phase topic extracts cover all 922 source pages across their mapped ranges (page 907–922 remains in the source archive).
-- Text exports preserve page references but do not embed raster page images.
-- Sanitized phase PDF companions preserve the original page layouts and diagrams. They are supplied separately with this repository update; they are not yet committed as binary assets in this Git repository.
+Diagrams use Mermaid fenced blocks. GitHub and many Markdown editors render them inline. In other viewers, use Mermaid Live Editor or a Mermaid-compatible preview to render the source blocks.

@@ -1,5 +1,11 @@
 # Preparation progress
 
+## Supplied source edition and visual update
+- [x] Stored the supplied 775-page `Interview Preparation Plan.pdf` under `source-materials/`.
+- [x] Extracted and indexed 20 source diagrams by physical page in the supplied edition.
+- [x] Added a visual companion section to all 23 topic folders; only directly relevant diagrams are embedded.
+- [x] Documented that this supplied PDF is a separate edition from the historical 922-page inventory below.
+
 ## Repository setup
 - [x] Public repository created
 - [x] README and study map committed

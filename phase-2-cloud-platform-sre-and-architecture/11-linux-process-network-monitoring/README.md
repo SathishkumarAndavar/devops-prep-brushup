@@ -1,6 +1,29 @@
-# 11 linux process network monitoring
+# Linux, Processes, Networking, and Monitoring
 
-**Source:** Interview Preparation Plan.pdf, pages 479-518. Original numbering, answers, code, commands and ordering are retained. Use the matching phase PDF for all diagrams and page visuals.
+**Source:** Interview Preparation Plan.pdf, pages 479-518. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### DNS and TLS request flow — supplied PDF page 9
+
+![DNS and TLS request flow, extracted from supplied PDF physical page 9](../../source-materials/visuals/dns-tls-request-flow-p09.jpg)
+
+**Review:** Follow cache lookup, recursive resolution, TCP establishment, TLS negotiation, and the HTTPS request.
+
+### Observability dashboard architecture — supplied PDF page 13
+
+![Observability dashboard architecture, extracted from supplied PDF physical page 13](../../source-materials/visuals/observability-dashboard-p13.jpg)
+
+**Review:** Trace collection, storage, query, and dashboard paths; check signal ownership and retention.
+
+### TLS handshake sequence — supplied PDF page 46
+
+![TLS handshake sequence, extracted from supplied PDF physical page 46](../../source-materials/visuals/tls-handshake-sequence-p46.jpg)
+
+**Review:** Review certificate validation, negotiated keys, trust roots, and when application data can safely flow.
+
 
 ## Original PDF page 479
 

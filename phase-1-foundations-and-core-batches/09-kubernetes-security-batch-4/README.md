@@ -1,6 +1,29 @@
-# 09 kubernetes security batch 4
+# Kubernetes Security — Batch 4
 
-**Source:** Interview Preparation Plan.pdf, pages 375-428. Original question numbering, answers, examples and ordering are retained. See the phase source PDF for diagrams on these pages; no question sets are merged or renumbered.
+**Source:** Interview Preparation Plan.pdf, pages 375-428. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### KMS envelope encryption — supplied PDF page 40
+
+![KMS envelope encryption, extracted from supplied PDF physical page 40](../../source-materials/visuals/kms-envelope-encryption-p40.jpg)
+
+**Review:** Distinguish data keys from key-encryption keys; check authorization, rotation, and recovery of encrypted data.
+
+### External Secrets rotation — supplied PDF page 42
+
+![External Secrets rotation, extracted from supplied PDF physical page 42](../../source-materials/visuals/external-secrets-rotation-p42.jpg)
+
+**Review:** Trace external secret retrieval, Kubernetes Secret refresh, workload reload, and safe old-credential overlap.
+
+### Secret-management architecture — supplied PDF page 82
+
+![Secret-management architecture, extracted from supplied PDF physical page 82](../../source-materials/visuals/secret-management-p82.jpg)
+
+**Review:** Follow secret ownership from external store to workload; verify least privilege, refresh, and revocation.
+
 
 ## Original PDF page 375
 

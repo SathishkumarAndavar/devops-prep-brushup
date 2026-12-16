@@ -2,6 +2,10 @@
 
 Original pages 429–704. Batch numbering and topic boundaries are preserved.
 
+## Visual study aids
+
+Topic pages include a **Visual companion** section where the supplied PDF has a relevant diagram. Browse the [source visual index](../source-materials/visuals/README.md) for cloud networking, DNS/TLS, CI/CD, observability, and disaster-recovery images. The [editable request path, sequence, and incident flow](../diagrams/production-request-path.md) connects service behavior with incident triage. Supplied-PDF physical page numbers refer to its 775-page edition; the ranges below refer to the separate historical 922-page edition.
+
 10. [Terraform/AWS/GCP networking — Batch 5, Q221–Q275](10-terraform-aws-gcp-networking/README.md)
 11. [Linux/process/network/monitoring — Batch 6, Q276–Q330](11-linux-process-network-monitoring/README.md)
 12. [CI/CD/GitOps/release engineering — Batch 7, Q331–Q385](12-cicd-gitops-release-engineering/README.md)

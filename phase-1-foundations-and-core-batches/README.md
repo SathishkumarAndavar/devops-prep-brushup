@@ -2,6 +2,10 @@
 
 Original pages 1–428. Every topic is kept in a separate folder; no question sets are merged.
 
+## Visual study aids
+
+Topic pages include a **Visual companion** section where the supplied PDF has a relevant diagram. Browse the [source visual index](../source-materials/visuals/README.md) for Kubernetes, networking, security, and system-design images. The [editable request path, sequence, and incident flow](../diagrams/production-request-path.md) provides a consistent end-to-end walkthrough. Supplied-PDF physical page numbers refer to its 775-page edition; the ranges below refer to the separate historical 922-page edition.
+
 1. [Rakuten interview plan](01-rakuten-interview-plan/README.md)
 2. [Original question guide](02-original-question-guide/README.md)
 3. [Public resources](03-public-resources/README.md)

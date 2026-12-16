@@ -1,6 +1,13 @@
-# 02 original question guide
+# Original Question Guide
 
-**Source:** Interview Preparation Plan.pdf, pages 30-100. Original question numbering, answers, examples and ordering are retained. See the phase source PDF for diagrams on these pages; no question sets are merged or renumbered.
+**Source:** Interview Preparation Plan.pdf, pages 30-100. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
+
 
 ## Original PDF page 30
 

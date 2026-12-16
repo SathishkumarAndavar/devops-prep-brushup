@@ -1,6 +1,23 @@
-# observability and opentelemetry
+# Observability and OpenTelemetry
 
-**Source:** Interview Preparation Plan.pdf, pages 566-609. Original numbering, answers, examples and ordering are retained. See the phase PDF for all page diagrams and visuals.
+**Source:** Interview Preparation Plan.pdf, pages 566-609. Original numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### Centralized observability — supplied PDF page 3
+
+![Centralized observability, extracted from supplied PDF physical page 3](../../source-materials/visuals/centralized-observability-p03.jpg)
+
+**Review:** Follow metrics, logs, and traces into storage and alerting; check retention, cardinality, access control, and telemetry failure behavior.
+
+### Observability dashboard architecture — supplied PDF page 13
+
+![Observability dashboard architecture, extracted from supplied PDF physical page 13](../../source-materials/visuals/observability-dashboard-p13.jpg)
+
+**Review:** Trace collection, storage, query, and dashboard paths; check signal ownership and retention.
+
 
 ## Original PDF page 566
 

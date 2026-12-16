@@ -1,6 +1,29 @@
-# 06 system design batch 1
+# System Design — Batch 1
 
-**Source:** Interview Preparation Plan.pdf, pages 170-277. Original question numbering, answers, examples and ordering are retained. See the phase source PDF for diagrams on these pages; no question sets are merged or renumbered.
+**Source:** Interview Preparation Plan.pdf, pages 170-277. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### E-commerce request architecture — supplied PDF page 3
+
+![E-commerce request architecture, extracted from supplied PDF physical page 3](../../source-materials/visuals/ecommerce-request-architecture-p03.jpg)
+
+**Review:** Trace the synchronous request path separately from queued background work; identify payment idempotency and data ownership.
+
+### Multi-region disaster recovery — supplied PDF page 3
+
+![Multi-region disaster recovery, extracted from supplied PDF physical page 3](../../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
+
+**Review:** Identify write ownership, replication lag, failover authority, split-brain prevention, and tested recovery objectives.
+
+### Highly available database architecture — supplied PDF page 82
+
+![Highly available database architecture, extracted from supplied PDF physical page 82](../../source-materials/visuals/ha-database-p82.jpg)
+
+**Review:** Review zone placement, read/write paths, health detection, failover authority, and replica lag.
+
 
 ## Original PDF page 170
 

@@ -12,7 +12,14 @@ Each topic has its own folder and its own original-page extract. Source PDF page
 
 ## Diagrams and page visuals
 
-The uploaded 922-page PDF is the visual source of truth. Topic extracts explicitly retain the original PDF page number for each page, so diagrams remain traceable to their exact source page and are not replaced with newly drawn approximations. See [diagram and visual index](diagrams/README.md). The source PDF itself is not committed here yet; sanitized Phase 1/2/3 PDF companions are supplied alongside this repository update so every original page visual remains available.
+The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](diagrams/README.md) links extracted source images and supplemental architecture, request-sequence, and incident-flow diagrams.
+
+## Suggested study path
+
+1. Start with the [Rakuten interview plan](phase-1-foundations-and-core-batches/01-rakuten-interview-plan/README.md) and [system design batch](phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md).
+2. Use the [production request path diagrams](diagrams/production-request-path.md) to connect networking, Kubernetes, observability, and incident response.
+3. Continue through [cloud and platform engineering](phase-2-cloud-platform-sre-and-architecture/README.md), then [advanced specializations](phase-3-advanced-specializations-and-resume/README.md).
+4. Use the [supplemental capacity and reliability questions](16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md) to practice quantitative trade-offs.
 
 ## Source integrity
 
@@ -28,6 +35,7 @@ The uploaded 922-page PDF is the visual source of truth. Topic extracts explicit
 - [Phase map and source coverage](source-archive/README.md)
 - [Progress tracker](PROGRESS.md)
 - [Source inventory](SOURCE_INVENTORY.md)
+- [Architecture and flow diagrams](diagrams/README.md)
 
 ## Disclaimer
 

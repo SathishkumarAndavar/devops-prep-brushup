@@ -1,6 +1,23 @@
-# 10 terraform aws gcp networking
+# Terraform, AWS, GCP, and Networking
 
-**Source:** Interview Preparation Plan.pdf, pages 429-478. Original numbering, answers, code, commands and ordering are retained. Use the matching phase PDF for all diagrams and page visuals.
+**Source:** Interview Preparation Plan.pdf, pages 429-478. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
+
+## Visual companion
+
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../source-materials/visuals/README.md) and the [editable supplemental flows](../../diagrams/README.md).
+
+### GCP networking — supplied PDF page 82
+
+![GCP networking, extracted from supplied PDF physical page 82](../../source-materials/visuals/gcp-networking-p82.jpg)
+
+**Review:** Identify project and VPC boundaries, routes, private access, and cluster connectivity.
+
+### Multi-region disaster recovery — supplied PDF page 3
+
+![Multi-region disaster recovery, extracted from supplied PDF physical page 3](../../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
+
+**Review:** Identify write ownership, replication lag, failover authority, split-brain prevention, and tested recovery objectives.
+
 
 ## Original PDF page 429
 
