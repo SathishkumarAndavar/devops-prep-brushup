@@ -58,6 +58,7 @@
     .tag { display: inline-flex; align-items: center; min-height: 28px; padding: 3px 10px; border-radius: 999px; color: var(--accent-ink); background: var(--accent); font-size: .8rem; font-weight: 750; }
     .prompt { margin: 8px 0 0; font-size: clamp(1.25rem, 3vw, 1.75rem); line-height: 1.3; }
     .scenario { color: var(--muted); font-size: 1.02rem; }
+    .study-link { display: inline-flex; margin-top: 10px; color: var(--accent); font-weight: 750; text-underline-offset: 3px; }
     .cue-box { margin-top: 20px; padding: 16px; border-left: 4px solid var(--accent); border-radius: 8px; background: var(--surface-raised); }
     .cue-box[hidden] { display: none; }
     .cue-box h3 { margin: 0 0 8px; font-size: 1rem; }
@@ -105,7 +106,7 @@
     <header>
       <p class="eyebrow">Offline interview practice</p>
       <h1>Practice the reasoning, not the script.</h1>
-      <p class="intro">Preview the question map across 18 topics, follow a guided path or shuffle scenarios, then reveal the follow-up points an interviewer may probe.</p>
+      <p class="intro">Preview the question map across 18 topics, follow a guided path or shuffle scenarios, answer aloud, then reveal a structured answer outline and follow-up points.</p>
     </header>
 
     <section class="toolbar" aria-label="Drill controls">
@@ -145,22 +146,23 @@
       </div>
       <h2 class="prompt" id="question-title"></h2>
       <p class="scenario" id="scenario"></p>
+      <a class="study-link" id="study-guide-link" href="../preparation/README.md">Open the detailed study guide →</a>
 
       <div class="answer-tools" aria-label="Answer timer and cues">
         <span class="timer" id="timer" role="timer" aria-label="Two minutes remaining">02:00</span>
         <button id="timer-toggle" type="button">Start timer</button>
         <button class="quiet" id="timer-reset" type="button">Reset timer</button>
-        <button class="quiet" id="cue-toggle" type="button" aria-expanded="false" aria-controls="cues">Reveal interviewer cues</button>
+        <button class="quiet" id="cue-toggle" type="button" aria-expanded="false" aria-controls="cues">Reveal answer outline</button>
       </div>
 
       <section class="cue-box" id="cues" hidden aria-live="polite">
-        <h3>Strong answers usually cover</h3>
+        <h3>Answer outline · key points to explain</h3>
         <ul id="cue-list"></ul>
       </section>
 
       <section class="score-area" aria-labelledby="score-heading">
         <h2 id="score-heading">How strong was your answer?</h2>
-        <p>Score yourself after revealing the cues: 1 = missed the core issue; 4 = clear, accurate, and ready for follow-ups.</p>
+        <p>Score yourself after comparing your response with the answer outline: 1 = missed the core issue; 4 = clear, accurate, and ready for follow-ups.</p>
         <div class="scores" role="group" aria-label="Self-score this answer from one to four">
           <button class="score-button" type="button" data-score="1" aria-pressed="false">1 · Retry</button>
           <button class="score-button" type="button" data-score="2" aria-pressed="false">2 · Gaps</button>
@@ -365,6 +367,10 @@
       title.textContent = question.title;
       scenario.textContent = question.scenario;
       category.textContent = question.topic;
+      const topicInfo = topics.find((item) => item.name === question.topic);
+      const studyGuide = document.getElementById("study-guide-link");
+      studyGuide.href = topicInfo ? topicInfo.guide : "../preparation/README.md";
+      studyGuide.textContent = `Open ${question.topic} study guide →`;
       level.textContent = `${question.level} · 2 minutes`;
       const pool = activePool();
       const position = pool.findIndex((item) => item.id === question.id) + 1;
@@ -378,7 +384,7 @@
       }));
       cueBox.hidden = true;
       cueToggle.setAttribute("aria-expanded", "false");
-      cueToggle.textContent = "Reveal interviewer cues";
+      cueToggle.textContent = "Reveal answer outline";
       document.getElementById("saved-note").textContent = "";
       scoreButtons.forEach((button) => button.setAttribute("aria-pressed", String(store.scores[question.id] === Number(button.dataset.score))));
       resetTimer();
@@ -470,7 +476,7 @@
     cueToggle.addEventListener("click", () => {
       cueBox.hidden = !cueBox.hidden;
       cueToggle.setAttribute("aria-expanded", String(!cueBox.hidden));
-      cueToggle.textContent = cueBox.hidden ? "Reveal interviewer cues" : "Hide interviewer cues";
+      cueToggle.textContent = cueBox.hidden ? "Reveal answer outline" : "Hide answer outline";
     });
     document.getElementById("timer-toggle").addEventListener("click", (event) => {
       if (interval !== null) {
@@ -487,7 +493,7 @@
           seconds = 0;
           paintTimer();
           stopTimer();
-          announcer.textContent = "Two-minute answer time is up. Reveal the cues and review your answer.";
+          announcer.textContent = "Two-minute answer time is up. Reveal the answer outline and review your response.";
         }
       }, 1000);
     });
