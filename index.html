@@ -3,52 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101722">
-  <meta name="description" content="A guided DevOps and SRE interview preparation workspace with study guides, diagrams, and an interactive scenario drill.">
-  <title>DevOps &amp; SRE Interview Prep</title>
+  <meta name="theme-color" content="#0c1420">
+  <meta name="description" content="A searchable DevOps and SRE interview dashboard covering cloud, networking, Kubernetes, data, reliability, and specialist topics.">
+  <title>DevOps &amp; SRE Interview Dashboard</title>
   <style>
-    :root { color-scheme: light dark; --bg:#101722; --surface:#182333; --ink:#eef4fb; --muted:#b7c5d6; --line:#394b61; --accent:#86d5c4; --accent-ink:#0c2824; font:16px/1.6 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
-    @media(prefers-color-scheme:light) { :root { --bg:#f2f6fa; --surface:#fff; --ink:#162332; --muted:#465b70; --line:#c5d1dd; --accent:#146c5c; --accent-ink:#fff; } }
+    :root { color-scheme: light dark; --bg:#0c1420; --surface:#141f2d; --raised:#1a293a; --ink:#eff5fc; --muted:#aabbd0; --line:#31445a; --mint:#85dfc5; --blue:#98baff; --gold:#ffd27d; --shadow:0 18px 50px #0002; font:16px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    @media(prefers-color-scheme:light) { :root { --bg:#f4f7fb; --surface:#fff; --raised:#edf3f8; --ink:#172535; --muted:#526579; --line:#d3dde7; --mint:#116d59; --blue:#315eb5; --gold:#855700; --shadow:0 18px 50px #1725350e; } }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); }
-    main { width:min(920px,100% - 32px); margin:0 auto; padding:clamp(36px,8vw,88px) 0 56px; }
-    .eyebrow { margin:0 0 10px; color:var(--accent); font-size:.8rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
-    h1 { max-width:760px; margin:0; font-size:clamp(2.3rem,7vw,4.8rem); line-height:1.04; letter-spacing:-.045em; }
-    .intro { max-width:680px; margin:18px 0 0; color:var(--muted); font-size:1.12rem; }
-    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; margin-top:34px; }
-    .card { display:flex; min-height:190px; flex-direction:column; align-items:flex-start; padding:22px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
-    .card h2 { margin:0; font-size:1.25rem; }
-    .card p { margin:9px 0 18px; color:var(--muted); }
-    a { color:var(--accent); font-weight:750; text-underline-offset:4px; }
-    .primary { display:inline-flex; align-items:center; min-height:46px; padding:9px 15px; border-radius:10px; background:var(--accent); color:var(--accent-ink); text-decoration:none; }
-    a:focus-visible { outline:3px solid #ffd166; outline-offset:4px; }
-    .card .link { margin-top:auto; }
-    footer { margin-top:30px; color:var(--muted); font-size:.9rem; }
+    html { scroll-behavior:smooth; scroll-padding-top:24px; }
+    body { margin:0; background:radial-gradient(ellipse at 82% 0%,#193042 0,transparent 38%),var(--bg); color:var(--ink); }
+    a { color:var(--mint); text-underline-offset:4px; }
+    a:hover { color:var(--ink); }
+    a:focus-visible,input:focus-visible,button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .shell { width:min(1180px,100% - 36px); margin:auto; }
+    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); }
+    .brand { color:var(--ink); font-weight:850; letter-spacing:-.03em; text-decoration:none; }
+    .nav { display:flex; flex-wrap:wrap; gap:18px; }
+    .nav a { color:var(--muted); font-size:.92rem; font-weight:700; text-decoration:none; }
+    .hero { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr); align-items:end; gap:28px; padding:clamp(48px,9vw,104px) 0 46px; }
+    .eyebrow { margin:0 0 12px; color:var(--mint); font-size:.78rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
+    h1 { max-width:800px; margin:0; font-size:clamp(2.6rem,7vw,5.8rem); line-height:.99; letter-spacing:-.06em; }
+    .hero-copy { max-width:700px; margin:20px 0 0; color:var(--muted); font-size:1.12rem; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:25px; }
+    .button { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:9px 16px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--raised); font:inherit; font-weight:750; text-decoration:none; cursor:pointer; }
+    .button.primary { border-color:transparent; color:#10231f; background:var(--mint); }
+    .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+    .stat { padding:15px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+    .stat strong { display:block; color:var(--mint); font-size:1.5rem; line-height:1.1; }
+    .stat span { display:block; margin-top:5px; color:var(--muted); font-size:.78rem; }
+    .journey { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:10px 0 62px; }
+    .journey a { position:relative; min-height:76px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none; }
+    .journey a:not(:last-child)::after { position:absolute; top:25px; right:-11px; z-index:1; content:"›"; color:var(--mint); font-size:1.3rem; font-weight:900; }
+    .journey small { display:block; color:var(--muted); font-size:.72rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+    .journey strong { display:block; margin-top:4px; font-size:.9rem; }
+    section { margin:0 0 64px; }
+    .section-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:15px; margin-bottom:18px; }
+    .section-heading h2 { margin:0; font-size:clamp(1.65rem,4vw,2.5rem); letter-spacing:-.04em; }
+    .section-heading p { max-width:650px; margin:4px 0 0; color:var(--muted); }
+    .topic-controls { display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin-bottom:18px; }
+    label { display:grid; gap:6px; color:var(--muted); font-size:.85rem; font-weight:700; }
+    input[type="search"] { width:min(420px,calc(100vw - 36px)); min-height:46px; padding:9px 13px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--surface); font:inherit; }
+    .topic-count { color:var(--muted); font-size:.9rem; }
+    .topic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .topic-card { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow); }
+    .topic-card[hidden] { display:none; }
+    .topic-card summary { display:flex; align-items:center; gap:13px; padding:18px; cursor:pointer; list-style:none; }
+    .topic-card summary::-webkit-details-marker { display:none; }
+    .topic-card summary::after { margin-left:auto; content:"＋"; color:var(--mint); font-size:1.25rem; font-weight:700; }
+    .topic-card[open] summary::after { content:"−"; }
+    .topic-icon { display:grid; width:43px; height:43px; flex:0 0 43px; place-items:center; border-radius:13px; color:var(--mint); background:var(--raised); font-size:.77rem; font-weight:900; letter-spacing:.04em; }
+    .topic-title { display:block; font-size:1.08rem; font-weight:820; }
+    .topic-summary { display:block; margin-top:2px; color:var(--muted); font-size:.88rem; }
+    .topic-body { padding:0 18px 18px; }
+    .topic-body > p { margin:0 0 14px; color:var(--muted); }
+    .subtopics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+    .subtopic { min-height:100%; padding:13px; border:1px solid var(--line); border-radius:12px; background:var(--raised); }
+    .subtopic h3 { margin:0; font-size:.95rem; }
+    .subtopic p { margin:5px 0 10px; color:var(--muted); font-size:.83rem; }
+    .subtopic-links { display:flex; flex-wrap:wrap; gap:10px; font-size:.82rem; }
+    .subtopic-links a { font-weight:750; }
+    .no-results { padding:24px; border:1px dashed var(--line); border-radius:14px; color:var(--muted); text-align:center; }
+    .quick-start { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+    .quick-card { padding:20px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+    .quick-card h3 { margin:0; font-size:1.1rem; }
+    .quick-card p { color:var(--muted); }
+    .quick-card ul { display:grid; gap:7px; margin:12px 0 0; padding-left:20px; }
+    .footer { padding:24px 0 42px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+    @media(max-width:760px) { .hero { grid-template-columns:1fr; } .journey { grid-template-columns:repeat(2,1fr); } .journey a:last-child { grid-column:span 2; } .journey a::after { display:none; } .topic-grid { grid-template-columns:1fr; } }
+    @media(max-width:480px) { .shell { width:min(100% - 24px,1180px); } .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .stat { padding:12px 8px; } .stat strong { font-size:1.2rem; } .stat span { font-size:.7rem; } .subtopics,.quick-start { grid-template-columns:1fr; } .nav { gap:11px; } }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
   </style>
 </head>
 <body>
-  <main>
-    <p class="eyebrow">DevOps · SRE · Platform engineering</p>
-    <h1>Prepare to explain how systems behave in production.</h1>
-    <p class="intro">A practical interview workspace: build a study path, draw the design, reason through failures, and practice your answers aloud.</p>
-    <section class="cards" aria-label="Preparation resources">
-      <article class="card">
-        <h2>Practice a scenario</h2>
-        <p>Follow the guided question sequence or shuffle scenarios. Reveal interviewer cues, use the timer, and track your self-scores on this device.</p>
-        <a class="primary" href="practice-tools/interview-drill.html">Open the interview drill</a>
-      </article>
-      <article class="card">
-        <h2>Follow the study path</h2>
-        <p>Work through the curated guides in order, from answer frameworks and system design to reliability, data, and leadership.</p>
-        <a class="link" href="preparation/README.md">Open preparation curriculum →</a>
-      </article>
-      <article class="card">
-        <h2>Browse the source banks</h2>
-        <p>Use the original interview batches and supplemental questions for deeper recall practice.</p>
-        <a class="link" href="README.md">Open repository map →</a>
-      </article>
+  <div class="shell">
+    <nav class="topbar" aria-label="Main navigation">
+      <a class="brand" href="#top">DEVOPS / SRE PREP</a>
+      <div class="nav"><a href="#topics">Topic dashboard</a><a href="#practice">Practice</a><a href="preparation/README.md">Study path</a><a href="README.md">Repo map</a></div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div>
+        <p class="eyebrow">Interview field guide · searchable dashboard</p>
+        <h1>Know the path.<br>Explain the trade-offs.</h1>
+        <p class="hero-copy">Start with a subject, open its subtopics, then move directly to the deep-dive guide, original question bank, or a focused drill. The material is grouped to make the next step obvious.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="practice-tools/interview-drill.html">Start the scenario drill</a>
+          <a class="button" href="preparation/01-study-plan.md">Build a study plan</a>
+        </div>
+      </div>
+      <div class="stats" aria-label="Repository coverage">
+        <div class="stat"><strong>18</strong><span>topic routes</span></div>
+        <div class="stat"><strong>28</strong><span>scenario prompts</span></div>
+        <div class="stat"><strong>20</strong><span>visual references</span></div>
+      </div>
+    </header>
+
+    <nav class="journey" aria-label="Recommended study journey">
+      <a href="preparation/01-study-plan.md"><small>01 · Frame</small><strong>Study plan &amp; answer structure</strong></a>
+      <a href="preparation/03-system-design.md"><small>02 · Design</small><strong>System design &amp; architecture</strong></a>
+      <a href="preparation/04-kubernetes.md"><small>03 · Build</small><strong>Cloud &amp; platform engineering</strong></a>
+      <a href="preparation/07-observability-sre.md"><small>04 · Operate</small><strong>Signals, data &amp; resilience</strong></a>
+      <a href="preparation/11-mock-interview.md"><small>05 · Rehearse</small><strong>Mock, drill &amp; review gaps</strong></a>
+    </nav>
+
+    <section id="topics" aria-labelledby="topics-heading">
+      <div class="section-heading">
+        <div><p class="eyebrow">Explore by domain</p><h2 id="topics-heading">Topic dashboard</h2><p>Open any area to see its subtopics and choose whether to learn, browse source questions, or practice.</p></div>
+      </div>
+      <div class="topic-controls">
+        <label for="topic-search">Search all topics and subtopics
+          <input id="topic-search" type="search" placeholder="Try AWS networking, Redis, TLS, or Cassandra" autocomplete="off">
+        </label>
+        <span class="topic-count" id="topic-count" aria-live="polite">8 topic groups</span>
+      </div>
+      <div class="topic-grid" id="topic-grid">
+
+        <details class="topic-card" data-search="foundations interview study plan answer framework linux troubleshooting system design architecture">
+          <summary><span class="topic-icon">CORE</span><span><span class="topic-title">Foundations &amp; system design</span><span class="topic-summary">Answer structure, architecture, Linux, and problem framing</span></span></summary>
+          <div class="topic-body"><p>Begin here to explain a problem clearly before naming products or tools.</p><div class="subtopics">
+            <article class="subtopic"><h3>Study plan &amp; interview framework</h3><p>Choose a time budget; structure technical, incident, and leadership answers.</p><div class="subtopic-links"><a href="preparation/01-study-plan.md">Study plan</a><a href="preparation/02-answer-frameworks.md">Answer frameworks</a></div></article>
+            <article class="subtopic"><h3>System design</h3><p>Requirements, request path, capacity, data boundaries, and failure modes.</p><div class="subtopic-links"><a href="preparation/03-system-design.md">Detailed walkthrough</a><a href="phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md">Q1–Q55 source bank</a></div></article>
+            <article class="subtopic"><h3>Linux operations</h3><p>Processes, memory, filesystems, sockets, and evidence-led troubleshooting.</p><div class="subtopic-links"><a href="preparation/12-labs-and-runbooks.md">Hands-on labs</a><a href="phase-1-foundations-and-core-batches/05-linux-troubleshooting/README.md">Linux question bank</a></div></article>
+            <article class="subtopic"><h3>Interview practice</h3><p>Mock agenda, concise answer patterns, and a self-review loop.</p><div class="subtopic-links"><a href="preparation/11-mock-interview.md">Mock interview plan</a><a href="phase-1-foundations-and-core-batches/01-rakuten-interview-plan/README.md">Interview plan source</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="cloud aws amazon gcp google cloud azure microsoft comparison networking vpc vnet subnet routes dns load balancer nat vpn interconnect direct connect storage ec2 eks gke aks s3 gcs blob">
+          <summary><span class="topic-icon">CLOUD</span><span><span class="topic-title">Cloud platforms &amp; networking</span><span class="topic-summary">AWS → Google Cloud → Azure → compare → trace the network</span></span></summary>
+          <div class="topic-body"><p>Use the new provider map to compare service boundaries, then follow the request and private connectivity paths.</p><div class="subtopics">
+            <article class="subtopic"><h3>AWS</h3><p>Organizations and accounts; EC2/EKS; S3/EBS; VPC, route tables, endpoints, NAT, and hybrid paths.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#aws">AWS map</a><a href="preparation/14-cloud-platforms-and-networking.md#aws-questions">AWS networking Q&amp;A</a><a href="practice-tools/interview-drill.html?topic=Cloud%20platforms">Practice</a></div></article>
+            <article class="subtopic"><h3>Google Cloud</h3><p>Organization/folders/projects; GKE; GCS; global VPC with regional subnets; Shared VPC and Cloud NAT.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#gcp">GCP map</a><a href="preparation/14-cloud-platforms-and-networking.md#gcp-questions">GCP networking Q&amp;A</a><a href="preparation/13-node-selection-storage-cache.md">GKE, GCS &amp; cache details</a></div></article>
+            <article class="subtopic"><h3>Azure</h3><p>Management groups/subscriptions; VMs/AKS; Blob; VNet, NSG, UDR, NAT, Private Link, and ExpressRoute.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#provider-comparison">Azure &amp; provider comparison</a><a href="preparation/14-cloud-platforms-and-networking.md#references">Official references</a></div></article>
+            <article class="subtopic"><h3>AWS vs GCP vs Azure</h3><p>Compare hierarchy, VPC/VNet scope, routing, firewall, private endpoints, hybrid connectivity, and edge.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#provider-comparison">Comparison matrix</a><a href="preparation/14-cloud-platforms-and-networking.md#provider-choice">How to choose</a></div></article>
+            <article class="subtopic"><h3>Cloud networking &amp; TLS</h3><p>DNS, TLS 1.2/1.3 handshakes, load balancing, private paths, egress, and failure diagnosis.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#aws-networking">AWS path</a><a href="preparation/14-cloud-platforms-and-networking.md#gcp-networking">GCP path</a><a href="preparation/05-networking-security.md#tls-12-vs-tls-13-complete-handshake-walkthrough">Detailed TLS handshake</a><a href="preparation/05-networking-security.md">DNS, records &amp; LB algorithms</a></div></article>
+            <article class="subtopic"><h3>Cloud question banks</h3><p>Original provider, Terraform, cloud-networking, and operations interview prompts.</p><div class="subtopic-links"><a href="phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md">Terraform / AWS / GCP bank</a><a href="phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md">Network operations bank</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="kubernetes containers gke eks aks cluster scheduling node selector pod pdb priorityclass storage networking security ingress service mesh">
+          <summary><span class="topic-icon">K8S</span><span><span class="topic-title">Kubernetes &amp; container platforms</span><span class="topic-summary">From API request to scheduled, ready, reachable workload</span></span></summary>
+          <div class="topic-body"><p>Move from control-plane mechanics to placement, disruption, security, and cloud-specific behavior.</p><div class="subtopics">
+            <article class="subtopic"><h3>Architecture &amp; lifecycle</h3><p>API server, controllers, scheduler, kubelet, rollout, probes, and Services.</p><div class="subtopic-links"><a href="preparation/04-kubernetes.md">Kubernetes guide</a><a href="phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md">Architecture Q56–Q110</a></div></article>
+            <article class="subtopic"><h3>Operations &amp; networking</h3><p>Pending Pods, CNI, DNS, ingress, autoscaling, rollout, and debugging.</p><div class="subtopic-links"><a href="preparation/12-labs-and-runbooks.md">Troubleshooting labs</a><a href="phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md">Operations Q111–Q165</a></div></article>
+            <article class="subtopic"><h3>Scheduling, node types &amp; storage</h3><p>GKE ComputeClasses, EKS/Karpenter choices, GCS, PDB vs PriorityClass.</p><div class="subtopic-links"><a href="preparation/13-node-selection-storage-cache.md">Platform follow-up guide</a><a href="practice-tools/interview-drill.html?topic=Kubernetes">Practice Kubernetes</a></div></article>
+            <article class="subtopic"><h3>Security</h3><p>RBAC, workload identity, network policies, admission, image trust, and secrets.</p><div class="subtopic-links"><a href="preparation/05-networking-security.md">Security controls</a><a href="phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md">Security Q166–Q220</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="delivery cicd ci cd gitops terraform infrastructure as code deployment release progressive canary rollback">
+          <summary><span class="topic-icon">SHIP</span><span><span class="topic-title">Delivery, GitOps &amp; infrastructure as code</span><span class="topic-summary">Build once, promote safely, observe, and roll back</span></span></summary>
+          <div class="topic-body"><p>Explain the complete change path, artifact trust, environment promotion, reconciliation, and rollback.</p><div class="subtopics">
+            <article class="subtopic"><h3>CI/CD &amp; GitOps</h3><p>Pipeline boundaries, immutable artifacts, Argo/Flux-style reconciliation, and safe release.</p><div class="subtopic-links"><a href="preparation/06-cicd-gitops.md">Delivery guide</a><a href="phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md">Release question bank</a><a href="practice-tools/interview-drill.html?topic=CI%2FCD%20and%20GitOps">Practice</a></div></article>
+            <article class="subtopic"><h3>Terraform &amp; cloud change</h3><p>State, modules, plan review, drift, policy, secrets, and blast-radius control.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#terraform-and-cloud-change-safety">Terraform safety</a><a href="phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md">Terraform source bank</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="observability sre monitoring metrics logs traces opentelemetry slo sli sla incident leadership capacity reliability scaling">
+          <summary><span class="topic-icon">SRE</span><span><span class="topic-title">Observability, reliability &amp; leadership</span><span class="topic-summary">Measure impact, restore service, learn, and scale safely</span></span></summary>
+          <div class="topic-body"><p>Connect telemetry and SLOs to capacity decisions, incident response, and organizational outcomes.</p><div class="subtopics">
+            <article class="subtopic"><h3>Observability &amp; SLOs</h3><p>Metrics, traces, logs, error budgets, cardinality, and actionable alerts.</p><div class="subtopic-links"><a href="preparation/07-observability-sre.md">Observability guide</a><a href="phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md">OpenTelemetry bank</a></div></article>
+            <article class="subtopic"><h3>Capacity &amp; reliability</h3><p>First-order sizing, failure reserve, queueing, autoscaling, and overload controls.</p><div class="subtopic-links"><a href="preparation/09-capacity-leadership.md">Capacity guide</a><a href="supplemental-practice/16-capacity-reliability-leadership/README.md">Q161–Q200</a></div></article>
+            <article class="subtopic"><h3>Incident command &amp; principal leadership</h3><p>Customer impact, reversible mitigation, team coordination, and learning reviews.</p><div class="subtopic-links"><a href="phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md">Principal SRE bank</a><a href="phase-3-advanced-specializations-and-resume/22-capacity-reliability-principal-leadership/README.md">Advanced leadership</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="data databases redis cache consistency cdc replication postgres sql nosql cassandra disaster recovery dr backup restore rto rpo">
+          <summary><span class="topic-icon">DATA</span><span><span class="topic-title">Databases, distributed systems &amp; recovery</span><span class="topic-summary">Choose a model, explain consistency, prove restore and failover</span></span></summary>
+          <div class="topic-body"><p>Start from query and consistency needs, then make replication, cache, backup, and recovery behavior explicit.</p><div class="subtopics">
+            <article class="subtopic"><h3>Database models &amp; formulas</h3><p>Relational, key-value, document, wide-column, search, graph, and analytical choices.</p><div class="subtopic-links"><a href="preparation/08-data-dr.md#database-types-use-cases-and-first-order-sizing-formulas">Types &amp; sizing</a><a href="phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md">Database source bank</a></div></article>
+            <article class="subtopic"><h3>Redis + database synchronization</h3><p>Cache-aside, write-through, write-behind, invalidation, outbox/CDC, and stale races.</p><div class="subtopic-links"><a href="preparation/08-data-dr.md#redis-and-database-synchronization">Sync patterns</a><a href="preparation/13-node-selection-storage-cache.md#6-redis-and-database-synchronization-patterns">Practical race details</a></div></article>
+            <article class="subtopic"><h3>Backup, replication &amp; disaster recovery</h3><p>RPO/RTO, failover, restore drills, data integrity, and regional recovery.</p><div class="subtopic-links"><a href="preparation/08-data-dr.md">DR guide</a><a href="source-materials/visuals/README.md">Database &amp; DR diagrams</a></div></article>
+            <article class="subtopic"><h3>Cassandra &amp; distributed databases</h3><p>Partition keys, consistency levels, repair, compaction, and hot partitions.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#cassandra-and-distributed-databases">Cassandra guide</a><a href="phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md">Cassandra source bank</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="specialist ai llm aiops machine learning jvm java kotlin garbage collection service mesh istio envoy ansible hybrid cloud resume interview">
+          <summary><span class="topic-icon">DEEP</span><span><span class="topic-title">Specialist engineering &amp; resume stories</span><span class="topic-summary">AI/AIOps, JVM, service mesh, automation, and evidence</span></span></summary>
+          <div class="topic-body"><p>Use a consistent specialist answer: requirements, internals, failure modes, operational signals, and a real example.</p><div class="subtopics">
+            <article class="subtopic"><h3>AI, LLMs &amp; AIOps</h3><p>Inference path, retrieval, evaluation, model operations, and safe automation.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#ai-llms-and-aiops">Specialist guide</a><a href="phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md">AIOps source bank</a></div></article>
+            <article class="subtopic"><h3>Java / Kotlin / JVM</h3><p>Heap, GC, threads, native memory, startup, and latency diagnosis.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#javakotlinjvm-operations">JVM review</a><a href="phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md">JVM source bank</a></div></article>
+            <article class="subtopic"><h3>Istio / Envoy service mesh</h3><p>Sidecars, identity, retries, timeouts, policy, and traffic shifting.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#service-mesh-istio-and-envoy">Mesh guide</a><a href="phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md">Mesh source bank</a></div></article>
+            <article class="subtopic"><h3>Ansible &amp; hybrid cloud</h3><p>Inventory, idempotence, private connectivity, secrets, and rollout.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#ansible-and-privatehybrid-cloud">Automation guide</a><a href="phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md">Ansible source bank</a></div></article>
+            <article class="subtopic"><h3>Resume-driven interview</h3><p>Contribution, baseline, measured result, trade-offs, and lessons learned.</p><div class="subtopic-links"><a href="preparation/11-mock-interview.md">Mock answer rubric</a><a href="supplemental-practice/17-resume-based-interview/README.md">Resume Q&amp;A</a><a href="phase-3-advanced-specializations-and-resume/23-rakuten-resume-based-interview/README.md">Resume source bank</a></div></article>
+          </div></div>
+        </details>
+
+        <details class="topic-card" data-search="source banks original pdf phases question inventory diagrams archive public resources all questions">
+          <summary><span class="topic-icon">BANK</span><span><span class="topic-title">Original question banks &amp; visual library</span><span class="topic-summary">Keep source recall separate from curated explanations</span></span></summary>
+          <div class="topic-body"><p>The focused guides explain; the historical banks preserve original batches and numbering. Use these when you want breadth or a PDF page reference.</p><div class="subtopics">
+            <article class="subtopic"><h3>Phase 1 · Foundations</h3><p>Interview plan, Linux, system design, Kubernetes architecture, operations, and security.</p><div class="subtopic-links"><a href="phase-1-foundations-and-core-batches/README.md">Phase 1 map</a><a href="phase-1-foundations-and-core-batches/04-expanded-500-question-bank/README.md">Expanded 500-question bank</a></div></article>
+            <article class="subtopic"><h3>Phase 2 · Cloud &amp; SRE</h3><p>Cloud networking, delivery, OpenTelemetry, databases, and principal leadership.</p><div class="subtopic-links"><a href="phase-2-cloud-platform-sre-and-architecture/README.md">Phase 2 map</a><a href="phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md">Cloud question bank</a></div></article>
+            <article class="subtopic"><h3>Phase 3 · Advanced topics</h3><p>AI/AIOps, Cassandra, JVM, service mesh, hybrid cloud, capacity, and resume.</p><div class="subtopic-links"><a href="phase-3-advanced-specializations-and-resume/README.md">Phase 3 map</a><a href="supplemental-practice/README.md">Supplemental sets</a></div></article>
+            <article class="subtopic"><h3>Diagrams &amp; source PDF</h3><p>Editable flows, extracted source visuals, and the supplied preparation plan.</p><div class="subtopic-links"><a href="diagrams/README.md">Diagram index</a><a href="source-materials/visuals/README.md">Visual index</a><a href="source-materials/Interview%20Preparation%20Plan.pdf">Open PDF</a></div></article>
+          </div></div>
+        </details>
+      </div>
+      <p class="no-results" id="no-results" hidden>No topic matches that search. Try a provider, service, or interview concept.</p>
     </section>
-    <footer>Interactive practice scores stay in your browser. No account or server is required.</footer>
-  </main>
+
+    <section id="practice" aria-labelledby="practice-heading">
+      <div class="section-heading"><div><p class="eyebrow">Turn reading into recall</p><h2 id="practice-heading">Practice &amp; progress</h2><p>After a guide, answer without notes, expose the gaps, then return to the linked source bank.</p></div></div>
+      <div class="quick-start">
+        <article class="quick-card"><h3>Interactive interview drill</h3><p>28 original practice scenarios across 18 routes. Guided mode follows a topic sequence; the question browser lets you preview a prompt before answering.</p><a class="button primary" href="practice-tools/interview-drill.html">Open all drill topics</a></article>
+        <article class="quick-card"><h3>How to use each topic</h3><ul><li>Read the focused guide and redraw its flow from memory.</li><li>Open the original source bank and answer a few questions aloud.</li><li>Use the matching drill prompts to expose weak explanations.</li><li>Revisit low-score areas and record evidence from a real project.</li></ul></article>
+      </div>
+    </section>
+
+    <footer class="footer">Static GitHub Pages dashboard. No third-party scripts or network calls are used. Drill scores remain in browser storage. Source question wording and numbering remain in their original folders.</footer>
+  </div>
+  <script>
+    const search = document.getElementById("topic-search");
+    const cards = [...document.querySelectorAll(".topic-card")];
+    const count = document.getElementById("topic-count");
+    const empty = document.getElementById("no-results");
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const show = card.dataset.search.includes(query) || card.textContent.toLowerCase().includes(query);
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      count.textContent = `${visible} of ${cards.length} topic groups`;
+      empty.hidden = visible !== 0;
+    });
+  </script>
 </body>
 </html>

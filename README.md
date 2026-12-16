@@ -7,10 +7,11 @@ This repository is organized for preparation first and source lookup second. The
 1. Choose a time budget in the [study plan](preparation/01-study-plan.md).
 2. Review the [answer frameworks](preparation/02-answer-frameworks.md).
 3. Work through the [system design guide](preparation/03-system-design.md) and [Kubernetes guide](preparation/04-kubernetes.md).
-4. Continue with [networking/security](preparation/05-networking-security.md), [CI/CD/GitOps](preparation/06-cicd-gitops.md), [observability/SRE](preparation/07-observability-sre.md), and [data/DR](preparation/08-data-dr.md).
-5. Review [capacity and leadership](preparation/09-capacity-leadership.md), [specialist topics](preparation/10-specializations.md), and the [mock interview](preparation/11-mock-interview.md).
-6. Practice with [hands-on drills and runbooks](preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
-7. Run the [interactive interview drill](practice-tools/README.md) for timed scenario practice and local self-review.
+4. Use the [Cloud platform and networking dashboard](preparation/14-cloud-platforms-and-networking.md) to compare AWS, Google Cloud, and Azure, then study [DNS, TLS, security, and load balancing](preparation/05-networking-security.md).
+5. Continue with [CI/CD/GitOps](preparation/06-cicd-gitops.md), [observability/SRE](preparation/07-observability-sre.md), and [data/DR](preparation/08-data-dr.md).
+6. Review [capacity and leadership](preparation/09-capacity-leadership.md), [specialist topics](preparation/10-specializations.md), and the [mock interview](preparation/11-mock-interview.md).
+7. Practice with [hands-on drills and runbooks](preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
+8. Run the [interactive interview drill](practice-tools/README.md) for timed scenario practice and local self-review.
 
 See the [curriculum map](preparation/README.md) for the full route.
 

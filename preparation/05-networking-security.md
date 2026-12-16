@@ -45,6 +45,107 @@ sequenceDiagram
 4. TLS negotiates cryptographic parameters and proves server identity using a certificate chain and client trust store. Certificate expiry, hostname mismatch, or an incomplete chain is a certificate result, not a network-route failure.
 5. HTTP routing then uses host, path, method, authentication, and gateway policy. A successful handshake can still be followed by 401, 403, 404, 429, 503, or application timeout.
 
+## TLS 1.2 vs TLS 1.3: complete handshake walkthrough
+
+The simple mental model is: **asymmetric cryptography authenticates the peer and/or establishes a shared secret; symmetric cryptography protects the high-volume application data**. The certificate does not normally encrypt every HTTP request. Modern TLS uses ephemeral key agreement (usually ECDHE) to derive shared traffic keys, and an AEAD cipher such as AES-GCM or ChaCha20-Poly1305 encrypts and authenticates records.
+
+### TLS 1.3: common full certificate handshake
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Server
+    C->>S: ClientHello: versions, cipher suites, SNI, ALPN, key_share
+    S->>C: ServerHello: selected version, suite, key_share
+    Note over C,S: ECDHE shared secret → HKDF traffic secrets
+    S->>C: EncryptedExtensions
+    S->>C: Certificate chain
+    S->>C: CertificateVerify: signature over handshake transcript
+    S->>C: Finished: transcript/key confirmation
+    Note over C: Verify trust chain, hostname, validity, usage, and signature
+    C->>S: Finished: client verifies handshake transcript
+    C->>S: Encrypted HTTP request (application data)
+    S->>C: Encrypted HTTP response
+```
+
+1. **ClientHello:** offers TLS versions, cipher suites, signature algorithms, SNI hostname, ALPN protocols such as `h2` or `http/1.1`, and usually one or more ephemeral key shares. The ClientHello is visible on the network unless an extension such as ECH is negotiated.
+2. **ServerHello:** selects a compatible version and suite and returns its key share. If the offered key share is unsuitable, the server can send a `HelloRetryRequest`, adding another handshake round trip.
+3. **Shared keys:** client and server independently compute the same ECDHE shared secret from their private ephemeral key and the peer's public key share. HKDF derives handshake traffic keys; the secret itself is never sent.
+4. **Encrypted server parameters and identity:** after `ServerHello`, TLS 1.3 encrypts the remaining handshake messages. The server sends `EncryptedExtensions`, its certificate chain, `CertificateVerify`, and `Finished`. CertificateVerify proves possession of the certificate's private signing key and binds the signature to this handshake transcript.
+5. **Client verification:** check certificate chain to a trusted root, hostname against SAN, validity period, key usage, signature, and applicable trust/revocation policy. A valid chain for the wrong hostname is still a failed identity check.
+6. **Finished and application traffic:** both sides verify a transcript-based Finished value. They derive separate application traffic keys and protect HTTP records symmetrically with the negotiated AEAD cipher.
+
+TLS 1.3 usually completes the full handshake in one round trip after TCP setup. Its cipher-suite name selects the symmetric AEAD algorithm and hash; key exchange and signature algorithms are negotiated separately. TLS 1.3 removed static RSA key transport and old/insecure cipher constructions from the protocol. A resumed PSK handshake is a separate path; optional 0-RTT early data saves latency but can be replayed, so only replay-safe/idempotent operations should use it.
+
+### TLS 1.2: common ECDHE full handshake
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant C as Client
+    participant S as Server
+    C->>S: ClientHello: version, suites, random, extensions
+    S->>C: ServerHello: selected version/suite, random
+    S->>C: Certificate chain
+    S->>C: ServerKeyExchange: signed ephemeral ECDHE parameters
+    S->>C: ServerHelloDone
+    Note over C: Validate certificate chain and hostname
+    C->>S: ClientKeyExchange: client ECDHE public share
+    Note over C,S: ECDHE shared secret → TLS 1.2 master secret and record keys
+    C->>S: ChangeCipherSpec + encrypted Finished
+    S->>C: ChangeCipherSpec + encrypted Finished
+    C->>S: Encrypted HTTP request (application data)
+    S->>C: Encrypted HTTP response
+```
+
+1. The client sends `ClientHello` with supported versions, cipher suites, random value, and extensions.
+2. The server replies with `ServerHello`, its certificate, and (for ECDHE) `ServerKeyExchange` containing ephemeral parameters signed with the certificate key, followed by `ServerHelloDone`.
+3. The client validates the certificate and hostname, sends its ECDHE public share in `ClientKeyExchange`, and both sides derive the same premaster secret and then the master secret/traffic keys.
+4. The client sends `ChangeCipherSpec` and an encrypted `Finished`; the server switches record protection and verifies it, then returns its own `ChangeCipherSpec` and `Finished`.
+5. After both Finished checks pass, the peers exchange encrypted application data.
+
+This common TLS 1.2 full handshake uses two round trips after TCP setup. Message order varies with cipher suite and options: client certificates add messages; session resumption uses a shorter path; older RSA key-transport suites have a different key exchange and lack forward secrecy. Do not describe every TLS 1.2 handshake as identical.
+
+### Compare versions without mixing up the crypto roles
+
+| Detail | TLS 1.2 | TLS 1.3 |
+|---|---|---|
+| Typical full certificate handshake | Usually two round trips after TCP | Usually one round trip after TCP |
+| Negotiation | Cipher suite historically combines key exchange, authentication, symmetric cipher, and hash/MAC choices | Cipher suite selects AEAD + hash; key exchange and signature negotiation are separate |
+| Key exchange | Secure ECDHE suites provide forward secrecy; older static RSA key transport does not | Ephemeral (EC)DHE for certificate handshakes; also has PSK resumption modes |
+| Handshake visibility | More handshake messages are plaintext until cipher activation | Messages after ServerHello are encrypted in the normal handshake |
+| Early data | No TLS 1.3-style 0-RTT | Optional 0-RTT resumption data can be replayed; guard side effects |
+| Record data | Symmetric authenticated encryption in modern suites | Symmetric AEAD encryption with derived traffic secrets |
+
+### Symmetric vs asymmetric encryption: concise answer
+
+- **Symmetric encryption:** the communicating parties use the same secret key to encrypt and decrypt. It is efficient for large data volumes; the challenge is establishing and protecting that shared key.
+- **Asymmetric cryptography:** uses mathematically linked public and private keys. A certificate binds a public key to an identity; signatures made by the private key can be verified by the public key. Key agreement can establish a shared secret without sending it directly.
+- **TLS uses both:** certificate signatures authenticate the server (and optionally a client); ephemeral Diffie–Hellman establishes a shared secret; derived symmetric keys encrypt and authenticate the application records.
+- **Interview correction:** with common modern ECDHE TLS, the certificate's RSA/ECDSA key signs the handshake; the certificate public key is not used to encrypt every HTTP payload.
+
+### When a TLS interview question turns into troubleshooting
+
+| Symptom | Check |
+|---|---|
+| `no shared cipher` / protocol alert | Client/server versions, enabled cipher suites, signature algorithms, TLS policy, and middleboxes |
+| `unknown ca` / chain error | Served intermediate chain, client trust store, private CA distribution, and proxy interception |
+| Hostname mismatch | SNI sent by client, certificate SAN, load-balancer listener, and virtual-host selection |
+| Certificate expired / not yet valid | Certificate lifecycle, clock/NTP, renewal automation, and rollout on every TLS terminator |
+| Handshake succeeds but HTTP fails | ALPN/HTTP protocol, gateway routing, authorization, backend readiness, and application/dependency signals |
+
+Inspect a server handshake from a terminal:
+
+```bash
+openssl s_client -connect example.com:443 -servername example.com -tls1_3 -showcerts
+openssl s_client -connect example.com:443 -servername example.com -tls1_2 -showcerts
+```
+
+Add `-state -msg` to inspect protocol state and handshake messages. `-servername` sends SNI; without it, a shared endpoint may return a default certificate. A successful `s_client` handshake proves TLS negotiation and certificate presentation, not that the HTTP route or application is healthy.
+
+Protocol references: [TLS 1.2, RFC 5246](https://www.rfc-editor.org/rfc/rfc5246) and [TLS 1.3, RFC 8446](https://www.rfc-editor.org/rfc/rfc8446).
+
 ## DNS record types: what each one answers
 
 DNS records map a name to data. Think about the **owner name**, **record type**, **value**, and **TTL** together. A resolver may keep an answer until its TTL expires, so changing an authoritative record does not instantly update every client.
