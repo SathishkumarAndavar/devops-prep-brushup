@@ -183,6 +183,7 @@ Use measured CPU/memory/network/storage/accelerator demand and architecture comp
 ### “How do you explain AWS, GCP, and Azure in one minute?”
 “They provide comparable building blocks—compute, virtual networks, object and block storage, databases, IAM, DNS, and managed Kubernetes—but their resource hierarchy, network scope, policies, and managed-service behavior differ. I would pick against the workload's data, connectivity, identity, operations, regional availability, and cost constraints, then prove the choice with an architecture test rather than a generic provider ranking.”
 
+<a id="terraform-cloud-change-safety"></a>
 ## 7. Terraform and cloud change safety
 
 Provider-specific Terraform resources differ, but a safe workflow is consistent:
