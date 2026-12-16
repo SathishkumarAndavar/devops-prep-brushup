@@ -5,6 +5,8 @@
 - [x] Extracted and indexed 20 source diagrams by physical page in the supplied edition.
 - [x] Added a visual companion section to all 23 topic folders; only directly relevant diagrams are embedded.
 - [x] Documented that this supplied PDF is a separate edition from the historical 922-page inventory below.
+- [x] Added a curated preparation curriculum with timed plans, answer frameworks, system design, Kubernetes, networking/security, CI/CD, SRE, data/DR, leadership, specialist topics, mock interview, and hands-on drills.
+- [x] Added a guided system-design walkthrough, Kubernetes lifecycle and rollout diagnosis, network/security path, GitOps delivery flow, SLO/incident guide, data recovery guide, and runbook template.
 
 ## Repository setup
 - [x] Public repository created
@@ -14,8 +16,8 @@
 - [x] Rakuten resume-based interview practice Q1–Q28 committed
 - [ ] Import verified original question sets from original chat/source artifacts
 - [ ] Recover missing historical batches and compare duplicate numbering
-- [ ] Add system-design exercises and architecture diagrams
-- [ ] Add hands-on labs and troubleshooting runbooks
+- [x] Add system-design exercises and architecture diagrams
+- [x] Add hands-on labs and troubleshooting runbooks
 - [ ] Run final completeness and privacy audit
 
 ## Content currently pushed

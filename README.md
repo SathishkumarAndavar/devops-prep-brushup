@@ -1,25 +1,31 @@
-# DevOps Prep Brush-up
+# DevOps and SRE interview preparation
 
-This repository preserves the interview-preparation material in **three phases**, with a separate folder for every original topic/batch. Original questions, answers, question numbering, code, commands, examples and order are kept as they appeared in the uploaded source. **Question sets are not consolidated, paraphrased or renumbered.**
+This repository is organized for preparation first and source lookup second. The curated curriculum gives you a study order, explanations, diagrams, practice drills, and mock interview prompts. The historical question banks and PDFs remain available as reference material.
 
-## Phases
+## Start here
+
+1. Choose a time budget in the [study plan](preparation/01-study-plan.md).
+2. Review the [answer frameworks](preparation/02-answer-frameworks.md).
+3. Work through the [system design guide](preparation/03-system-design.md) and [Kubernetes guide](preparation/04-kubernetes.md).
+4. Continue with [networking/security](preparation/05-networking-security.md), [CI/CD/GitOps](preparation/06-cicd-gitops.md), [observability/SRE](preparation/07-observability-sre.md), and [data/DR](preparation/08-data-dr.md).
+5. Review [capacity and leadership](preparation/09-capacity-leadership.md), [specialist topics](preparation/10-specializations.md), and the [mock interview](preparation/11-mock-interview.md).
+6. Practice with [hands-on drills and runbooks](preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
+
+See the [curriculum map](preparation/README.md) for the full route.
+
+## Reference library
+
+The source-preserving question sets are grouped by their original phases. Their numbering and ordering remain unchanged.
 
 1. [Phase 1 — Foundations and core interview batches](phase-1-foundations-and-core-batches/README.md)
 2. [Phase 2 — Cloud, platform, SRE and architecture](phase-2-cloud-platform-sre-and-architecture/README.md)
 3. [Phase 3 — Advanced specializations and resume-based interview](phase-3-advanced-specializations-and-resume/README.md)
-
-Each topic has its own folder and its own original-page extract. Source PDF page headings are retained to make it possible to trace every question back to the export.
+4. [Supplemental capacity and reliability questions](16-capacity-reliability-leadership/README.md)
+5. [Resume-based interview practice](17-resume-based-interview/README.md)
 
 ## Diagrams and page visuals
 
 The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](diagrams/README.md) links extracted source images and supplemental architecture, request-sequence, and incident-flow diagrams.
-
-## Suggested study path
-
-1. Start with the [Rakuten interview plan](phase-1-foundations-and-core-batches/01-rakuten-interview-plan/README.md) and [system design batch](phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md).
-2. Use the [production request path diagrams](diagrams/production-request-path.md) to connect networking, Kubernetes, observability, and incident response.
-3. Continue through [cloud and platform engineering](phase-2-cloud-platform-sre-and-architecture/README.md), then [advanced specializations](phase-3-advanced-specializations-and-resume/README.md).
-4. Use the [supplemental capacity and reliability questions](16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md) to practice quantitative trade-offs.
 
 ## Source integrity
 
@@ -36,6 +42,7 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 - [Progress tracker](PROGRESS.md)
 - [Source inventory](SOURCE_INVENTORY.md)
 - [Architecture and flow diagrams](diagrams/README.md)
+- [Preparation curriculum](preparation/README.md)
 
 ## Disclaimer
 
