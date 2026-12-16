@@ -64,10 +64,16 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     """Map a question/source section to its curated explanation and diagram."""
     haystack = f"{path} {section} {question}".lower()
     choices = [
-        (("tls", "symmetric", "asymmetric", "cipher suite", "certificate"), "preparation/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
+        (("symmetric", "asymmetric", "cipher suite"), "preparation/05-networking-security.md", "symmetric-vs-asymmetric-encryption-concise-answer"),
+        (("tls", "cipher suite", "certificate"), "preparation/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
         (("dns record", "mx record", "cname", "aaaa", "ptr record"), "preparation/05-networking-security.md", "dns-record-types-what-each-one-answers"),
         (("load balancer", "round robin", "least connection", "load balancing"), "preparation/05-networking-security.md", "load-balancer-algorithms-and-when-to-use-them"),
-        (("gke", "autopilot", "computeclass", "node selector", "node selection", "graviton", "gcs bucket", "pdb", "priorityclass", "aws instance type", "karpenter"), "preparation/13-node-selection-storage-cache.md", "follow-this-question-flow"),
+        (("gke", "autopilot", "computeclass"), "preparation/13-node-selection-storage-cache.md", "capacity-stockouts-pending-behavior-and-fallback-choices"),
+        (("gcs bucket", "cloud storage", "object storage bucket"), "preparation/13-node-selection-storage-cache.md", "5-gcs-bucket-options-choose-by-access-location-and-recovery"),
+        (("graviton",), "preparation/13-node-selection-storage-cache.md", "graviton-why-it-can-cost-less-and-how-to-prove-the-savings"),
+        (("aws instance type", "karpenter"), "preparation/13-node-selection-storage-cache.md", "3-aws-eks-how-to-pass-the-instance-type"),
+        (("pdb", "priorityclass", "priority class", "disruption budget"), "preparation/04-kubernetes.md", "pdb-vs-priorityclass-disruption-budget-is-not-scheduling-priority"),
+        (("node selector", "node selection", "node affinity", "taints and tolerations"), "preparation/13-node-selection-storage-cache.md", "1-how-kubernetes-places-a-pod"),
         (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "preparation/08-data-dr.md", "redis-and-database-synchronization"),
         (("cassandra", "partition key", "wide-column"), "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
         (("jvm", "garbage collection", "kotlin", "java heap"), "preparation/10-specializations.md", "javakotlinjvm-operations"),
@@ -79,7 +85,7 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         (("terraform", "aws", "gcp", "azure", "cloud platform", "cloud networking"), "preparation/14-cloud-platforms-and-networking.md", "cloud-questions"),
         (("linux", "process", "filesystem", "memory pressure"), "preparation/12-labs-and-runbooks.md", "drill-1-linux-process-and-resource-triage"),
         (("kubernetes", "k8s", "pod", "container", "cluster", "scheduler", "deployment"), "preparation/04-kubernetes.md", "architecture-map"),
-        (("security", "iam", "workload identity", "secret", "encryption"), "preparation/05-networking-security.md", "security-control-map"),
+        (("security", "iam", "workload identity", "secret"), "preparation/05-networking-security.md", "security-control-map"),
         (("cicd", "ci/cd", "gitops", "deployment", "release", "canary"), "preparation/06-cicd-gitops.md", "delivery-flow"),
         (("observability", "opentelemetry", "telemetry", "metrics", "tracing", "slo", "sli"), "preparation/07-observability-sre.md", "telemetry-architecture"),
         (("database", "replica", "replication", "backup", "restore", "rto", "rpo", "shard", "consistency"), "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
@@ -89,6 +95,28 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     ]
     for keywords, guide, anchor in choices:
         if any(keyword in haystack for keyword in keywords):
+            return guide, anchor
+    path_guides = [
+        ("06-system-design", "preparation/03-system-design.md", "reference-architecture"),
+        ("07-containers-kubernetes", "preparation/04-kubernetes.md", "architecture-map"),
+        ("08-kubernetes-operations", "preparation/04-kubernetes.md", "rollout-diagnosis"),
+        ("09-kubernetes-security", "preparation/05-networking-security.md", "security-control-map"),
+        ("10-terraform-aws-gcp", "preparation/14-cloud-platforms-and-networking.md", "provider-comparison"),
+        ("11-linux-process-network", "preparation/12-labs-and-runbooks.md", "common-drill-path"),
+        ("12-cicd-gitops", "preparation/06-cicd-gitops.md", "delivery-flow"),
+        ("13-observability", "preparation/07-observability-sre.md", "telemetry-architecture"),
+        ("14-databases", "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
+        ("15-principal-sre", "preparation/09-capacity-leadership.md", "incident-leadership"),
+        ("17-ai-llm", "preparation/10-specializations.md", "ai-llms-and-aiops"),
+        ("18-cassandra", "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
+        ("19-java-kotlin", "preparation/10-specializations.md", "javakotlinjvm-operations"),
+        ("20-istio-envoy", "preparation/10-specializations.md", "service-mesh-istio-and-envoy"),
+        ("21-ansible", "preparation/10-specializations.md", "ansible-and-privatehybrid-cloud"),
+        ("22-capacity-reliability", "preparation/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
+        ("23-rakuten-resume", "preparation/11-mock-interview.md", "core-prompts"),
+    ]
+    for marker, guide, anchor in path_guides:
+        if marker in path:
             return guide, anchor
     return "preparation/README.md", "curriculum-map"
 
@@ -202,7 +230,8 @@ def document_entries(path: Path) -> list[dict[str, str]]:
                 "source_url": GITHUB + quote(relative, safe="/-._~") + ("#" + quote(anchor, safe="-_~") if anchor else ""),
                 "content": chunk,
             })
-        entries.extend(question_entries(path, page_title, section, section_lines, first_line))
+        if not relative.startswith("source-archive/"):
+            entries.extend(question_entries(path, page_title, section, section_lines, first_line))
     return entries
 
 
