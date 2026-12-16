@@ -212,6 +212,42 @@ When answering, distinguish the OSI-ish hop, where it failed, and what evidence 
 | TLS fails | Protocol/version/chain/hostname error | Trust store, certificate SAN, expiry, TLS policy, proxy interception |
 | HTTP 5xx | Gateway/app trace and upstream status | Backends, readiness, timeouts, dependencies, recent changes |
 
+## Password storage: salts and slow password hashes
+
+If an interviewer says **“encrypt passwords with a salt,”** clarify the terminology: a salt is used with a password-hashing/key-derivation function, not with reversible encryption. Login systems normally need to verify a guess, not recover the original password, so store a one-way, deliberately expensive password hash.
+
+```mermaid
+flowchart LR
+    P[User password] --> KDF[Argon2id or approved password KDF]
+    S[Unique random salt per password] --> KDF
+    COST[Versioned cost parameters] --> KDF
+    KDF --> H[Encoded hash record]
+    H --> DB[(Credential database)]
+    LOGIN[Login password] --> VERIFY[Verify with stored salt and parameters]
+    DB --> VERIFY
+    VERIFY -->|match| AUTH[Authenticate]
+    VERIFY -->|no match| DENY[Reject]
+```
+
+- Generate a cryptographically random, unique salt for each password. Store it with the encoded hash and algorithm/cost parameters; the salt does not need to be secret.
+- On login, parse the stored algorithm, salt, and parameters, derive a candidate hash, then use the library's verification function. Do not compare using ad hoc string logic.
+- A unique salt prevents identical passwords from producing identical stored hashes and defeats reusable precomputed rainbow tables. It does not make a weak password strong or replace rate limits and MFA.
+- Prefer a maintained password-hashing library and an adaptive, memory-hard algorithm such as Argon2id where available. Tune its cost against the service's hardware and authentication latency budget. Use bcrypt, scrypt, or PBKDF2 only with appropriate current parameters and compatibility/compliance needs.
+- Do not store passwords with fast general-purpose hashes such as plain SHA-256. Do not call a salt “encryption”; hashes are not decrypted. If the application must recover a secret later, use authenticated encryption with managed keys for that different use case.
+- A pepper is an optional additional secret kept outside the credential database, such as in a secrets manager or HSM. It is not a substitute for a unique salt, and its loss/rotation requires an explicit recovery plan.
+
+### Password-salt interview question
+
+1. **Is salt-based password encryption the right way to store login passwords? Explain the salt, hash, and verification flow.**
+
+I would correct the wording: passwords should normally be stored as a one-way, salted password hash, not reversibly encrypted. Generate a unique random salt for each password, then use a maintained adaptive password KDF such as Argon2id with parameters tuned to the service. Store the encoded algorithm, parameters, salt, and derived hash. At login, use the library verifier to recompute from the submitted password and stored parameters. The salt can be public; it prevents shared precomputed tables and makes identical passwords produce different records. It does not prevent offline guessing, so use a costly KDF, rate limits, MFA, monitoring, and a reset/incident plan.
+
+2. **A database leak exposes password hashes. What does the per-user salt protect, and what else must the response include?**
+
+The salt is unique and stored with each password hash, so an attacker cannot reuse one precomputed hash table across all users or immediately identify users with the same password. It is not secret and does not stop offline guessing by itself. Assess exposure, invalidate sessions as needed, force resets based on risk, protect any separate pepper, and review whether the stored KDF parameters remain acceptable.
+
+Reference: [OWASP Password Storage Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html).
+
 ## Identity and authorization
 
 ```mermaid

@@ -39,6 +39,141 @@ flowchart TB
 6. Startup and readiness probes determine when the workload can receive traffic. Service endpoint state follows readiness.
 7. Controllers continue reconciling actual state toward the requested state. A successful API response means the object was accepted, not that the application is ready.
 
+## Workload controllers, init containers, sidecars, probes, and OOMKilled
+
+### Choose the controller by workload lifecycle
+
+| Controller | Use it for | Guarantees and details | Common interview trap |
+|---|---|---|---|
+| **Deployment** | Replicated stateless services and workers | Manages ReplicaSets and rolling updates; Pods are replaceable and normally have interchangeable identity | A rollout can temporarily need surge capacity; a Deployment does not provide stable storage identity |
+| **StatefulSet** | Replicas that need stable ordinal identity, stable network names, or one persistent volume claim per replica | Pod names use ordinals such as `db-0`; stable storage follows the Pod identity; ordered start/stop/update behavior is configurable | It does not make a database replicated, backed up, consistent, or automatically safe to fail over |
+| **DaemonSet** | Node-level agents such as log, metrics, security, or storage plugins | Schedules a Pod on every eligible node; selectors, affinity, and tolerations determine eligibility; new eligible nodes get the agent | “One per node” means one per matching node, not necessarily every node; resource and privilege impact scales with node count |
+| **Job** | Finite work that should complete | Tracks successful completions; configure parallelism, completions, retry/backoff, deadlines, and Pod restart behavior | Retries can repeat side effects; make work idempotent or use a deduplication key |
+| **CronJob** | Repeated scheduled work | Creates Jobs on a schedule; `concurrencyPolicy` can `Allow`, `Forbid`, or `Replace` overlapping runs; history limits control retained Jobs | Scheduling is approximate; delayed or repeated Job creation is possible, so the task must tolerate duplicates and missed windows |
+
+Use a **Deployment** for a stateless API, **StatefulSet** for stable per-replica identity/storage, **DaemonSet** for per-node agents, and **Job/CronJob** for run-to-completion work. Choose based on lifecycle and recovery semantics, not just whether the Pod writes data.
+
+### Init containers and sidecars
+
+Regular init containers run in order and must complete successfully before application containers start. They are useful for bounded setup such as validating configuration, preparing a shared volume, or waiting for a required local dependency. They should not perform unbounded work that prevents the Pod from becoming ready indefinitely.
+
+A traditional sidecar is an ordinary application container in the same Pod as the main container. A **native sidecar** is declared in `initContainers` with `restartPolicy: Always`: it starts in the init sequence, remains running with the application, and is terminated after regular containers during Pod shutdown. Native sidecars became stable in Kubernetes 1.33; confirm cluster version and API support when preparing manifests for older clusters. The shared Pod gives containers the same network namespace and lifecycle boundary, so use a sidecar only when the helper must be colocated (for example, a proxy or log forwarder).
+
+```yaml
+spec:
+  initContainers:
+    - name: prepare-config
+      image: busybox:1.36
+      command: ["sh", "-c", "test -s /input/config && cp /input/config /work/config"]
+      volumeMounts:
+        - name: work
+          mountPath: /work
+        - name: input
+          mountPath: /input
+          readOnly: true
+    - name: log-forwarder
+      image: example/log-forwarder:1.0
+      restartPolicy: Always
+      startupProbe:
+        httpGet:
+          path: /healthz
+          port: 8080
+      volumeMounts:
+        - name: logs
+          mountPath: /var/log/app
+  containers:
+    - name: app
+      image: example/app:1.0
+      volumeMounts:
+        - name: work
+          mountPath: /etc/app
+          readOnly: true
+        - name: logs
+          mountPath: /var/log/app
+```
+
+In a Job, a traditional sidecar that never exits can prevent the Pod from completing. Native sidecars have lifecycle behavior designed to let a Job finish after its regular containers complete. Confirm the cluster version and actual helper behavior rather than assuming every sidecar exits automatically.
+
+### Probe behavior and traffic flow
+
+| Probe | Question answered | Failure behavior | Appropriate use |
+|---|---|---|---|
+| **Startup** | Has this container completed its startup phase? | Repeated failures kill/restart the container; readiness and liveness probes are held until startup succeeds | Slow initialization, JIT warmup, or data loading; size the startup allowance from `failureThreshold × periodSeconds` |
+| **Readiness** | Should this Pod receive new Service traffic now? | Marks the Pod unready and removes it from matching Service endpoints; does not itself restart the container | Temporarily unavailable, still warming, or unable to serve its contract |
+| **Liveness** | Is this process stuck in a state that restarting it can fix? | Repeated failures restart the container | Deadlock or irrecoverable local hang; keep the check cheap and local |
+
+```mermaid
+sequenceDiagram
+    participant K as kubelet
+    participant I as Regular init containers
+    participant S as Native sidecar
+    participant A as Application container
+    participant E as EndpointSlice / Service
+    K->>I: Run in order; require successful completion
+    K->>S: Start init container with restartPolicy: Always
+    S-->>K: startupProbe succeeds (if configured)
+    K->>A: Start application containers
+    K->>A: startupProbe gates readiness/liveness
+    K->>A: readinessProbe checks traffic eligibility
+    K-->>E: Ready=true adds endpoint; failure removes endpoint
+    K->>A: livenessProbe detects unrecoverable local failure
+    K->>A: Restart only the failing container after threshold
+```
+
+Do not make liveness depend on a broad downstream service: a dependency outage can otherwise restart every replica and amplify the outage. Readiness can consider whether the Pod can meet its service contract, but avoid making every Pod unready for a dependency whose temporary failure should be handled with bounded degradation. Probe timeouts and thresholds are part of the failure-detection budget; overly aggressive checks cause flapping and cascading restarts.
+
+### OOMKilled: diagnose the memory failure before raising limits
+
+`OOMKilled` is a container termination reason reported after the kernel/cgroup memory mechanism kills a process. A memory limit breach can trigger it; node-level memory pressure and other processes can also matter. It is distinct from **CrashLoopBackOff**, which is the restart backoff state after repeated failures; a container can be OOMKilled repeatedly and then show CrashLoopBackOff.
+
+```bash
+kubectl describe pod <pod> -n <namespace>
+kubectl get pod <pod> -n <namespace> -o jsonpath='{range .status.containerStatuses[*]}{.name}{" reason="}{.lastState.terminated.reason}{" exit="}{.lastState.terminated.exitCode}{" restarts="}{.restartCount}{"\n"}{end}'
+kubectl top pod <pod> -n <namespace> --containers
+kubectl describe node <node>
+kubectl get events -n <namespace> --sort-by=.lastTimestamp
+```
+
+Use this order:
+
+1. Confirm which container was killed and inspect `lastState.terminated.reason`, exit code, restart count, events, and previous logs. Exit code 137 alone means SIGKILL was observed; it is not sufficient proof of an OOM kill without the termination reason/events.
+2. Compare observed memory with **container limits** and **requests**. Limits constrain a container; requests affect scheduling and QoS, but are not a hard cap. Include sidecars and init containers when reasoning about Pod/node capacity.
+3. Check node `MemoryPressure`, competing workloads, kernel/node events, and whether the kill came from a container cgroup limit or node-wide pressure. Metrics may miss a short spike, so correlate time series with restart timestamps and application/runtime telemetry.
+4. For JVM or other managed runtimes, account for heap plus native memory, direct buffers, metaspace, thread stacks, and sidecars. Look for leaks, unbounded caches, large batches, or a load spike.
+5. Right-size request/limit and concurrency only after identifying the cause. Validate scheduling headroom and node capacity, then observe restart rate, memory peak, latency, and SLOs after the change.
+
+### Interview questions: workload lifecycle and failure cases
+
+1. **A database runs in a StatefulSet. What guarantees does that provide, and what must the database still implement?**
+
+   StatefulSet provides stable ordinal Pod identity, stable storage association, and configurable ordered lifecycle. It does not provide replication, leader election, backup, consistency, or failover correctness. Explain the database's own replication and recovery design, volume failure behavior, headless Service identity, and operator/runbook ownership.
+
+2. **A node agent must run on every worker, but a new node has no agent Pod. What do you inspect?**
+
+   Inspect DaemonSet desired/current/ready counts, Pod events, node labels/taints, affinity, tolerations, resource requests, image pull, and admission policy. “Every node” means every eligible node; identify the constraint preventing eligibility and verify the agent's privileges and per-node resource cost.
+
+3. **A CronJob sends duplicate notifications after a controller outage. How do you make the task safe?**
+
+   Treat schedule delivery as at-least-once/approximate. Give each business run a durable idempotency key, make side effects conditional or deduplicated, set an intentional `concurrencyPolicy`, deadline and history policy, and alert on missed/overlapping runs. Do not rely on the scheduler to provide exactly-once execution.
+
+4. **A Pod's init container is stuck, so the app never starts. How do you diagnose and fix it safely?**
+
+   Inspect init-container status, events, logs, volume mounts, image pull, permissions, DNS/dependency assumptions, and retry behavior. Decide whether the step is a required prerequisite; bound it with a deadline/backoff and make it safe to rerun. Move long-running work to a Job or application readiness flow if it should not block every Pod start.
+
+5. **When would you choose a native sidecar over a regular sidecar or init container?**
+
+   Use a regular init container for setup that must finish before the app. Use a normal sidecar when a helper must share the Pod but does not need ordered init semantics. Use a native sidecar when the helper must start in the init sequence, remain running during app lifetime, and shut down after the app; check Kubernetes version and Job completion behavior.
+
+6. **What happens to traffic and process state when readiness fails versus liveness fails?**
+
+   Readiness failure makes the Pod unavailable for new Service traffic without restarting its container. Liveness failure restarts the affected container after its threshold. State the separate endpoints and avoid dependency-sensitive liveness checks that can trigger a fleet-wide restart loop.
+
+7. **A Pod is OOMKilled, then enters CrashLoopBackOff. What is the root cause and what evidence do you collect?**
+
+   CrashLoopBackOff describes restart backoff, not the original cause. Verify the termination reason and container, correlate memory usage and limit/request with node pressure and events, inspect previous logs and runtime metrics, and account for native memory and sidecars. Change sizing only after identifying a leak, burst, concurrency issue, or undersized limit; then test the capacity and latency impact.
+
+References: [Kubernetes workload controllers](https://kubernetes.io/docs/concepts/workloads/controllers/), [sidecar containers](https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/), [container probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/), and [memory resources](https://kubernetes.io/docs/tasks/configure-pod-container/assign-memory-resource/).
+
 ## Rollout diagnosis
 
 ```mermaid

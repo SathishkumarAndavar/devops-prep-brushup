@@ -90,6 +90,8 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         return "preparation/08-data-dr.md", "mysql-vs-postgresql-interviewer-comparison"
     choices = [
         (("interviewer-led live troubleshooting",), "preparation/12-labs-and-runbooks.md", "common-drill-path"),
+        (("statefulset", "daemonset", "cronjob", "job", "init container", "native sidecar", "sidecar", "readiness probe", "liveness probe", "startup probe", "oomkilled", "oom killed"), "preparation/04-kubernetes.md", "workload-controllers-init-containers-sidecars-probes-and-oomkilled"),
+        (("password", "salt", "argon2", "bcrypt", "pbkdf2"), "preparation/05-networking-security.md", "password-storage-salts-and-slow-password-hashes"),
         (("symmetric", "asymmetric", "cipher suite"), "preparation/05-networking-security.md", "symmetric-vs-asymmetric-encryption-concise-answer"),
         (("tls", "cipher suite", "certificate"), "preparation/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
         (("dns record", "mx record", "cname", "aaaa", "ptr record"), "preparation/05-networking-security.md", "dns-record-types-what-each-one-answers"),
@@ -159,6 +161,8 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
         match = match or section_match
         question = plain_text(match.group(2)).strip()
         lower = question.lower()
+        if relative.endswith("04-expanded-500-question-bank/README.md") and lower.startswith(("definition:", "internals:", "implementation:", "failure:", "trade-off:")):
+            continue
         if not line[:len(line) - len(line.lstrip())] and "?" not in question:
             continue
         if "?" not in question and not lower.startswith(QUESTION_STARTERS):

@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 105-160. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [curriculum map](../../read.html?path=preparation/README.md) to select a topic, then answer a small set aloud before reading further.
+**Study companion:** Use the [curriculum map](../../read.html?path=preparation/README.md) to select a topic, then answer a small set aloud before reading further. For Q153–Q163, open the detailed [workload controllers, init containers, sidecars, probes, and OOMKilled guide](../../read.html?path=preparation/04-kubernetes.md&anchor=workload-controllers-init-containers-sidecars-probes-and-oomkilled).
 
 ## Visual companion
 
@@ -274,7 +274,8 @@ https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/92
      SNAT changes source addresses; DNAT changes destination addresses.
      64. What is CIDR?
      Classless Inter-Domain Routing represents IP networks using address/prefix notation, such
-     as 10.0.0.0/[REDACTED PHONE]. What is a subnet mask?
+     as 10.0.0.0/8.
+     65. What is a subnet mask?
      It identifies which bits of an IP address represent the network prefix.
      66. What is ARP?
      Address Resolution Protocol maps IPv4 addresses to link-layer MAC addresses on a local
@@ -389,7 +390,8 @@ https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/92
      A persistent, full-duplex communication protocol commonly initiated using an HTTP upgrade
      or an HTTP/2 extended CONNECT mechanism.
      97. What is gRPC?
-     A high-performance RPC framework commonly using Protocol Buffers and HTTP/[REDACTED PHONE]. What is DNS?
+     A high-performance RPC framework commonly using Protocol Buffers and HTTP/2.
+     98. What is DNS?
 
 https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/922
 
@@ -1041,6 +1043,12 @@ https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/92
      272. What is traffic mirroring?
      Copying production requests to another backend for testing without using its response for
      the actual client request.
+     273. What is north-south versus east-west traffic?
+     Reconstructed from the answer text retained in the supplied bank; the original wording was unavailable. North-south traffic enters or leaves an environment, while east-west traffic moves between internal workloads and services.
+     274. What is the difference between a service-mesh data plane and control plane?
+     Reconstructed practice question because the source prompt was unavailable. The data plane handles workload traffic and applies configured routing, identity, and telemetry policy. The control plane discovers services, distributes configuration and certificates, and reports state; it should not sit in the per-request data path.
+     275. A service-mesh rollout adds latency and intermittent 503s. How would you troubleshoot it?
+     Reconstructed practice question because the source prompt was unavailable. Compare sidecar and application metrics, inspect route/cluster health and mTLS policy, then trace retries, timeouts, connection pools, and endpoint health. Use a canary or rollback to isolate the change, and check whether retries amplify load.
 
 ## Original PDF page 135
 
