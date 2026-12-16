@@ -74,7 +74,7 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         (("aws instance type", "karpenter"), "preparation/13-node-selection-storage-cache.md", "3-aws-eks-how-to-pass-the-instance-type"),
         (("pdb", "priorityclass", "priority class", "disruption budget"), "preparation/04-kubernetes.md", "pdb-vs-priorityclass-disruption-budget-is-not-scheduling-priority"),
         (("node selector", "node selection", "node affinity", "taints and tolerations"), "preparation/13-node-selection-storage-cache.md", "1-how-kubernetes-places-a-pod"),
-        (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "preparation/08-data-dr.md", "redis-and-database-synchronization"),
+        (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "preparation/13-node-selection-storage-cache.md", "6-redis-and-database-synchronization-patterns"),
         (("cassandra", "partition key", "wide-column"), "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
         (("jvm", "garbage collection", "kotlin", "java heap"), "preparation/10-specializations.md", "javakotlinjvm-operations"),
         (("istio", "envoy", "service mesh", "mtls"), "preparation/10-specializations.md", "service-mesh-istio-and-envoy"),
@@ -143,6 +143,7 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
             continue
         guide, anchor = relevant_guide(relative, section, question)
         guide_url = GITHUB + quote(guide, safe="/-._~") + "#" + quote(anchor, safe="-_~")
+        detail_url = "question.html?path=" + quote(relative, safe="/-._~") + "&line=" + str(first_line + line_index)
         source_url = GITHUB + quote(relative, safe="/-._~") + f"#L{first_line + line_index}"
         for part_index, chunk in enumerate(split_text(content), start=1):
             suffix = f" · part {part_index}" if len(split_text(content)) > 1 else ""
@@ -154,7 +155,10 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
                 "number": number,
                 "path": relative,
                 "line": first_line + line_index,
-                "url": guide_url,
+                "url": detail_url,
+                "guide_url": guide_url,
+                "guide_path": guide,
+                "guide_anchor": anchor,
                 "source_url": source_url,
                 "content": chunk,
                 "part": suffix.strip(" ·") if suffix else "",
