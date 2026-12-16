@@ -1,4 +1,4 @@
-# Cloud platforms and networking: AWS, Google Cloud, and Azure
+# Cloud platforms and networking: AWS, Google Cloud (GCP), and Azure
 
 Use this guide to move from cloud vocabulary to a design answer. Start with the workload and failure boundary, map the capability to each provider, then explain the network path and operational trade-offs. Product names are comparable building blocks, not exact feature equivalents; confirm regional availability, limits, and pricing before implementation.
 
@@ -125,7 +125,7 @@ A Google Cloud VPC network is global; its subnets are regional. Routes and VPC f
 6. **Global load balancer: what does “global” not guarantee?** It does not remove backend health, regional capacity, DNS/client caching, session, data consistency, quota, or failover testing requirements.
 
 <a id="provider-comparison"></a>
-## 4. AWS vs Google Cloud vs Azure: compare the network model
+## 4. AWS vs GCP (Google Cloud) vs Azure: compare the network model
 
 | Design question | AWS | Google Cloud | Azure | What to say in an interview |
 |---|---|---|---|---|

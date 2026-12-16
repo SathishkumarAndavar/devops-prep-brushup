@@ -1,6 +1,6 @@
 # DevOps and SRE interview preparation
 
-This repository is organized for preparation first and source lookup second. The curated curriculum gives you a study order, explanations, diagrams, practice drills, and mock interview prompts. The historical question banks and PDFs remain available as reference material.
+This repository is organized for preparation first and source lookup second. The searchable dashboard gives you topic routes, while the curated curriculum supplies study order, explanations, diagrams, practice drills, and mock interview prompts. Full-text search covers the Markdown guides and question banks; use your PDF viewer to search the supplied PDF. Historical source material remains available as reference material.
 
 ## Start here
 
@@ -22,7 +22,7 @@ This repository now has a static [homepage](index.html) that links to the intera
 - [Preparation homepage](https://sathishkumarandavar.github.io/devops-prep-brushup/)
 - [Direct interview drill](https://sathishkumarandavar.github.io/devops-prep-brushup/practice-tools/interview-drill.html)
 
-The site reflects files pushed to `main`; local uncommitted changes will not appear there. The drill itself is self-contained and stores scores in the visitor's browser.
+The site reflects files pushed to `main`; local uncommitted changes will not appear there. The dashboard downloads its 2.7 MB search index only after you enter a query. Rebuild it after Markdown changes with [`scripts/build_search_index.py`](scripts/README.md). The drill itself is self-contained and stores scores in the visitor's browser.
 
 ```mermaid
 flowchart LR
