@@ -1,6 +1,6 @@
 # Interview preparation curriculum
 
-This is the curated route through the repository for a Lead or Principal DevOps/SRE interview. Read these guides in order, draw the diagrams from memory, then use the linked question banks for depth and repetition.
+This is the curated route through the repository for a Lead or Principal DevOps/SRE interview. Read these guides in order, study the detailed architecture/sequence/decision diagrams beside each explanation, redraw them from memory, then use the linked question banks for depth and repetition. The [diagram atlas](../diagrams/README.md#curated-topic-diagram-map) links the visuals by topic.
 
 Each guide ends with a short **Quick self-check**. Answer it aloud before expanding the disclosure, then explain which evidence or assumption would change your answer.
 

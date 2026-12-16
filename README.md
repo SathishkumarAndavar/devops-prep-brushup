@@ -45,7 +45,7 @@ The source-preserving question sets are grouped by their original phases. Their 
 
 ## Diagrams and page visuals
 
-The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](diagrams/README.md) links extracted source images and supplemental architecture, request-sequence, and incident-flow diagrams.
+The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](diagrams/README.md) links the source image library, supplemental system flows, and detailed visuals for every curated preparation topic.
 
 ## Source integrity
 
