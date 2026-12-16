@@ -14,6 +14,15 @@ This repository is organized for preparation first and source lookup second. The
 
 See the [curriculum map](preparation/README.md) for the full route.
 
+## Open the site with GitHub Pages
+
+This repository now has a static [homepage](index.html) that links to the interactive drill and study guides. To publish it, open **Settings → Pages** on the GitHub repository, select **Deploy from a branch**, choose `main` and `/(root)`, then save. After GitHub finishes its first build, use:
+
+- [Preparation homepage](https://sathishkumarandavar.github.io/devops-prep-brushup/)
+- [Direct interview drill](https://sathishkumarandavar.github.io/devops-prep-brushup/practice-tools/interview-drill.html)
+
+The site reflects files pushed to `main`; local uncommitted changes will not appear there. The drill itself is self-contained and stores scores in the visitor's browser.
+
 ```mermaid
 flowchart LR
     P[Pick a study plan] --> F[Learn an answer framework]

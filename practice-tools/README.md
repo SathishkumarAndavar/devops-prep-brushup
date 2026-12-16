@@ -2,17 +2,27 @@
 
 ## Interview drill
 
-Open [interview-drill.html](interview-drill.html) in a browser for a fast retrieval-practice round. Choose a topic, answer the scenario aloud, reveal follow-up cues, then self-score the answer from 1–4.
+Open [interview-drill.html](interview-drill.html) in a browser for a fast retrieval-practice round. The **Guided path** moves from foundations and operations through platform topics, specialist areas, and leadership. Use **Previous scenario** to revisit a prompt, or switch to **Free practice · shuffle** when you want variety. A topic filter narrows either flow and starts at the first matching scenario.
+
+Open **Browse all topics and question prompts** to see the question map at a glance. Search titles and scenarios, select any prompt to preview it, or open its study guide and original question folder. The current drill contains 27 supplemental scenarios across 18 topic areas; the linked question folders contain the larger source banks.
+
+For each prompt, answer aloud before starting the two-minute timer. Reveal the cues after your attempt, score yourself from 1–4, then continue. The guided path loops after its final scenario; saved scores mark completed scenarios across both modes.
 
 The drill runs locally in the browser with no server or external dependencies. Your completed-question scores are stored in that browser's local storage; they are not sent anywhere. Use **Clear saved progress** if you want to reset the local score history.
 
 ```mermaid
 flowchart LR
-    TOPIC[Choose a topic] --> PROMPT[Answer a scenario aloud]
-    PROMPT --> TIMER[Use the 2-minute timer]
+    BROWSE[Browse topics and prompt titles] --> SELECT[Preview a question or open its guide]
+    SELECT --> MODE{Choose practice flow}
+    MODE -->|Guided| SEQUENCE[Follow topic sequence]
+    MODE -->|Free practice| SHUFFLE[Shuffle scenarios]
+    SEQUENCE --> TOPIC[Optional topic filter]
+    SHUFFLE --> TOPIC
+    TOPIC --> PROMPT[Answer aloud]
+    PROMPT --> TIMER[Optional 2-minute timer]
     TIMER --> CUES[Reveal interviewer cues]
     CUES --> SCORE[Self-score and save locally]
-    SCORE --> NEXT[Try another scenario]
+    SCORE --> NEXT[Next scenario or review previous]
     NEXT --> PROMPT
 ```
 

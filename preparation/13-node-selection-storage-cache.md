@@ -48,7 +48,9 @@ Do not pin a workload to an exact instance type unless the application really re
 
 ### Built-in classes and selectors
 
-For most general-purpose workloads, omit hardware selectors and let Autopilot choose from its container-optimized platform. If a workload needs a curated compute class, select it on the Pod template:
+For most general-purpose workloads, omit machine-family selectors and let Autopilot place the Pod on the container-optimized compute platform. That platform has been available in Autopilot since GKE `1.32.3-gke.1927002`; it can dynamically resize nodes and use pre-provisioned capacity, but this does not remove quota, IP-space, accelerator, or zonal-capacity limits. In Autopilot clusters, this platform is the default for Pods that do not request specific hardware.
+
+If a workload needs a curated Autopilot compute class, select it on the Pod template:
 
 ```yaml
 spec:
@@ -65,30 +67,102 @@ spec:
               memory: 16Gi
 ```
 
-Autopilot's built-in classes currently include:
+Autopilot's compute options currently include:
 
 | Class | Intended shape | Key point |
 |---|---|---|
 | Default container-optimized platform | General-purpose web and medium-intensity batch workloads | GKE chooses compatible machine series and sizes based on requested resources |
 | `Balanced` | Higher CPU/memory ceiling and additional CPU platform choices | Autopilot still manages the nodes; it is not a promise of one fixed machine type |
 | `Scale-Out` | Workloads optimized for horizontal scale and single-thread-per-core behavior | Current backing families include Arm or x86 options; image architecture must match |
+| `Performance` | A Pod can request a dedicated node when it needs the machine's resources without sharing | Pair it with a supported `cloud.google.com/machine-family`; this narrows eligible capacity |
+| `autopilot-arm` / `autopilot-arm-spot` | General-purpose Arm workloads, on-demand or Spot | Availability is region- and GKE-version-dependent; all images and native dependencies must support Arm64 |
 | Custom `ComputeClass` | Explicit machine-family priorities, architecture, zones, taints, or fallback policy | Use when built-in classes do not express the workload's real constraints |
 
 For a specific machine family, Autopilot/ComputeClasses support provider-specific selectors such as `cloud.google.com/machine-family`, subject to the cluster version, class configuration, supported family, location, quota, and attached storage. For CPU architecture, use `kubernetes.io/arch` only when the image and all sidecars support that architecture.
 
-For the built-in classes, current GKE documentation lists `Balanced` on N2/N2D (`amd64`) and `Scale-Out` on T2A (`arm64`) or T2D (`amd64`). These backing options can change; select the workload class for its stated behavior and re-check the support table before rollout.
+The `Balanced` and `Scale-Out` classes are curated workload profiles, not single fixed VM types. Current GKE documentation lists `Balanced` as N2/N2D (`amd64`) and `Scale-Out` as T2A (`arm64`) or T2D (`amd64`); those backing options can change. The built-in `Performance` class has different dedicated-node behavior. Verify current machine-family, architecture, and class support before rollout. For an explicitly selected machine family or accelerator, treat that as a hard capacity requirement unless you configure a custom class and a Pod placement policy that permits alternatives.
 
-### Correctly reason about `Pending` and fallback
+These built-in profiles do not create a user-defined family-priority chain by themselves. If their supported capacity cannot be provisioned, Pods can remain `Pending`; use a custom ComputeClass when you want to define and operate explicit alternatives.
 
-The statement “Autopilot never drops a hardware request or runs it on incompatible hardware” is too broad. The result depends on which selector/class you use and the class's unsatisfied-rule behavior:
+Selecting `Balanced`, `Scale-Out`, or `Performance` chooses a managed profile; it does not define a user-authored ordered fallback chain. `Performance` combined with a specific machine-family selector narrows placement further. If you need an explicit C3 → N2 → E2 sequence, define a custom ComputeClass and select that class from the Pod. The `autopilot-arm` class is available in Autopilot clusters from `1.35.3-gke.1389000` and in Standard clusters using Autopilot ComputeClasses from `1.36.0-gke.3302001`; it is currently limited to documented regions. The `autopilot` class is explicitly selectable in Standard clusters from `1.34.1-gke.1829001`, while the container-optimized platform itself became available in Autopilot earlier, at `1.32.3-gke.1927002`.
 
-1. **Default general-purpose placement:** GKE picks a compatible platform. Some storage configurations can influence the family it chooses. For example, legacy Persistent Disk types can be incompatible with newer families; a workload without a hard family requirement might run on a compatible family instead.
-2. **Explicit hard hardware requirement:** If a Pod requires a machine family, architecture, accelerator, Spot capacity, zone, or disk combination that cannot be provisioned, the Pod can remain `Pending` while GKE reports scheduling or scale-up failure.
-3. **Custom ComputeClass priority rules:** GKE tries configured priorities. If the preferred capacity is unavailable, a later compatible rule can be used. Active migration can move workloads toward a higher-priority rule when it becomes available, with disruption implications.
-4. **`whenUnsatisfiable`:** `DoNotScaleUp` means GKE does not scale a node for a Pod whose needs do not match the class's rules; the Pod remains pending. `ScaleUpAnyway` permits a fallback node outside those rules, so the Pod can run on default/alternate capacity. Choose based on whether the hardware is a strict correctness/performance requirement.
-5. **Quota and physical capacity:** A valid selector does not guarantee that the cloud has quota or allocatable capacity in the selected region/zone. Check events and autoscaler/node auto-provisioning logs.
+### Capacity stockouts: Pending behavior and fallback choices
 
-Storage compatibility is a common hidden constraint: explicitly requiring a newer family while attaching an unsupported legacy Persistent Disk can leave the Pod pending; omitting the family selector may let GKE choose an older compatible family. Validate node family, disk type, zone, CSI driver, and topology as one placement decision.
+The accurate interview answer is conditional: **a hard requirement with no matching capacity leaves the Pod Pending; a configured ComputeClass can allow an ordered fallback, and the default general-purpose platform can absorb many ordinary scale-ups.** GKE events and ComputeClass status distinguish stockout, quota, IP-space, incompatibility, and configuration failures.
+
+| Workload setup | If the preferred hardware cannot be provisioned | What to check |
+|---|---|---|
+| Default general-purpose Autopilot platform, no specific hardware requested | GKE dynamically places/resizes general-purpose capacity, but quota, IP-space, resource limits, or zonal shortages can still leave Pods pending | Pod events, autoscaler visibility, quota, IP range, and region/zone capacity |
+| Explicit machine-family selector, GPU/TPU, zone, architecture, or storage constraint | The Pod can remain `Pending` with `FailedScheduling`, `FailedScaleUp`, `GCE out of resources`, or a related event if no node satisfies all hard requirements | Check each hard Pod constraint and provider availability; try another eligible zone only if the workload allows it |
+| Custom ComputeClass with ordered `priorities` | GKE tries rules in priority order and can use the next rule that is both available and compatible with the Pod | `kubectl describe computeclass`; inspect `status.priorityStatuses` and each rule's conditions |
+| All class priority rules unavailable with `whenUnsatisfiable: DoNotScaleUp` | GKE does not take the class's last-resort fallback; the Pod stays `Pending` until a matching rule can provision | Confirm this is the intended policy for a hardware-dependent workload |
+| All class priority rules unavailable with `whenUnsatisfiable: ScaleUpAnyway` | GKE can provision default/alternate capacity as a last resort, subject to the Pod's own hard selectors, affinities, taints, storage, and resource constraints | Confirm the application is correct and meets SLOs on the fallback hardware |
+
+Custom ComputeClasses are supported starting at GKE `1.30.3-gke.1451000`; individual fields and machine series have their own minimum versions. The default for an omitted `whenUnsatisfiable` changed: before GKE 1.33 it defaults to `ScaleUpAnyway`; GKE 1.33 and later defaults to `DoNotScaleUp`. Set this field explicitly in every custom class so an upgrade cannot silently change the policy.
+
+#### Custom ComputeClass example: preferred C3, then N2, then E2
+
+This example is for a fungible general-purpose service that can use these machine families. It allows a last-resort default fallback and migrates eligible workloads back toward the higher-priority rule when capacity returns:
+
+```yaml
+apiVersion: cloud.google.com/v1
+kind: ComputeClass
+metadata:
+  name: web-capacity-fallback
+spec:
+  priorities:
+    - machineFamily: c3
+    - machineFamily: n2
+    - machineFamily: e2
+  whenUnsatisfiable: ScaleUpAnyway
+  activeMigration:
+    optimizeRulePriority: true
+```
+
+Select the class from the Pod template:
+
+```yaml
+spec:
+  template:
+    spec:
+      nodeSelector:
+        cloud.google.com/compute-class: web-capacity-fallback
+```
+
+If the application must only run on approved hardware, change the final policy to `DoNotScaleUp` and accept that Pods can remain pending during a stockout. The class priority list does not erase hard Pod constraints: a Pod that also pins `cloud.google.com/machine-family: c3` cannot use an N2/E2 fallback. Remove the Pod-level family pin when the class is intended to choose among families. For stateful workloads, validate disk compatibility at every priority; a fixed legacy `pd-standard` or `pd-ssd` volume is incompatible with newer C3/E4 families. Use a compatible family or a topology-aware dynamic disk StorageClass such as `dynamic-rwo` where appropriate.
+
+`optimizeRulePriority: true` is active migration, not an instantaneous or disruption-free move. GKE replaces eligible nodes and recreates Pods; migration can be blocked by a PDB, a `safe-to-evict: "false"` annotation, or node-pool constraints. It does not migrate local persistent data. Avoid enabling it casually for stateful services, and test disruption behavior before production use.
+
+```mermaid
+flowchart LR
+    POD[Pod selects ComputeClass] --> C3{C3 rule can provision?}
+    C3 -- Yes --> RUN[Schedule on C3]
+    C3 -- No: stockout, quota, incompatibility --> N2{N2 rule can provision?}
+    N2 -- Yes --> RUN2[Schedule on N2]
+    N2 -- No --> E2{E2 rule can provision?}
+    E2 -- Yes --> RUN3[Schedule on E2]
+    E2 -- No --> LAST{whenUnsatisfiable}
+    LAST -- DoNotScaleUp --> PENDING[Pod stays Pending]
+    LAST -- ScaleUpAnyway --> DEFAULT[Try default/alternate capacity]
+    RUN2 --> RECOVER[Preferred capacity returns]
+    RUN3 --> RECOVER
+    RECOVER --> ACTIVE{activeMigration.optimizeRulePriority?}
+    ACTIVE -- Yes --> MIGRATE[Replace eligible nodes toward higher priority]
+    ACTIVE -- No --> STAY[Keep fallback placement until rescheduled]
+```
+
+The container-optimized platform and custom ComputeClass fallback solve different problems. The former is the flexible default for general-purpose Autopilot workloads. A custom class is for explicit ordered hardware requirements, controlled trade-offs, and deliberate last-resort behavior.
+
+#### Version-specific default-class issue
+
+Google documents a temporary issue for clusters from `1.37.1-gke.1380000` up to, but not including, `1.37.1-gke.2432000`: when a built-in Autopilot ComputeClass is set as the **cluster-level default**, GKE can create the `default` ComputeClass with `whenUnsatisfiable: DoNotScaleUp`. Pods that need hardware outside the general-purpose class can remain pending. The documented fix is control-plane version `1.37.1-gke.2432000` or later, which restores `ScaleUpAnyway` for this generated default class. This is a scoped release issue, not the general custom-ComputeClass rule. Verify the cluster's actual control-plane patch version and default ComputeClass YAML before applying the workaround.
+
+#### Observe the reason, not only the Pod phase
+
+1. Run `kubectl describe pod <pod>` and inspect `FailedScheduling`, `FailedScaleUp`, and autoscaler events.
+2. Run `kubectl describe computeclass <class>` and inspect `status.conditions`, `status.priorityStatuses`, `ProvisioningSuspended`, and `ProvisioningConstrained` reasons. Reasons can include `OutOfResources`, `QuotaExceeded`, `CapacityConstrained`, `IpSpaceExhausted`, or `IncorrectConfig`.
+3. In GKE `1.37+`, graph `kubernetes.io/autoscaler/cluster_pending_pods_per_ccc` by ComputeClass and reason. It counts pending Pods processed by the autoscaler; use Cloud Logging visibility events to diagnose the specific failed scale-up.
+4. For a storage mismatch, verify disk type and machine-family compatibility together. With no hard family selector, legacy PD can cause Autopilot to select E2; explicitly requesting C3/E4 with unsupported `pd-standard` or `pd-ssd` can leave the Pod pending. Newer C3/E4 series require compatible Hyperdisk types such as `hyperdisk-balanced`.
 
 ### “Balanced” and “scale-out” can refer to different controls
 
@@ -407,7 +481,7 @@ Do not delete the cache before the database commit: a concurrent reader could re
 
 ## 8. Interview questions and concise answer cues
 
-1. **Why is a Pod still Pending in Autopilot?** Check `FailedScheduling`, selector and ComputeClass rules, `whenUnsatisfiable`, storage compatibility, resource limits, quota, location, and provider capacity. Autopilot may use a configured fallback, or leave the Pod pending; it is not one universal behavior.
+1. **Why is a Pod still Pending in Autopilot during a stockout?** A hard Pod requirement with no matching capacity remains unsatisfied. Check `FailedScheduling` and `FailedScaleUp` events, ComputeClass priority status, `whenUnsatisfiable`, quota, subnet IP space, zone, accelerator and storage compatibility. General-purpose platform capacity can resize flexibly, but it does not guarantee capacity for every constrained request.
 2. **When would you use Balanced versus Scale-Out?** Balanced for a larger CPU/memory envelope and supported CPU platform choices; Scale-Out for its single-thread-per-core profile and horizontal workloads. Verify architecture/image compatibility and current backing options.
 3. **Does `nodeSelector` create a node?** No. It constrains placement. A cluster autoscaler/provisioner must be configured to create matching capacity.
 4. **How do you spread replicas across zones?** Define topology spread/anti-affinity and eligible zones, then ensure autoscaling, quotas, storage topology, and surviving capacity can honor the policy.
@@ -417,6 +491,8 @@ Do not delete the cache before the database commit: a concurrent reader could re
 8. **When is write-behind unacceptable?** When acknowledged data cannot be lost or delayed, such as ledger-like state, unless the write pipeline has a durable log and a separately proven recovery contract.
 9. **How is a PDB different from a PriorityClass?** A PDB limits voluntary evictions; a PriorityClass orders scheduling and can allow preemption. Neither reserves capacity or guarantees availability.
 10. **How should a Pod access GCS or S3?** Give it a dedicated Kubernetes ServiceAccount, federate that identity to a least-privilege cloud principal, and avoid long-lived key files or broad node roles. Verify access through cloud audit logs.
+11. **How do ComputeClass priority rules handle a zonal stockout?** GKE tries compatible rules in order. `DoNotScaleUp` leaves the Pod pending if none can be met; `ScaleUpAnyway` allows default/alternate capacity subject to the Pod's own hard scheduling constraints. Set the policy explicitly and verify it against the cluster version.
+12. **What changed in GKE 1.37 for pending ComputeClass workloads?** GKE 1.37 added the per-ComputeClass pending-Pod metric `kubernetes.io/autoscaler/cluster_pending_pods_per_ccc`. It helps show demand/reason; pair it with ComputeClass status and autoscaler visibility logs to identify why provisioning failed.
 
 ## Click-to-reveal practice
 
@@ -425,7 +501,7 @@ Try answering each scenario aloud before opening the answer. These native Markdo
 <details>
 <summary>A GKE Autopilot Pod needs an exact machine family, but that capacity is unavailable. What happens?</summary>
 
-A hard selector/affinity cannot be ignored. The Pod may remain `Pending` while scale-up fails or retries. A configured ComputeClass fallback can use another family only if it is permitted and still satisfies the Pod's hard resource, accelerator, storage, and placement requirements. Check Pod events, ComputeClass rules, quota, and zone capacity.
+A hard selector/affinity cannot be ignored. Without a fallback path, the Pod can remain `Pending` while scale-up fails or retries. A custom ComputeClass can try ordered alternatives if the Pod selects the class rather than separately pinning itself to the first family. `DoNotScaleUp` keeps the Pod pending when no rule is available; `ScaleUpAnyway` permits a last-resort default/alternate node, subject to the Pod's own constraints. Check events, ComputeClass status, quota, subnet IP space, zone capacity, and storage compatibility.
 
 </details>
 
@@ -467,7 +543,7 @@ For a cache, commonly commit the database first and then invalidate Redis, with 
 ## References
 
 - [Kubernetes Pod assignment](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), [taints and tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), and [topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).
-- GKE [Balanced and Scale-Out ComputeClasses](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/balanced-scale-out-autopilot), [ComputeClasses and fallback behavior](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-compute-classes), [Autopilot troubleshooting](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/autopilot-clusters), and [cluster autoscaling profiles](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/cluster-autoscaler).
+- GKE [Balanced and Scale-Out classes](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/balanced-scale-out-autopilot), [Autopilot overview and container-optimized platform](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-overview), [custom ComputeClasses and fallback priorities](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/about-custom-compute-classes), [ComputeClass best practices](https://docs.cloud.google.com/kubernetes-engine/docs/best-practices/computeclasses), [ComputeClass troubleshooting](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/custom-computeclass), [Autopilot stockout and disk troubleshooting](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/autopilot-clusters), [ComputeClass metrics](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-autoscaler-visibility), [GKE 1.37.1 known issue](https://docs.cloud.google.com/kubernetes-engine/docs/troubleshooting/known-issues), and [Autopilot machine-series selection](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/performance-pods).
 - EKS [managed node groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html), [launch templates](https://docs.aws.amazon.com/eks/latest/userguide/launch-templates.html), and [EKS Auto Mode NodePools](https://docs.aws.amazon.com/eks/latest/userguide/create-node-pool.html).
 - Graviton [price/performance overview](https://aws.amazon.com/ec2/graviton/) and [EKS compute cost optimization guidance](https://docs.aws.amazon.com/eks/latest/best-practices/cost-opt-compute.html); use the [EC2 On-Demand pricing page](https://aws.amazon.com/ec2/pricing/on-demand/) for current regional prices.
 - Cloud Storage [locations](https://docs.cloud.google.com/storage/docs/locations), [storage classes](https://docs.cloud.google.com/storage/docs/storage-classes), [uniform bucket-level access](https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access), [object versioning](https://docs.cloud.google.com/storage/docs/object-versioning), [soft delete](https://docs.cloud.google.com/storage/docs/soft-delete), and [lifecycle management](https://docs.cloud.google.com/storage/docs/lifecycle).

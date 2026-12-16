@@ -75,6 +75,20 @@
     .saved-note { min-height: 1.5em; color: var(--good); font-size: .9rem; }
     .bottom-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; }
     .privacy { color: var(--muted); font-size: .86rem; }
+    .topic-browser { margin: 20px 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+    .topic-browser summary { padding: 15px 18px; cursor: pointer; font-weight: 750; }
+    .browser-content { padding: 0 18px 18px; }
+    .browser-tools { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; margin-bottom: 16px; }
+    .browser-tools input { width: min(360px,100%); min-height: 44px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface); font: inherit; }
+    .topic-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,220px),1fr)); gap: 10px; }
+    .topic-card { padding: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-raised); }
+    .topic-card h3 { margin: 0; font-size: 1rem; }
+    .topic-card p { margin: 6px 0; color: var(--muted); font-size: .9rem; }
+    .topic-card .topic-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px; font-size: .9rem; }
+    .question-list { display: grid; gap: 6px; margin: 14px 0 0; padding: 0; list-style: none; }
+    .question-list button { width: 100%; text-align: left; }
+    .question-list small { display: block; color: var(--muted); font-weight: 500; }
+    .empty-state { color: var(--muted); }
     .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
     @media (max-width: 520px) {
       main { width: min(100% - 22px, 900px); padding-top: 24px; }
@@ -91,28 +105,43 @@
     <header>
       <p class="eyebrow">Offline interview practice</p>
       <h1>Practice the reasoning, not the script.</h1>
-      <p class="intro">Choose a topic, answer one realistic scenario aloud, then uncover the follow-up points an interviewer may probe.</p>
+      <p class="intro">Preview the question map across 18 topics, follow a guided path or shuffle scenarios, then reveal the follow-up points an interviewer may probe.</p>
     </header>
 
     <section class="toolbar" aria-label="Drill controls">
+      <label for="mode">Practice flow
+        <select id="mode">
+          <option value="guided">Guided path</option>
+          <option value="shuffle">Free practice · shuffle</option>
+        </select>
+      </label>
       <label for="topic">Topic
         <select id="topic">
           <option value="all">All topics</option>
-          <option value="Kubernetes">Kubernetes</option>
-          <option value="Cloud">Cloud platforms</option>
-          <option value="Data">Databases and data</option>
-          <option value="Networking">Networking</option>
-          <option value="SRE">SRE and capacity</option>
-          <option value="Leadership">Leadership</option>
         </select>
       </label>
-      <button class="primary" id="next-question" type="button">Give me a scenario</button>
+      <button class="primary" id="next-question" type="button">Next scenario</button>
     </section>
+
+    <details class="topic-browser" id="topic-browser">
+      <summary id="browser-summary">Browse all topics and question prompts</summary>
+      <div class="browser-content">
+        <div class="browser-tools">
+          <label for="question-search">Find a topic or question
+            <input id="question-search" type="search" placeholder="Try DNS, Redis, or incident response">
+          </label>
+          <span class="privacy">Choose a topic card to filter the drill, or choose a prompt to preview it.</span>
+        </div>
+        <div class="topic-grid" id="topic-grid"></div>
+        <ul class="question-list" id="question-list" aria-label="Interview scenario prompts"></ul>
+      </div>
+    </details>
 
     <article class="card" aria-labelledby="question-title">
       <div class="question-meta">
         <span class="tag" id="category">Kubernetes</span>
         <span id="level">Scenario practice · 2 minutes</span>
+        <span id="path-position" aria-live="polite"></span>
       </div>
       <h2 class="prompt" id="question-title"></h2>
       <p class="scenario" id="scenario"></p>
@@ -144,7 +173,12 @@
 
     <div class="progress-row">
       <span id="progress-label">0 of 12 scenarios practiced</span>
+      <span id="path-label">Guided path · foundations to leadership</span>
       <button class="quiet" id="clear-progress" type="button">Clear saved progress</button>
+    </div>
+    <div class="bottom-row" aria-label="Scenario navigation">
+      <button class="quiet" id="previous-question" type="button">Previous scenario</button>
+      <span class="privacy">Guided order moves from foundations through platform, specialist, and leadership scenarios.</span>
     </div>
     <div class="progress-track" role="progressbar" aria-label="Scenarios practiced" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0">
       <div class="progress-fill" id="progress-fill"></div>
@@ -155,22 +189,61 @@
 
   <script>
     const questions = [
-      { id: "pdb-priority", topic: "Kubernetes", level: "Operations scenario", title: "A node drain is blocked even though replacement Pods have high priority. What do you inspect?", scenario: "The service has three replicas. The drain starts, one Pod will not evict, and another replacement is Pending.", cues: ["Check the PDB selector, healthy replicas, and disruptionsAllowed; voluntary eviction can be blocked by the budget.", "PriorityClass affects scheduler ordering and possible preemption; it does not bypass a PDB or reserve capacity.", "Check whether replacement capacity satisfies selectors, topology, storage, quota, and resource requests.", "Restore healthy replicas or feasible capacity, then let the drain proceed and verify service health."] },
-      { id: "autopilot-pending", topic: "Kubernetes", level: "Scheduling scenario", title: "A GKE Autopilot Pod stays Pending after requesting a specific machine family. How do you debug it?", scenario: "The team says Autopilot should create whatever node is needed, but node auto-provisioning is backing off.", cues: ["Start with Pod events and the exact hard selectors, architecture, ComputeClass rules, and whenUnsatisfiable behavior.", "Check resource ceilings, zone, quota, available capacity, disk and machine-family compatibility.", "Explain that fallback depends on ComputeClass priorities and policy; hard requirements can remain unsatisfied.", "Remove accidental constraints, widen compatible choices, or request a supported class without dropping a real requirement."] },
-      { id: "graviton", topic: "Cloud", level: "Cost and migration", title: "A team claims a Graviton migration will cut compute cost by 20%. How do you validate it?", scenario: "The application has native libraries and two sidecars, and the service must keep its current p99 latency SLO.", cues: ["Verify Arm64 compatibility for the app image, base image, native dependencies, agents, and sidecars.", "Benchmark the same workload mix and SLO on comparable x86 and Graviton capacity.", "Compare cost per successful request, including replica count, licensing, startup, and operational work.", "Canary by workload cohort; monitor p95/p99, errors, CPU, memory, startup, and rollback criteria."] },
-      { id: "gcs-access", topic: "Cloud", level: "Security scenario", title: "A Pod needs to write report files to GCS. How should it authenticate?", scenario: "A developer proposes mounting a service-account JSON key from a Kubernetes Secret.", cues: ["Use a dedicated Kubernetes ServiceAccount and GKE Workload Identity Federation for GKE.", "Grant least-privilege object permissions at the narrowest useful resource scope.", "Avoid long-lived key files and broad node-level credentials; verify the principal in audit logs.", "Test both allowed writes and denied access to unrelated buckets or objects."] },
-      { id: "redis-race", topic: "Data", level: "Consistency scenario", title: "A cache-aside service still serves stale data after deleting Redis keys post-commit. Why?", scenario: "A concurrent reader loaded the old database row just before the writer committed, then populated Redis after invalidation.", cues: ["State that the database is authoritative and DB plus Redis do not share a normal atomic transaction.", "Explain the stale-resurrection race and why deleting before commit can also repopulate old data.", "Consider version fencing or compare-and-set, outbox/CDC invalidation, short TTL, or strict reads from the DB.", "State the acceptable stale window, retry/reconciliation plan, and behavior if Redis is lost."] },
-      { id: "db-choice", topic: "Data", level: "Architecture scenario", title: "Choose a data store for payments, product search, and clickstream analytics.", scenario: "The product team proposes putting all three workloads in one database to reduce operations overhead.", cues: ["Payments usually need relational transactions, constraints, and a clear write owner.", "Search is commonly a derived inverted index that can be rebuilt from authoritative data.", "Clickstream analytics usually benefits from append-oriented ingestion and columnar/warehouse querying.", "Estimate volume, retention, consistency, latency, query shape, backup/restore, and operational cost before splitting or consolidating."] },
+      { id: "system-design", topic: "System design", level: "Architecture scenario", title: "Design a checkout service that stays available during a regional failure. Where do you start?", scenario: "The business wants fast checkout, no duplicate charges, and a recovery target under 15 minutes.", cues: ["Clarify traffic, consistency, latency, availability, RTO/RPO, and regulatory constraints before drawing components.", "Trace the request through edge, stateless services, queues, payment provider, and authoritative data stores.", "Identify failure domains, idempotency boundaries, backpressure, and how cross-region writes behave.", "Compare active-active with warm-standby costs and operational complexity; state measurable recovery tests."] },
+      { id: "linux-oom", topic: "Linux", level: "Troubleshooting scenario", title: "A Linux service is slow, but CPU is mostly idle. What do you inspect next?", scenario: "Users see latency spikes and occasional restarts; a CPU dashboard shows no sustained saturation.", cues: ["Check memory pressure, OOM kills, swap, major faults, and cgroup limits.", "Inspect disk latency, queue depth, file descriptors, socket states, and process/thread counts.", "Use tools such as vmstat, iostat, pidstat, ss, journal logs, and per-process metrics to narrow the cause.", "Correlate host signals with service latency and recent changes; mitigate the bottleneck and verify recovery."] },
       { id: "dns-failover", topic: "Networking", level: "DNS scenario", title: "DNS failover completed, but some clients still connect to the old region. Why?", scenario: "The authoritative record was updated five minutes ago, and health checks show the new region is serving traffic.", cues: ["Check recursive resolver, OS, browser, and application caches against the record TTL and actual answers.", "A TTL is a cache lifetime guidance, not a guarantee of instantaneous global convergence.", "Check record type, health-check policy, client connection reuse, and whether the old endpoint still accepts connections.", "Explain the full recovery path and test with resolver-specific lookups from affected regions."] },
       { id: "lb-websocket", topic: "Networking", level: "Load balancing", title: "Round robin looks balanced, but one backend is overloaded. What might be happening?", scenario: "The service has a mix of short HTTP requests and WebSocket connections that remain open for hours.", cues: ["Distinguish connections from requests; round robin at L4 may distribute connections evenly but not active work.", "Compare active connections, in-flight requests, CPU, latency, and per-target capacity.", "Consider least connections or request-aware routing where supported, while testing the workload shape.", "Use health checks and connection draining; do not introduce sticky sessions without a clear need and failure plan."] },
-      { id: "autoscale-overload", topic: "SRE", level: "Overload scenario", title: "HPA scales out during a spike, but error rate keeps climbing. What do you do?", scenario: "More API replicas are increasing database connections and retry traffic while nodes take several minutes to start.", cues: ["Map the end-to-end bottleneck and include HPA, node provisioning, startup, readiness, and dependency capacity delays.", "Bound concurrency, connection pools, queues, retries, and timeouts; shed or defer lower-priority work.", "Use warm capacity or predictive scaling for known peaks and scale from a demand signal that reflects the bottleneck.", "Protect the database, monitor customer SLI and queue age, and verify recovery after mitigation."] },
-      { id: "capacity-math", topic: "SRE", level: "Sizing exercise", title: "A service receives 1,200 requests per second. Each replica safely serves 200 at the target latency. What capacity do you plan?", scenario: "The requirement is to survive losing one of three equally sized zones without breaching the SLO.", cues: ["The normal-load arithmetic is ceil(1,200 / 200) = 6 replicas, before headroom.", "For a one-zone failure, the two surviving zones must carry the full 1,200 requests/second.", "If spreading evenly, each surviving zone needs room for 600 requests/second: at least 3 replicas per surviving zone at the measured safe rate.", "Account for uneven traffic, autoscaling delay, dependency limits, quotas, and test the zone-loss scenario."] },
+      { id: "pdb-priority", topic: "Kubernetes", level: "Operations scenario", title: "A node drain is blocked even though replacement Pods have high priority. What do you inspect?", scenario: "The service has three replicas. The drain starts, one Pod will not evict, and another replacement is Pending.", cues: ["Check the PDB selector, healthy replicas, and disruptionsAllowed; voluntary eviction can be blocked by the budget.", "PriorityClass affects scheduler ordering and possible preemption; it does not bypass a PDB or reserve capacity.", "Check whether replacement capacity satisfies selectors, topology, storage, quota, and resource requests.", "Restore healthy replicas or feasible capacity, then let the drain proceed and verify service health."] },
+      { id: "autopilot-pending", topic: "Kubernetes", level: "Scheduling scenario", title: "A GKE Autopilot Pod stays Pending after requesting a specific machine family. How do you debug it?", scenario: "The team says Autopilot should create whatever node is needed, but node auto-provisioning is backing off.", cues: ["Start with Pod events and the exact hard selectors, architecture, ComputeClass rules, and whenUnsatisfiable behavior.", "Inspect ComputeClass status and priority rule conditions for OutOfResources, QuotaExceeded, CapacityConstrained, IpSpaceExhausted, or IncorrectConfig.", "Explain that ordered fallback rules plus ScaleUpAnyway can use permitted alternate capacity; DoNotScaleUp or a hard Pod selector can leave the Pod Pending.", "On GKE 1.37+, use cluster_pending_pods_per_ccc with autoscaler visibility logs to see ComputeClass pending demand and the failure reason."] },
+      { id: "supply-chain", topic: "Security", level: "Security scenario", title: "A critical image vulnerability is reported in production. How do you contain it without breaking every service?", scenario: "The image is shared across 40 workloads, but only some are internet-facing and exploitable at runtime.", cues: ["Confirm affected image digests, reachable code paths, exposure, privileges, and compensating controls.", "Prioritize by exploitability and customer impact; isolate or constrain high-risk workloads first.", "Rebuild from a trusted base, scan dependencies and provenance, sign the artifact, and roll out progressively.", "Track remediation evidence and add controls to prevent vulnerable artifacts from being promoted again."] },
+      { id: "gcs-access", topic: "Cloud platforms", level: "Cloud identity", title: "A Pod needs to write report files to GCS. How should it authenticate?", scenario: "A developer proposes mounting a service-account JSON key from a Kubernetes Secret.", cues: ["Use a dedicated Kubernetes ServiceAccount and GKE Workload Identity Federation for GKE.", "Grant least-privilege object permissions at the narrowest useful resource scope.", "Avoid long-lived key files and broad node-level credentials; verify the principal in audit logs.", "Test both allowed writes and denied access to unrelated buckets or objects."] },
+      { id: "gcs-bucket", topic: "Cloud platforms", level: "Cloud storage choice", title: "How would you choose a GCS storage class and bucket layout for logs, backups, and active reports?", scenario: "The data has different access frequency, retention, deletion, and recovery requirements.", cues: ["Choose Standard, Nearline, Coldline, or Archive from access pattern, minimum storage duration, retrieval charges, and latency needs.", "Separate data by retention, access policy, lifecycle, residency, and recovery requirements; avoid one bucket policy for unrelated data.", "Use uniform bucket-level access, public access prevention, encryption policy, retention controls, and audit logging as required.", "Model storage, operations, retrieval, network, and early-deletion costs, then test restore and lifecycle transitions."] },
+      { id: "aws-node-types", topic: "Cloud platforms", level: "Compute selection", title: "How do you select and pass AWS instance types to an EKS workload?", scenario: "A team wants Graviton savings but needs burst capacity and a fallback for unavailable instance families.", cues: ["For managed node groups, choose an instance-type list; for Karpenter, express requirements in NodePools and EC2NodeClasses.", "Match architecture, CPU/memory shape, network/EBS bandwidth, accelerators, and workload requests.", "Mix compatible families and capacity types deliberately; diversify across zones and use fallback constraints without violating workload needs.", "Benchmark cost per successful request, then observe scheduling, interruption, startup, and p99 latency in a canary."] },
+      { id: "graviton", topic: "Cloud platforms", level: "Cost and migration", title: "A team claims a Graviton migration will cut compute cost by 20%. How do you validate it?", scenario: "The application has native libraries and two sidecars, and the service must keep its current p99 latency SLO.", cues: ["Verify Arm64 compatibility for the app image, base image, native dependencies, agents, and sidecars.", "Benchmark the same workload mix and SLO on comparable x86 and Graviton capacity.", "Compare cost per successful request, including replica count, licensing, startup, and operational work.", "Canary by workload cohort; monitor p95/p99, errors, CPU, memory, startup, and rollback criteria."] },
+      { id: "gitops-drift", topic: "CI/CD and GitOps", level: "Release engineering", title: "A hotfix was applied directly to production, and GitOps immediately reverted it. How do you respond?", scenario: "The change reduced customer impact, but the repository still contains the old configuration.", cues: ["Confirm the mitigation is safe and capture the exact live diff and customer impact.", "Commit the intended fix to the source of truth promptly, review it, and let reconciliation converge.", "Check whether emergency access, approvals, and drift alerts support safe incident changes.", "After recovery, test progressive delivery, rollback behavior, and repository-to-cluster consistency."] },
+      { id: "otel-cardinality", topic: "Observability", level: "Telemetry design", title: "A new metric causes a monitoring bill spike and slow dashboards. What do you change?", scenario: "A request ID was added as a metric label, creating millions of time series.", cues: ["Explain cardinality as the combination of metric names and label value combinations.", "Remove unbounded identifiers from metric labels; keep them in traces or structured logs where appropriate.", "Use bounded dimensions and exemplars or trace links to connect aggregate metrics to individual requests.", "Set cardinality budgets, review instrumentation, and alert on ingestion growth before rollout."] },
+      { id: "db-choice", topic: "Databases", level: "Architecture scenario", title: "Choose a data store for payments, product search, and clickstream analytics.", scenario: "The product team proposes putting all three workloads in one database to reduce operations overhead.", cues: ["Payments usually need relational transactions, constraints, and a clear write owner.", "Search is commonly a derived inverted index that can be rebuilt from authoritative data.", "Clickstream analytics usually benefits from append-oriented ingestion and columnar/warehouse querying.", "Estimate volume, retention, consistency, latency, query shape, backup/restore, and operational cost before splitting or consolidating."] },
+      { id: "redis-race", topic: "Databases", level: "Consistency scenario", title: "A cache-aside service still serves stale data after deleting Redis keys post-commit. Why?", scenario: "A concurrent reader loaded the old database row just before the writer committed, then populated Redis after invalidation.", cues: ["State that the database is authoritative and DB plus Redis do not share a normal atomic transaction.", "Explain the stale-resurrection race and why deleting before commit can also repopulate old data.", "Consider version fencing or compare-and-set, outbox/CDC invalidation, short TTL, or strict reads from the DB.", "State the acceptable stale window, retry/reconciliation plan, and behavior if Redis is lost."] },
+      { id: "replica-lag", topic: "Databases", level: "Database operations", title: "A user writes a profile update and immediately reads the old value. What could cause it?", scenario: "Writes go to a primary database, while the read path uses regional replicas.", cues: ["Measure replication lag and identify whether reads are routed to replicas after writes.", "Choose read-your-writes/session consistency, a short primary-read window, or a consistency token where needed.", "Avoid assuming asynchronous replicas provide strong consistency or automatic zero-loss failover.", "Test lag under load and define how the application behaves during replica catch-up or promotion."] },
+      { id: "dr-restore", topic: "Data and disaster recovery", level: "Recovery exercise", title: "The backup job is green, but the database restore misses its RTO. What do you change?", scenario: "A multi-terabyte database takes 11 hours to restore from object storage; the business target is four hours.", cues: ["Measure backup age, restore throughput, recovery steps, validation time, and the actual RPO/RTO objective.", "Consider incremental backups, parallel restore, pre-provisioned capacity, replicas, or a warm standby based on cost and failure modes.", "Include keys, schemas, network access, DNS, credentials, and application cutover in the recovery path.", "Run timed restore exercises and verify data integrity and application behavior, not only backup completion."] },
+      { id: "capacity-math", topic: "SRE and capacity", level: "Sizing exercise", title: "A service receives 1,200 requests per second. Each replica safely serves 200 at the target latency. What capacity do you plan?", scenario: "The requirement is to survive losing one of three equally sized zones without breaching the SLO.", cues: ["The normal-load arithmetic is ceil(1,200 / 200) = 6 replicas, before headroom.", "For a one-zone failure, the two surviving zones must carry the full 1,200 requests/second.", "If spreading evenly, each surviving zone needs room for 600 requests/second: at least 3 replicas per surviving zone at the measured safe rate.", "Account for uneven traffic, autoscaling delay, dependency limits, quotas, and test the zone-loss scenario."] },
+      { id: "autoscale-overload", topic: "SRE and capacity", level: "Overload scenario", title: "HPA scales out during a spike, but error rate keeps climbing. What do you do?", scenario: "More API replicas are increasing database connections and retry traffic while nodes take several minutes to start.", cues: ["Map the end-to-end bottleneck and include HPA, node provisioning, startup, readiness, and dependency capacity delays.", "Bound concurrency, connection pools, queues, retries, and timeouts; shed or defer lower-priority work.", "Use warm capacity or predictive scaling for known peaks and scale from a demand signal that reflects the bottleneck.", "Protect the database, monitor customer SLI and queue age, and verify recovery after mitigation."] },
+      { id: "aiops-false-positive", topic: "AI and AIOps", level: "AI operations scenario", title: "An AIOps system recommends restarting a healthy service during a traffic spike. How do you use the recommendation?", scenario: "The model has high confidence, but restart actions have previously amplified an outage.", cues: ["Treat model output as a hypothesis; inspect supporting signals, data freshness, and known failure modes.", "Use a human approval or narrowly scoped guardrail for actions with customer or data risk.", "Prefer reversible, rate-limited remediation and verify impact against service-level indicators.", "Track false positives, missed incidents, action outcomes, and drift; provide a safe disable path."] },
+      { id: "cassandra-hot-partition", topic: "Cassandra", level: "Distributed database scenario", title: "One Cassandra partition is overloaded while cluster CPU looks healthy. How do you investigate?", scenario: "A tenant with a popular key drives high read latency and replica timeouts.", cues: ["Inspect partition-key distribution, hot-key traffic, per-node load, tombstones, and read/write patterns.", "Review data model and partition sizing; adding nodes alone may not split a single hot partition.", "Consider bucketing or sharding the key with a query-compatible design and bounded partition size.", "Load-test the revised model and plan migration, consistency level, and repair/compaction impact."] },
+      { id: "jvm-gc", topic: "JVM", level: "Runtime troubleshooting", title: "A JVM service has periodic latency spikes after increasing heap size. What do you inspect?", scenario: "The container has a memory limit, and p99 latency spikes align with longer garbage-collection pauses.", cues: ["Correlate GC logs, allocation rate, live-set size, pause duration, and safepoints with request latency.", "Compare heap sizing with the container limit and account for metaspace, thread stacks, direct buffers, and native memory.", "Profile allocation hot spots and select collector/heap settings from measured latency and throughput goals.", "Canary tuning under representative load and watch OOM risk, CPU overhead, and tail latency."] },
+      { id: "mesh-retries", topic: "Service mesh", level: "Service-to-service reliability", title: "A mesh retry policy increases errors during a partial dependency outage. Why?", scenario: "Each request is retried by the client library, sidecar, and upstream gateway.", cues: ["Calculate the retry multiplication across layers and its effect on concurrency and dependency load.", "Use bounded attempts, backoff with jitter, deadlines, and retry only safe/idempotent operations.", "Align timeouts across the request path and distinguish connection failure from application failure.", "Observe retry rate and outlier ejection; test partial failure and recovery without creating retry storms."] },
+      { id: "ansible-hybrid", topic: "Automation and hybrid cloud", level: "Configuration management", title: "An Ansible rollout succeeds in cloud but fails on a private-site host. How do you make it repeatable?", scenario: "The environments differ in connectivity, package sources, secrets, and privilege boundaries.", cues: ["Separate inventory and environment variables from reusable roles; make tasks idempotent.", "Check network reachability, interpreter/package versions, become permissions, and approved artifact sources.", "Use a controlled secret provider and avoid storing credentials in inventory or logs.", "Run check mode or staged canaries where supported, capture drift, and roll out in small failure domains."] },
       { id: "incident-lead", topic: "Leadership", level: "Incident leadership", title: "Two teams disagree about the root cause while checkout success is falling. How do you lead?", scenario: "One team blames a recent release; another suspects a database incident. The incident channel is getting noisy.", cues: ["State customer impact, scope, incident roles, and the next communication time.", "Separate facts from hypotheses; assign one evidence-gathering action to each team.", "Choose the safest reversible mitigation based on customer impact, not certainty about the full root cause.", "Verify recovery against the customer SLI, preserve the timeline, and lead the learning review afterward."] },
-      { id: "leadership-platform", topic: "Leadership", level: "Platform adoption", title: "Teams resist a new reliability standard because it slows releases. What is your approach?", scenario: "The standard reduces incidents in pilot services but adds steps to a central platform approval process.", cues: ["Clarify the baseline: lead time, failure rate, toil, affected services, and team feedback.", "Find which controls should be paved-road defaults and which require risk-based exceptions.", "Automate checks and ownership boundaries; avoid making a central team a gate for routine changes.", "Measure adoption and both speed and reliability outcomes, then iterate with teams."] }
+      { id: "leadership-platform", topic: "Leadership", level: "Platform adoption", title: "Teams resist a new reliability standard because it slows releases. What is your approach?", scenario: "The standard reduces incidents in pilot services but adds steps to a central platform approval process.", cues: ["Clarify the baseline: lead time, failure rate, toil, affected services, and team feedback.", "Find which controls should be paved-road defaults and which require risk-based exceptions.", "Automate checks and ownership boundaries; avoid making a central team a gate for routine changes.", "Measure adoption and both speed and reliability outcomes, then iterate with teams."] },
+      { id: "resume-impact", topic: "Resume and project stories", level: "Behavioral and technical depth", title: "Choose one resume achievement and defend the impact with evidence. What would you explain?", scenario: "Your resume says you reduced deployment time by 60% while improving reliability across several teams.", cues: ["State the baseline, measurement window, your role, team scope, and how the percentage was calculated.", "Explain the technical changes and the trade-offs, including what did not work initially.", "Connect deployment speed to change failure rate, recovery time, or customer outcomes.", "Be ready to describe attribution, rollout, adoption, and what you would improve next."] }
     ];
+
+    const topics = [
+      { name: "System design", focus: "Requirements, request paths, failure domains, and trade-offs.", guide: "../preparation/03-system-design.md", bank: "../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md" },
+      { name: "Linux", focus: "Processes, memory, networking, storage, and host troubleshooting.", guide: "../preparation/12-labs-and-runbooks.md", bank: "../phase-1-foundations-and-core-batches/05-linux-troubleshooting/README.md" },
+      { name: "Networking", focus: "DNS, TLS, load balancing, routing, and request flow.", guide: "../preparation/05-networking-security.md", bank: "../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md" },
+      { name: "Kubernetes", focus: "Scheduling, disruption, workload health, and Autopilot capacity.", guide: "../preparation/04-kubernetes.md", bank: "../phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md" },
+      { name: "Security", focus: "Identity, supply chain, permissions, and containment.", guide: "../preparation/05-networking-security.md", bank: "../phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md" },
+      { name: "Cloud platforms", focus: "AWS and GCP compute, storage, cost, and workload placement.", guide: "../preparation/13-node-selection-storage-cache.md", bank: "../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md" },
+      { name: "CI/CD and GitOps", focus: "Reproducible delivery, reconciliation, rollout, and rollback.", guide: "../preparation/06-cicd-gitops.md", bank: "../phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md" },
+      { name: "Observability", focus: "Metrics, traces, logs, cardinality, and useful signals.", guide: "../preparation/07-observability-sre.md", bank: "../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md" },
+      { name: "Databases", focus: "Data models, cache consistency, replicas, and query patterns.", guide: "../preparation/08-data-dr.md", bank: "../phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
+      { name: "Data and disaster recovery", focus: "Backup, restore, replication, failover, RTO, and RPO.", guide: "../preparation/08-data-dr.md", bank: "../phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
+      { name: "SRE and capacity", focus: "Sizing, overload, autoscaling, SLOs, and resilience.", guide: "../preparation/09-capacity-leadership.md", bank: "../supplemental-practice/16-capacity-reliability-leadership/README.md" },
+      { name: "AI and AIOps", focus: "Operational AI, safe automation, model signals, and guardrails.", guide: "../preparation/10-specializations.md", bank: "../phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
+      { name: "Cassandra", focus: "Partitioning, consistency, hot keys, and distributed operations.", guide: "../preparation/10-specializations.md", bank: "../phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md" },
+      { name: "JVM", focus: "Heap, garbage collection, native memory, and latency.", guide: "../preparation/10-specializations.md", bank: "../phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md" },
+      { name: "Service mesh", focus: "Retries, timeouts, traffic policy, and failure amplification.", guide: "../preparation/10-specializations.md", bank: "../phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md" },
+      { name: "Automation and hybrid cloud", focus: "Ansible, idempotence, secrets, and mixed environments.", guide: "../preparation/10-specializations.md", bank: "../phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md" },
+      { name: "Leadership", focus: "Incident command, platform adoption, and technical influence.", guide: "../preparation/09-capacity-leadership.md", bank: "../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md" },
+      { name: "Resume and project stories", focus: "Evidence, impact, technical decisions, and personal contribution.", guide: "../preparation/11-mock-interview.md", bank: "../supplemental-practice/17-resume-based-interview/README.md" }
+    ];
+
+    const guidedOrder = ["system-design", "linux-oom", "dns-failover", "lb-websocket", "pdb-priority", "autopilot-pending", "supply-chain", "gcs-access", "gcs-bucket", "aws-node-types", "graviton", "gitops-drift", "otel-cardinality", "db-choice", "redis-race", "replica-lag", "dr-restore", "capacity-math", "autoscale-overload", "aiops-false-positive", "cassandra-hot-partition", "jvm-gc", "mesh-retries", "ansible-hybrid", "incident-lead", "leadership-platform", "resume-impact"];
 
     const storageKey = "devops-sre-interview-drill-v1";
     const topic = document.getElementById("topic");
+    const mode = document.getElementById("mode");
     const title = document.getElementById("question-title");
     const scenario = document.getElementById("scenario");
     const category = document.getElementById("category");
@@ -182,9 +255,89 @@
     const announcer = document.getElementById("announcer");
     const scoreButtons = [...document.querySelectorAll(".score-button")];
     let current = questions[0];
+    let history = [];
     let seconds = 120;
     let interval = null;
     let store = readStore();
+
+    function initializeTopicOptions() {
+      for (const item of topics) {
+        const option = document.createElement("option");
+        option.value = item.name;
+        option.textContent = item.name;
+        topic.append(option);
+      }
+      document.getElementById("browser-summary").textContent = `Browse all ${topics.length} topics and ${questions.length} question prompts`;
+    }
+
+    function renderBrowser() {
+      const query = document.getElementById("question-search").value.trim().toLowerCase();
+      const topicGrid = document.getElementById("topic-grid");
+      const questionList = document.getElementById("question-list");
+      const matchingTopics = topics.filter((item) => {
+        const related = questions.filter((question) => question.topic === item.name);
+        return `${item.name} ${item.focus} ${related.map((question) => question.title).join(" ")}`.toLowerCase().includes(query);
+      });
+      topicGrid.replaceChildren(...matchingTopics.map((item) => {
+        const count = questions.filter((question) => question.topic === item.name).length;
+        const card = document.createElement("article");
+        card.className = "topic-card";
+        const heading = document.createElement("h3");
+        heading.textContent = `${item.name} · ${count}`;
+        const description = document.createElement("p");
+        description.textContent = item.focus;
+        const links = document.createElement("div");
+        links.className = "topic-links";
+        const filter = document.createElement("button");
+        filter.type = "button";
+        filter.textContent = "Practice this topic";
+        filter.addEventListener("click", () => {
+          topic.value = item.name;
+          history = [];
+          renderQuestion(activePool()[0]);
+          document.getElementById("topic-browser").open = false;
+          document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        const guide = document.createElement("a");
+        guide.href = item.guide;
+        guide.textContent = "Study guide";
+        const bank = document.createElement("a");
+        bank.href = item.bank;
+        bank.textContent = "Source questions";
+        links.append(filter, guide, bank);
+        card.append(heading, description, links);
+        return card;
+      }));
+      const matchingQuestions = questions.filter((question) => `${question.topic} ${question.title} ${question.scenario}`.toLowerCase().includes(query));
+      questionList.replaceChildren(...matchingQuestions.map((question) => {
+        const row = document.createElement("li");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = question.title;
+        const subtitle = document.createElement("small");
+        subtitle.textContent = `${question.topic} · ${question.level}`;
+        button.append(subtitle);
+        button.addEventListener("click", () => {
+          topic.value = question.topic;
+          history = [];
+          renderQuestion(question);
+          document.getElementById("topic-browser").open = false;
+          document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        row.append(button);
+        return row;
+      }));
+      if (!matchingTopics.length && !matchingQuestions.length) {
+        const empty = document.createElement("li");
+        empty.className = "empty-state";
+        empty.textContent = "No topics or prompts match that search.";
+        questionList.append(empty);
+      }
+    }
+
+    initializeTopicOptions();
+    renderBrowser();
+    document.getElementById("question-search").addEventListener("input", renderBrowser);
 
     function readStore() {
       try {
@@ -210,6 +363,11 @@
       scenario.textContent = question.scenario;
       category.textContent = question.topic;
       level.textContent = `${question.level} · 2 minutes`;
+      const pool = activePool();
+      const position = pool.findIndex((item) => item.id === question.id) + 1;
+      document.getElementById("path-position").textContent = mode.value === "guided"
+        ? `Step ${position} of ${pool.length}`
+        : `Free practice · ${pool.length} available`;
       cueList.replaceChildren(...question.cues.map((cue) => {
         const item = document.createElement("li");
         item.textContent = cue;
@@ -224,14 +382,41 @@
       announcer.textContent = `New ${question.topic} scenario: ${question.title}`;
     }
 
-    function nextQuestion() {
+    function activePool() {
       const selected = topic.value;
       const pool = questions.filter((question) => selected === "all" || question.topic === selected);
-      const unseen = pool.filter((question) => !store.scores[question.id]);
-      const choices = unseen.length ? unseen : pool.filter((question) => question.id !== current.id);
-      const list = choices.length ? choices : pool;
-      const question = list[Math.floor(Math.random() * list.length)];
+      return mode.value === "guided"
+        ? [...pool].sort((a, b) => guidedOrder.indexOf(a.id) - guidedOrder.indexOf(b.id))
+        : pool;
+    }
+
+    function nextQuestion() {
+      const pool = activePool();
+      let question;
+      if (mode.value === "guided") {
+        const index = pool.findIndex((item) => item.id === current.id);
+        question = pool[(index + 1 + pool.length) % pool.length];
+      } else {
+        const unseen = pool.filter((question) => !store.scores[question.id]);
+        const choices = unseen.length ? unseen : pool.filter((question) => question.id !== current.id);
+        const list = choices.length ? choices : pool;
+        question = list[Math.floor(Math.random() * list.length)];
+      }
+      history.push(current.id);
       renderQuestion(question);
+    }
+
+    function previousQuestion() {
+      const pool = activePool();
+      while (history.length) {
+        const previousId = history.pop();
+        const previous = pool.find((question) => question.id === previousId);
+        if (previous) {
+          renderQuestion(previous);
+          return;
+        }
+      }
+      announcer.textContent = "You are at the start of this practice path.";
     }
 
     function formatTime(value) {
@@ -268,7 +453,17 @@
     }
 
     document.getElementById("next-question").addEventListener("click", nextQuestion);
-    topic.addEventListener("change", nextQuestion);
+    document.getElementById("previous-question").addEventListener("click", previousQuestion);
+    topic.addEventListener("change", () => {
+      history = [];
+      renderQuestion(activePool()[0]);
+    });
+    mode.addEventListener("change", () => {
+      history = [];
+      document.getElementById("next-question").textContent = mode.value === "guided" ? "Next step" : "Give me a scenario";
+      document.getElementById("path-label").textContent = mode.value === "guided" ? "Guided path · foundations to leadership" : "Free practice · choose any scenario";
+      renderQuestion(activePool()[0]);
+    });
     cueToggle.addEventListener("click", () => {
       cueBox.hidden = !cueBox.hidden;
       cueToggle.setAttribute("aria-expanded", String(!cueBox.hidden));
@@ -309,7 +504,8 @@
       announcer.textContent = "Saved practice progress cleared.";
     });
 
-    renderQuestion(questions[0]);
+    document.getElementById("path-label").textContent = "Guided path · foundations to leadership";
+    renderQuestion(activePool()[0]);
     updateProgress();
   </script>
 </body>
