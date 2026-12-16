@@ -261,6 +261,106 @@ Use measured CPU/memory/network/storage/accelerator demand and architecture comp
 ### “How do you explain AWS, GCP, and Azure in one minute?”
 “They provide comparable building blocks—compute, virtual networks, object and block storage, databases, IAM, DNS, and managed Kubernetes—but their resource hierarchy, network scope, policies, and managed-service behavior differ. I would pick against the workload's data, connectivity, identity, operations, regional availability, and cost constraints, then prove the choice with an architecture test rather than a generic provider ranking.”
 
+## Terraform expressions, interpolation, and collection patterns
+
+In Terraform, an **expression** computes a value. **Interpolation** is the `${...}` template sequence used inside a quoted or heredoc string. In ordinary argument positions, use the expression directly (`name = var.name`) rather than wrapping every reference in a string. Use `%{ if ... }` and `%{ for ... }` only for string-template directives; use conditional and `for` expressions for normal typed values.
+
+```hcl
+variable "services" {
+  type = map(object({
+    instance_type = string
+    subnet_ids    = list(string)
+  }))
+}
+
+locals {
+  common_tags = {
+    environment = var.environment
+    owner       = var.owner
+  }
+}
+
+resource "aws_instance" "service" {
+  for_each      = var.services
+  instance_type = each.value.instance_type
+  subnet_id     = each.value.subnet_ids[0]
+
+  tags = merge(local.common_tags, {
+    Name = "${var.environment}-${each.key}"
+  })
+}
+```
+
+| Feature | Use it for | Important detail |
+|---|---|---|
+| Interpolation `${...}` | Embed a computed value in a string | Example: `"${var.environment}-${each.key}"`; interpolation converts the value to text |
+| Direct expressions | Assign typed values, references, objects, lists, booleans, and numbers | `instance_type = var.instance_type`; do not stringify a value just to use it as an argument |
+| Conditional expression | Select one value: `condition ? true_value : false_value` | Both result branches should have compatible types |
+| `for` expression | Transform/filter a list, set, or map | Example: `{ for k, v in var.services : k => v.instance_type }` |
+| `templatefile(path, vars)` | Render a separate user-data/configuration template | Pass a map of explicit template variables; use `jsonencode`/`yamlencode` for structured data instead of hand-built escaping |
+| `dynamic` block | Generate repeatable nested blocks supported by a provider resource | It cannot generate Terraform meta-arguments such as `lifecycle`; keep simple cases explicit |
+| `$${` and `%%{` | Emit literal `${` or `%{` in a template | Useful when Terraform renders a template that another language will evaluate later |
+
+```mermaid
+flowchart LR
+    INPUT[tfvars: typed map of service objects] --> VAR[var.services]
+    VAR --> LOOP[for_each = var.services]
+    LOOP --> KEY[each.key: stable logical identity]
+    LOOP --> VALUE[each.value: object attributes]
+    KEY --> ADDRESS[resource address service[key]]
+    VALUE --> ARG[Typed resource arguments and nested blocks]
+    ARG --> PLAN[Plan: compare config, state, and provider]
+    STATE[(Remote state with lock, access control, and recovery)] <--> PLAN
+    PLAN -->|reviewed actions only| APPLY[Apply through scoped provider identity]
+    APPLY --> STATE
+    APPLY --> OUTPUT[Named outputs: explicit module contract]
+    OUTPUT --> NEXT[Consumer module or approved output store]
+```
+
+The map key becomes part of the resource address; treat it as stable identity. An output is a data contract, while the state backend is a sensitive storage boundary.
+
+**`count` vs `for_each`:** use `count` when instances are interchangeable and a numeric index is a stable identity. Use `for_each` with a map or set when each instance has a meaningful stable key. Inserting/removing an item in a list-based `count` can shift indexes and cause unexpected replacement; stable map keys reduce that risk. Review the plan and use a deliberate `moved` block or import/refactor workflow when changing existing addresses.
+
+**`toset` vs `tomap`:** `toset(list)` removes duplicates and discards ordering; use it when the value is a membership collection and each element is its own stable key. `tomap(value)` converts compatible key/value data into a map; keys remain meaningful, while Terraform may unify compatible element types. Use `map(object(...))` for structured keyed configuration, and validate types at the variable boundary rather than relying on accidental conversions.
+
+### Terraform state and output security
+
+- Store shared state in a remote backend with access control, encryption, versioning/recovery, and backend-supported locking. Do not commit state or saved plan files to Git; both can contain sensitive values.
+- Keep one authoritative state owner per resource. Split states by lifecycle/ownership boundary, and pass only intentional outputs to consumers.
+- `terraform_remote_state` can expose root outputs to configuration, but access to the backend state is security-sensitive: a principal able to read the state may access more than the displayed output values. For strict trust boundaries, publish narrow outputs through a purpose-built store/API with separate permissions.
+- Marking a variable or output `sensitive = true` redacts normal CLI/UI display. It does **not** encrypt or remove the value from state, plan files, provider APIs, logs, or downstream copies. Restrict those stores and avoid outputting secrets unless a consumer truly needs them.
+- Re-run a plan after state/config changes and review add/change/destroy actions before apply. A remote lock prevents concurrent state writers only when the configured backend locking feature is functioning; it is not an approval gate.
+
+### Terraform interviewer questions: expressions, state, and identity
+
+1. **What does Terraform interpolation do, and when should you use a direct expression instead?**
+
+   `${...}` evaluates an expression inside a quoted/heredoc string and converts the result to text, such as building a resource name. For typed resource arguments, assign the expression directly (`count = var.replica_count`, `tags = local.tags`) so Terraform retains its type. Use `templatefile` for a separate rendered file; use `jsonencode` or `yamlencode` when producing structured output.
+
+2. **You need to generate user data containing a service name and a JSON configuration. How do you keep the template safe and readable?**
+
+   Keep the template in a versioned `.tftpl` file and call `templatefile(path, { service_name = local.name, config = jsonencode(local.config) })`. Pass only required values and separate Terraform template syntax from shell/cloud-init syntax. Escape literal Terraform template markers with `$${`/`%%{`, then inspect the rendered plan/template in a non-production environment without logging secrets.
+
+3. **When would you use `count` versus `for_each`, and what can go wrong when refactoring between them?**
+
+   Use `count` for interchangeable ordinal instances; use `for_each` for named instances with stable keys. A list insertion can shift count indexes and associate an existing address with a different logical object. Refactoring changes resource addresses, so use a reviewed `moved` block or import/state migration and confirm the plan preserves the intended remote objects.
+
+4. **What is the difference between `toset` and `tomap` when passing a dictionary of environments to a module?**
+
+   A map preserves keyed values, such as `prod => { cidr = ... }`, which is useful for `for_each` and stable identity. A set is an unordered collection of unique elements; conversion removes duplicates and loses list order, so it is not a key/value dictionary. Declare an explicit map/object type when callers need named per-environment attributes.
+
+5. **How do you store Terraform state safely and share network outputs between teams?**
+
+   Use a remote backend with encryption, versioned recovery, least-privilege access, and supported locking; never commit state. Define ownership boundaries and publish only required outputs. Review access to `terraform_remote_state` as access to sensitive state, and use a narrower API/parameter store if consumer teams must not read the producer's full state object.
+
+6. **If an output is marked sensitive, is its value absent from the state file?**
+
+   No. `sensitive = true` controls normal display redaction; it does not guarantee state/plan encryption or erase the value. Protect backend access and plan artifacts, avoid logging it, and prefer a dedicated secrets system for credentials.
+
+7. **A map is used to create IAM policies, but the plan replaces resources after a key rename. How do you diagnose it?**
+
+   Compare the old/new resource addresses and map keys, inspect the full plan and provider diff, and determine whether the key represented identity or only a display name. Keep stable keys independent from mutable attributes; use a `moved` block for an address-only refactor, and do not accept a replacement until its blast radius and rollback are understood.
+
 <a id="terraform-cloud-change-safety"></a>
 ## 7. Terraform and cloud change safety
 
@@ -300,4 +400,6 @@ Provider-specific Terraform resources differ, but a safe workflow is consistent:
 - AWS: [VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), [subnet route tables](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html), and [VPC planning](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-getting-started.html).
 - Google Cloud: [VPC overview](https://docs.cloud.google.com/vpc/docs/vpc), [routes](https://docs.cloud.google.com/vpc/docs/routes), and [network connectivity options](https://docs.cloud.google.com/docs/networking/connect).
 - Azure: [route tables](https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table), [NAT Gateway](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-resource), and [Google Cloud to Azure service comparison](https://learn.microsoft.com/en-us/azure/architecture/gcp-professional/services).
+- Terraform: [expressions](https://developer.hashicorp.com/terraform/language/expressions), [strings and templates](https://developer.hashicorp.com/terraform/language/expressions/strings), [`templatefile`](https://developer.hashicorp.com/terraform/language/functions/templatefile), [dynamic blocks](https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks), [state security](https://developer.hashicorp.com/terraform/language/state/sensitive-data), and [state locking](https://developer.hashicorp.com/terraform/language/state/locking).
+- VPN design: [AWS Site-to-Site VPN routing](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html), [Google Cloud VPN overview](https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview), [Azure VPN Gateway connection types](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways), and [Azure point-to-site protocols](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about).
 - TLS protocol detail: [TLS 1.2 RFC 5246](https://www.rfc-editor.org/rfc/rfc5246) and [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446).

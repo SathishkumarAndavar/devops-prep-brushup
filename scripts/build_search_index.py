@@ -63,6 +63,16 @@ def split_text(value: str) -> list[str]:
 def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     """Map a question/source section to its curated explanation and diagram."""
     haystack = f"{path} {section} {question}".lower()
+    if "14-cloud-platforms-and-networking.md" in path:
+        if "terraform" in haystack:
+            return "preparation/14-cloud-platforms-and-networking.md", "terraform-expressions-interpolation-and-collection-patterns"
+        if "vpn" in haystack:
+            return "preparation/14-cloud-platforms-and-networking.md", "vpn-types-topology-protocol-routing-and-high-availability"
+    if "10-specializations.md" in path and "ansible" in haystack:
+        if "idempotency" in haystack or "idempotent" in haystack:
+            return "preparation/10-specializations.md", "ansible-idempotency-and-safe-repeatability"
+        if "collection" in haystack or "variable" in haystack:
+            return "preparation/10-specializations.md", "ansible-collections-variables-and-task-to-task-data-flow"
     if "15-open-source-platform-ecosystem" in path:
         section_routes = [
             ("system and platform architecture", "interview-questions-system-and-platform-architecture"),

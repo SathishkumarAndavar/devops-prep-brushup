@@ -23,11 +23,11 @@ Every preparation guide contains at least one Mermaid diagram. The guides includ
 | Observability and SRE | Telemetry path, incident flow, and SLO-to-action loop | [Observability and SRE](../preparation/07-observability-sre.md) |
 | Data and disaster recovery | Replication/failover, Redis synchronization, and recovery decisions | [Data and DR](../preparation/08-data-dr.md) |
 | Capacity and leadership | Workload-to-node scale-out path, lag, and incident roles | [Capacity and leadership](../preparation/09-capacity-leadership.md) |
-| Specialist engineering | Mesh request path, Cassandra write path, JVM memory, Ansible rollout, and AI safety | [Specializations](../preparation/10-specializations.md) |
+| Specialist engineering | Mesh request path, Cassandra write path, JVM memory, Ansible rollout, variable flow/idempotency, and AI safety | [Specializations](../preparation/10-specializations.md) |
 | Mock interview | Timed interview journey, failure injection, and review loop | [Mock interview](../preparation/11-mock-interview.md) |
 | Hands-on labs | Evidence-led path across host, Kubernetes, network, and SLO symptoms | [Labs and runbooks](../preparation/12-labs-and-runbooks.md) |
 | Node selection, storage, and cache | GKE fallback chain, placement, PDB/priority, GCS access, and Redis patterns | [Platform follow-ups](../preparation/13-node-selection-storage-cache.md) |
-| Cloud platforms | AWS, Google Cloud, Azure packet paths, and cross-provider network model | [Cloud comparison and networking](../preparation/14-cloud-platforms-and-networking.md) |
+| Cloud platforms | AWS, Google Cloud, Azure packet paths, Terraform map/state flow, VPN topology, and cross-provider network model | [Cloud comparison and networking](../preparation/14-cloud-platforms-and-networking.md) |
 | Open-source platform ecosystem | Source-to-runtime trust chain, CI/CD sequence, CNI/policy layers, and project boundaries | [Open-source platform engineering](../preparation/15-open-source-platform-ecosystem.md) |
 
 ## Choose a visual

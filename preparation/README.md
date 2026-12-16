@@ -11,10 +11,10 @@ Each guide includes senior interviewer scenarios with answer cues, followed by a
 3. Practice the [high-availability commerce design](03-system-design.md) on a whiteboard.
 4. Review [Kubernetes internals](04-kubernetes.md), [networking and security](05-networking-security.md) (DNS records, TLS 1.2/1.3, and load-balancer algorithms), and [CI/CD and GitOps](06-cicd-gitops.md).
 5. Connect operations through [observability and incident response](07-observability-sre.md), [data and disaster recovery](08-data-dr.md) (database models, sizing formulas, and MySQL vs PostgreSQL), and [capacity and leadership](09-capacity-leadership.md).
-6. Use [specialist topic notes](10-specializations.md) and the [mock interview plan](11-mock-interview.md) to close gaps.
+6. Use [specialist topic notes](10-specializations.md) for Ansible collections, variable flow, and idempotency; then rehearse with the [mock interview plan](11-mock-interview.md).
 7. Run the [hands-on drills and runbooks](12-labs-and-runbooks.md), then repeat the mock with a new failure scenario.
 8. Use the [node selection, cloud storage, and cache guide](13-node-selection-storage-cache.md) for GKE Autopilot hardware fallbacks, AWS EKS instance types, GCS buckets, Redis/database consistency, and PDB vs. PriorityClass.
-9. Use the [AWS, Google Cloud, and Azure comparison](14-cloud-platforms-and-networking.md) to study provider service maps, network paths, and cloud interview questions.
+9. Use the [AWS, Google Cloud, and Azure comparison](14-cloud-platforms-and-networking.md) for network paths, Terraform interpolation/state/collection questions, and VPN types and failover.
 10. Use the [open-source platform ecosystem guide](15-open-source-platform-ecosystem.md) to connect infrastructure, Kubernetes networking, GitOps, policy, software supply-chain security, and observability projects.
 11. Use the [interactive interview drill](../practice-tools/README.md) to practice scenarios aloud, reveal follow-up cues, and track self-scores locally.
 
