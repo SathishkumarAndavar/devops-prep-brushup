@@ -303,6 +303,24 @@ Use mitigation first when impact is clear and the action is reversible. Preserve
 
 Related: [cloud networking question bank](../phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [DNS/TLS source diagrams](../source-materials/visuals/README.md), [Kubernetes operations](04-kubernetes.md), [database types and sizing formulas](08-data-dr.md#database-types-use-cases-and-first-order-sizing-formulas).
 
+## Senior networking and security interviewer questions
+
+1. **Users in one region receive certificate errors after a CDN change, but origin health checks pass. How do you isolate the failure?**
+
+   Compare affected hostname, edge POP, SNI, certificate chain/SAN/expiry, TLS policy, and rollout version. Test DNS resolution and `openssl s_client` from affected and unaffected networks. Distinguish edge-to-client TLS from edge-to-origin TLS; roll back the certificate/configuration only after identifying the failing trust boundary.
+
+2. **A service is reachable by IP but not by hostname. What layers do you check, in order?**
+
+   Check resolver answer and TTL, client search/caching behavior, route and firewall, listener port, TLS SNI/certificate, then HTTP host/path routing. Compare `dig`, `curl -v`, and a direct-IP request that preserves the Host header. Do not label a DNS answer as proof that the application route is healthy.
+
+3. **How would you expose a private service to partners without opening the whole VPC?**
+
+   Define identity, protocol, data sensitivity, availability, and partner connectivity constraints. Prefer a narrowly scoped private endpoint or authenticated gateway, explicit routes and firewall rules, TLS/mTLS where appropriate, and per-partner authorization/rate limits. Log identity and decision context; test revocation and overlapping address ranges.
+
+4. **A load balancer reports healthy targets, but a subset of requests returns 503. What evidence do you gather?**
+
+   Correlate request ID, target, zone, host/path, algorithm, connection reuse, and timestamps. Inspect target readiness versus application dependency health, draining, connection limits, retries, and zone capacity. Confirm whether 503 comes from edge, gateway, or backend before changing health checks; otherwise a bad probe can eject healthy capacity and worsen the incident.
+
 ## Quick self-check
 
 <details>

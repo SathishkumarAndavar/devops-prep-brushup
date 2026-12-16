@@ -2,7 +2,7 @@
 
 This is the curated route through the repository for a Lead or Principal DevOps/SRE interview. Read these guides in order, study the detailed architecture/sequence/decision diagrams beside each explanation, redraw them from memory, then use the linked question banks for depth and repetition. The [diagram atlas](../diagrams/README.md#curated-topic-diagram-map) links the visuals by topic.
 
-Each guide ends with a short **Quick self-check**. Answer it aloud before expanding the disclosure, then explain which evidence or assumption would change your answer.
+Each guide includes senior interviewer scenarios with answer cues, followed by a short **Quick self-check**. Answer aloud, draw the relevant flow where useful, explain trade-offs, and name the evidence or assumption that would change your design. The dashboard search opens these prompts in a focused walkthrough alongside the matching guide and diagrams.
 
 ## Start here
 
@@ -10,12 +10,13 @@ Each guide ends with a short **Quick self-check**. Answer it aloud before expand
 2. Learn the [answer frameworks](02-answer-frameworks.md) so technical and leadership answers stay clear.
 3. Practice the [high-availability commerce design](03-system-design.md) on a whiteboard.
 4. Review [Kubernetes internals](04-kubernetes.md), [networking and security](05-networking-security.md) (DNS records, TLS 1.2/1.3, and load-balancer algorithms), and [CI/CD and GitOps](06-cicd-gitops.md).
-5. Connect operations through [observability and incident response](07-observability-sre.md), [data and disaster recovery](08-data-dr.md) (database models and sizing formulas), and [capacity and leadership](09-capacity-leadership.md).
+5. Connect operations through [observability and incident response](07-observability-sre.md), [data and disaster recovery](08-data-dr.md) (database models, sizing formulas, and MySQL vs PostgreSQL), and [capacity and leadership](09-capacity-leadership.md).
 6. Use [specialist topic notes](10-specializations.md) and the [mock interview plan](11-mock-interview.md) to close gaps.
 7. Run the [hands-on drills and runbooks](12-labs-and-runbooks.md), then repeat the mock with a new failure scenario.
 8. Use the [node selection, cloud storage, and cache guide](13-node-selection-storage-cache.md) for GKE Autopilot hardware fallbacks, AWS EKS instance types, GCS buckets, Redis/database consistency, and PDB vs. PriorityClass.
 9. Use the [AWS, Google Cloud, and Azure comparison](14-cloud-platforms-and-networking.md) to study provider service maps, network paths, and cloud interview questions.
-10. Use the [interactive interview drill](../practice-tools/README.md) to practice scenarios aloud, reveal follow-up cues, and track self-scores locally.
+10. Use the [open-source platform ecosystem guide](15-open-source-platform-ecosystem.md) to connect infrastructure, Kubernetes networking, GitOps, policy, software supply-chain security, and observability projects.
+11. Use the [interactive interview drill](../practice-tools/README.md) to practice scenarios aloud, reveal follow-up cues, and track self-scores locally.
 
 ## Curriculum map
 
@@ -40,6 +41,7 @@ flowchart LR
 | 6 | Data and resilience | Consistency, replication, queues, backup/restore, failover, and RTO/RPO | [Data and DR](../phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md) |
 | 7 | Specialist depth | Service mesh, Cassandra, JVM, automation, AI systems, capacity, and resume evidence | [Phase 3](../phase-3-advanced-specializations-and-resume/README.md), [resume practice](../supplemental-practice/17-resume-based-interview/README.md) |
 | 8 | Platform follow-ups | Node placement, cloud storage, cache consistency, disruption budgets, and scheduling priority | [Practical follow-up guide](13-node-selection-storage-cache.md) |
+| 9 | Open-source platform engineering | Infrastructure control, CNI/networking, GitOps, policy, artifact trust, telemetry, and platform ownership | [Open-source ecosystem guide](15-open-source-platform-ecosystem.md) |
 
 ## Source and authorship
 

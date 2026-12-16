@@ -215,6 +215,28 @@ Provider-specific Terraform resources differ, but a safe workflow is consistent:
 5. Detect drift and reconcile intentionally; do not let manual console changes become an undocumented second source of truth.
 6. Roll out by environment/region and validate connectivity, health, and rollback before broad promotion.
 
+## Senior cloud architect interviewer questions
+
+1. **Design a private multi-account AWS platform for several product teams. How do you separate access and connectivity?**
+
+   Start with organization/account boundaries, environment ownership, compliance, and network trust. Define identity federation and permission boundaries, shared services, VPC/IP allocation, centralized egress, DNS, inspection, and private service connectivity. Explain how routes and policies are reviewed, how a compromised workload is isolated, and how account vending and drift are automated.
+
+2. **A GKE workload cannot schedule because its requested machine family is unavailable. What happens, and how would you improve resilience?**
+
+   Inspect Pod events, quota, zone capacity, selectors, accelerator/storage compatibility, and ComputeClass policy. A strict request can remain Pending; do not assume Autopilot will substitute incompatible hardware. If workload requirements permit, configure an ordered Custom ComputeClass fallback and define what happens when all priorities fail. Monitor pending Pods and validate fallback placement and performance before production.
+
+3. **How do you choose between AWS, GCP, and Azure for a new platform?**
+
+   Compare required managed services, existing skills/contracts, identity and network integration, regional footprint, data residency, reliability objectives, and total operating cost. Build a small workload-shaped proof of concept and compare operational toil and failure behavior, not only VM prices. State the migration and exit costs; avoid a provider score based on generic feature counts.
+
+4. **A hybrid application can reach an on-premises IP, but cloud DNS resolution and return traffic fail. How do you trace it?**
+
+   Map both forward and return paths: resolver forwarding/delegation, private-zone visibility, route advertisements, overlapping CIDRs, firewalls, NAT, and stateful return rules. Probe name resolution and connectivity from both sides, inspect flow logs, and correlate tunnel/route status. A one-way route or DNS answer does not prove the complete application path.
+
+5. **How would you design cloud cost controls without surprising teams or weakening reliability?**
+
+   Combine allocation tags/labels, budgets and anomaly alerts, rightsizing from usage, commitment coverage for stable demand, and lifecycle policies. Show teams unit cost and service-level context. Protect failover headroom and peak capacity; make policy exceptions explicit and review savings against latency, availability, and recovery test results.
+
 ## References
 
 - AWS: [VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), [subnet route tables](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html), and [VPC planning](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-getting-started.html).

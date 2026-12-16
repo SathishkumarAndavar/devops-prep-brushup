@@ -69,6 +69,24 @@ Common failures include mutable tags, untrusted build inputs, long-lived credent
 
 Related: [CI/CD and GitOps questions](../phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md), [source CI/CD visual](../source-materials/visuals/cicd-gitops-p03.jpg), [production request and incident flow](../diagrams/production-request-path.md).
 
+## Senior delivery-platform interviewer questions
+
+1. **A deployment passes CI but fails only after production traffic reaches it. How do you redesign the release path?**
+
+   Build one immutable artifact, test it through staged environments, and promote by digest. Add production-like contract/integration checks, progressive traffic, health gates tied to user SLIs, and automatic pause/rollback thresholds. Preserve fast rollback and schema compatibility; investigate why pre-production signals did not represent production dependencies or load.
+
+2. **How do you secure a CI pipeline that deploys into several cloud accounts?**
+
+   Use short-lived workload federation rather than long-lived cloud keys, separate build and deploy identities, least-privilege environment roles, protected branches/approvals, signed artifacts, and auditable provenance. Restrict who can modify pipeline definitions and test token scope, artifact substitution, and break-glass access.
+
+3. **When would you choose GitOps, and how do you handle emergency changes?**
+
+   Use GitOps when declarative desired state, review history, and continuous reconciliation improve control. Keep secrets out of plain Git, define ownership boundaries, and alert on drift. An emergency path should be authenticated, time-bounded, recorded, and reconciled back into Git promptly; avoid two controllers fighting over the same fields.
+
+4. **A database schema change must ship with a new application version. How do you make rollback safe?**
+
+   Use expand-and-contract: add backward-compatible schema, deploy code that works with old and new shapes, migrate/backfill in bounded batches, switch reads/writes, then remove obsolete fields in a later release. Monitor lock duration, replication lag, and error rates; application rollback must remain compatible with the schema already applied.
+
 ## Quick self-check
 
 <details>

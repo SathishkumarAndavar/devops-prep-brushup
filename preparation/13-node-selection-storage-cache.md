@@ -540,6 +540,24 @@ For a cache, commonly commit the database first and then invalidate Redis, with 
 
 </details>
 
+## Senior platform and stateful-workload interview questions
+
+1. **A GKE Autopilot Pod requests a specialized machine type and stays Pending during a zonal stockout. How do you decide whether to wait, fall back, or redesign?**
+
+   Confirm the exact scheduler/autoscaler event, quota, zone, ComputeClass, resource shape, accelerator requirements, and storage compatibility. Determine whether alternate hardware meets the workload's CPU architecture, memory, performance, licensing, and cost requirements. If it does, define an ordered fallback class and unsatisfiable behavior; if it does not, preserve the strict requirement and design capacity/replicas across zones. Test fallback and migration behavior rather than assuming it.
+
+2. **You need ARM savings on EKS, but some images only support x86. How do you roll out Graviton safely?**
+
+   Inventory image manifests, native libraries, sidecars, agents, and build pipelines for multi-architecture support. Benchmark representative CPU/memory and network/storage behavior, then schedule compatible workloads using node labels/affinity and architecture-aware images. Use a small canary pool, compare cost per successful request and tail latency, and retain x86 capacity for incompatible workloads with an explicit migration plan.
+
+3. **A workload needs a GCS bucket for regulated records. What choices do you make before creating it?**
+
+   Define access frequency, retrieval latency, retention, residency, RPO, and recovery requirements. Choose location and storage class separately, then configure uniform access/IAM, encryption, public-access prevention, versioning/retention policy, lifecycle, and audit logging. Grant workload identity rather than static keys, test restore/deletion protection, and estimate total storage plus operation/retrieval costs.
+
+4. **A Redis cache occasionally returns an old value after a database update. How do you prevent and repair stale data?**
+
+   Identify the write order and stale-resurrection race. Commit the database transaction first, then reliably publish an outbox/CDC event to invalidate or refresh Redis; make consumers idempotent and version-aware. Use TTL as a bound, not a consistency guarantee. For strict read-after-write, return the committed value or bypass cache, and monitor event lag, failed invalidations, and reconciliation drift.
+
 ## References
 
 - [Kubernetes Pod assignment](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/), [taints and tolerations](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/), and [topology spread](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/).

@@ -148,6 +148,24 @@ Reference: [Terraform/AWS/GCP bank](../phase-2-cloud-platform-sre-and-architectu
 
 For provider-specific network diagrams and an AWS/GCP/Azure service comparison, use the [cloud platform and networking guide](14-cloud-platforms-and-networking.md).
 
+## Specialist architect interviewer questions
+
+1. **A Java service's p99 latency degrades after a release, while average CPU is unchanged. What do you inspect?**
+
+   Compare traces and latency distributions by endpoint and release; inspect allocation rate, GC pause/time, heap occupancy, thread and connection pools, lock contention, and downstream waits. Use safe profiling and a representative load test. Roll back or disable the implicated change if user impact is material; avoid changing heap flags before establishing whether GC is the cause.
+
+2. **A service mesh rollout increases latency and produces intermittent 503s. How do you separate mesh from application failure?**
+
+   Compare sidecar and application metrics, proxy access logs, route/cluster health, retries/timeouts, mTLS identity, and endpoint readiness. Trace one request across both proxy hops and check connection pool saturation or retry amplification. Roll out config gradually, keep a tested bypass/rollback path, and ensure mesh policy does not obscure application ownership.
+
+3. **A Cassandra-like workload has uneven latency and one node is overloaded. What design issues do you check?**
+
+   Inspect partition-key distribution, hot partitions, query fan-out, compaction/repair pressure, tombstones, consistency level, and replica placement. Model queries first and avoid unbounded partitions. Test rebalancing and node loss while measuring tail latency; adding nodes does not fix a hot key if requests still converge on the same partition.
+
+4. **An AI inference service has expensive GPU nodes and bursty demand. How do you control cost without breaking latency objectives?**
+
+   Measure queue time, batch size, token/compute throughput, model load time, GPU utilization, and cold-start impact. Separate latency tiers, use safe batching and queue limits, scale on queue age plus accelerator utilization, and keep warm capacity for the strict SLO. Benchmark quantization/model changes for quality and latency, and define overload behavior instead of allowing an unbounded queue.
+
 ## Quick self-check
 
 <details>

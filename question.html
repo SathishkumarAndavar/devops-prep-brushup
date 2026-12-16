@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="Focused interview question with a guided explanation, architecture diagram, and source reference.">
+  <title>Question walkthrough · DevOps / SRE Prep</title>
+  <style>
+    :root{color-scheme:dark;--bg:#101923;--panel:#182532;--panel2:#1e3040;--ink:#eef5fa;--muted:#b1c1ce;--line:#33495b;--mint:#83e0c3;--blue:#a6c2ff;--gold:#ffd27d;font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0,#224052 0,transparent 35%),var(--bg);color:var(--ink)}a{color:var(--mint);text-underline-offset:4px}a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}.shell{width:min(100% - 32px,960px);margin:auto}.top{padding:22px 0;border-bottom:1px solid var(--line)}.brand{color:var(--ink);font-weight:850;text-decoration:none}.crumb{margin:32px 0 12px;color:var(--mint);font-size:.78rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase}h1{max-width:850px;margin:0;font-size:clamp(2rem,6vw,3.5rem);line-height:1.08;letter-spacing:-.045em}.intro{max-width:760px;color:var(--muted)}.actions{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0 30px}.button{display:inline-flex;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);font-weight:750;text-decoration:none}.button.primary{border-color:transparent;background:var(--mint);color:#10241f}.panel{margin:16px 0;padding:clamp(18px,4vw,30px);border:1px solid var(--line);border-radius:17px;background:var(--panel)}.panel h2{margin:0 0 16px;font-size:1.35rem}.answer{white-space:pre-wrap;color:var(--muted)}.guide h2,.guide h3,.guide h4{margin:1.7em 0 .55em;line-height:1.25}.guide h2:first-child,.guide h3:first-child{margin-top:0}.guide p{margin:.7em 0;color:var(--muted)}.guide ul,.guide ol{padding-left:1.5em;color:var(--muted)}.guide li{margin:.45em 0}.guide strong{color:var(--ink)}.guide table{display:block;max-width:100%;overflow:auto;border-collapse:collapse}.guide th,.guide td{min-width:130px;padding:9px 11px;border:1px solid var(--line);text-align:left}.guide th{background:var(--panel2);color:var(--mint)}.guide pre:not(.mermaid){overflow:auto;padding:14px;border:1px solid var(--line);border-radius:10px;background:#0c131b;color:#d6e5f0}.guide code{padding:.12em .35em;border-radius:4px;background:#26394a}.guide pre code{padding:0;background:transparent}.mermaid{overflow:auto;padding:16px;border:1px solid var(--line);border-radius:12px;background:#101923;text-align:center}.diagram-note{color:var(--muted);font-size:.9rem}.status{color:var(--gold)}footer{margin:35px 0;padding:20px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#f4f7fb;--panel:#fff;--panel2:#edf3f8;--ink:#172535;--muted:#526579;--line:#d3dde7;--mint:#116d59;--blue:#315eb5}.guide pre:not(.mermaid){background:#f0f4f8;color:#263747}.mermaid{background:#fff}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="top"><a class="brand" href="index.html">DEVOPS / SRE PREP</a></header>
+    <main>
+      <p class="crumb">Focused question walkthrough</p>
+      <h1 id="question">Loading question…</h1>
+      <p class="intro">Start with a direct answer, then use the architecture flow and guided notes to explain the request path, decisions, and trade-offs.</p>
+      <div class="actions" id="actions"></div>
+      <p class="status" id="status" role="status">Loading question and study guide…</p>
+      <section class="panel" aria-labelledby="answer-title"><h2 id="answer-title">Interview answer and source notes</h2><div class="answer" id="answer"></div></section>
+      <section class="panel" aria-labelledby="guide-title"><h2 id="guide-title">Architecture, sequence, and explanation</h2><p class="diagram-note">The focused guide below includes the relevant flow diagram and the details to narrate it.</p><article class="guide" id="guide"></article></section>
+    </main>
+    <footer>Use the source link to preserve the original wording and numbering. Use the topic guide link for the full chapter.</footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js"></script>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const path = params.get("path");
+    const line = Number(params.get("line"));
+    const status = document.getElementById("status");
+    const escapeHtml = (value) => value.replace(/[&<>"']/g, (char) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+    const slug = (value) => value.toLowerCase().replace(/<[^>]*>/g, "").replace(/[ `*_]/g, "").replace(/[^\w -]/g, "").trim().replace(/\s+/g, "-");
+    function sectionFor(markdown, anchor) {
+      const rows = markdown.split(/\r?\n/);
+      let start = -1, level = 6;
+      for (let i = 0; i < rows.length; i++) {
+        const explicit = rows[i].match(/<a\s+id=["']([^"']+)["']/i);
+        if (explicit && explicit[1] === anchor) {
+          for (let j = i + 1; j < rows.length; j++) {
+            const heading = rows[j].match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+            if (heading) { start = j; level = heading[1].length; break; }
+          }
+          break;
+        }
+        const match = rows[i].match(/^(#{1,6})\s+(.+?)\s*#*\s*$/);
+        const headingSlug = match && slug(match[2]);
+        if (match && (headingSlug === anchor || headingSlug.endsWith(`-${anchor}`))) { start = i; level = match[1].length; break; }
+      }
+      if (start < 0) return markdown;
+      let end = rows.length;
+      for (let i = start + 1; i < rows.length; i++) {
+        const match = rows[i].match(/^(#{1,6})\s+/);
+        if (match && match[1].length <= level) { end = i; break; }
+      }
+      return rows.slice(start, end).join("\n");
+    }
+    function renderGuide(markdown) {
+      if (window.marked) {
+        marked.setOptions({ breaks: true, gfm: true });
+        document.getElementById("guide").innerHTML = marked.parse(markdown, { mangle: false, headerIds: false });
+        document.querySelectorAll("pre code.language-mermaid").forEach((code) => {
+          const diagram = document.createElement("pre"); diagram.className = "mermaid"; diagram.textContent = code.textContent; code.parentElement.replaceWith(diagram);
+        });
+        if (window.mermaid) mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: light)").matches ? "default" : "dark", securityLevel: "strict" }), mermaid.run({ querySelector: ".mermaid" });
+      } else {
+        document.getElementById("guide").innerHTML = `<pre>${escapeHtml(markdown)}</pre><p class="diagram-note">Diagram source is shown above. Enable access to the Markdown renderer to see the visual diagram.</p>`;
+      }
+    }
+    async function openQuestion() {
+      if (!path || !Number.isFinite(line) || path.startsWith("/") || path.includes("..")) throw new Error("This question link is incomplete. Return to dashboard search and open the question again.");
+      const response = await fetch("search-index.json");
+      if (!response.ok) throw new Error("Could not load the question index.");
+      const entries = await response.json();
+      const matched = entries.filter((item) => item.kind === "question" && item.path === path && item.line === line);
+      const entry = matched[0];
+      if (!entry) throw new Error("Question was not found in the latest search index. Rebuild the index and reload the dashboard.");
+      document.title = `${entry.question} · Interview walkthrough`;
+      document.getElementById("question").textContent = entry.question;
+      document.getElementById("answer").textContent = matched.map((item) => item.content).join("\n\n");
+      const actions = document.getElementById("actions");
+      [[entry.guide_url,"Open full topic guide","button primary"],[entry.source_url,"Open original question","button"]].forEach(([href,label,classes]) => {
+        const a = document.createElement("a"); a.href = href; a.className = classes; a.textContent = label; a.rel = "noopener"; actions.append(a);
+      });
+      const guideResponse = await fetch(entry.guide_path);
+      if (!guideResponse.ok) throw new Error("Could not load the topic guide. Open the full guide link above.");
+      const markdown = sectionFor(await guideResponse.text(), entry.guide_anchor);
+      renderGuide(markdown);
+      status.textContent = `Question ${entry.number} · ${entry.path} · line ${entry.line}`;
+      status.className = "";
+    }
+    openQuestion().catch((error) => { status.textContent = error.message; status.className = "status"; document.getElementById("question").textContent = "Question walkthrough unavailable"; });
+  </script>
+</body>
+</html>

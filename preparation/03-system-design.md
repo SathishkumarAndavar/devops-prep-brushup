@@ -140,6 +140,26 @@ Draw the architecture, trace one successful checkout, then remove one dependency
 
 Related material: [source diagrams](../source-materials/visuals/README.md), [original system design questions](../phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md), [capacity study set](../supplemental-practice/16-capacity-reliability-leadership/README.md).
 
+## Senior architect interview questions
+
+Use these as whiteboard prompts. Clarify constraints before drawing, mark trust and consistency boundaries, then identify the first bottleneck and a failure response.
+
+1. **Design checkout for a flash sale with ten times normal traffic and strict payment correctness. What do you draw first?**
+
+   Clarify arrival rate, inventory oversell tolerance, payment idempotency, latency objective, and regional scope. Draw edge/rate limit, stateless API, durable order state, inventory reservation, payment provider, outbox/event stream, and asynchronous fulfillment. Explain reservation expiry, duplicate requests, queue backpressure, and how you shed optional work while preserving correctness-critical writes.
+
+2. **A downstream payment provider times out after your request was sent. How do you avoid charging twice?**
+
+   Use a stable idempotency key and durable operation state; a timeout means outcome unknown, not necessarily failed. Query/reconcile provider status before retrying a non-idempotent action. Bound retries with deadlines and jitter, use a circuit breaker for sustained failure, and expose a reconciliation queue and operator workflow.
+
+3. **How would you evolve this single-region service into active-active multi-region?**
+
+   Start with the business RTO/RPO and data ownership. Keep writes single-owner per entity or define conflict resolution explicitly; asynchronous replication can lose acknowledged writes. Route around a region only after health and data-promotion policy agree. Cover global uniqueness, idempotency, replication lag, stale reads, failback, and tested split-brain fencing.
+
+4. **Traffic is healthy at the load balancer, but checkout latency has doubled. How do you find the bottleneck?**
+
+   Follow a request trace across queue time, application work, database calls, and external dependencies. Compare latency percentiles and saturation by tier, inspect connection pools and lock waits, and verify a recent change. State one falsifiable hypothesis, run a low-risk mitigation, and measure user-facing SLI recovery before declaring success.
+
 ## Quick self-check
 
 <details>

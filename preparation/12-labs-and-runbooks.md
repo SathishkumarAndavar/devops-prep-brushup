@@ -126,6 +126,26 @@ Before a drill is complete, say out loud:
 4. What signal proves the mitigation worked?
 5. What remains to be repaired or prevented after the immediate recovery?
 
+## Interviewer-led live troubleshooting prompts
+
+For each prompt, speak in this order: user impact, safe checks, one hypothesis, reversible action, verification, and follow-up prevention.
+
+1. **A Linux host is slow, but CPU is only 30%. What evidence do you collect before restarting anything?**
+
+   Check load average against CPU count, memory pressure and swap, I/O wait/latency, disk space/inodes, blocked tasks, process/thread limits, and network retransmits. Compare a time window with a healthy host and inspect recent deploys. Restart only when impact and evidence support it; otherwise it can erase the signal or worsen recovery.
+
+2. **A Kubernetes service returns 502 after a successful deployment. How do you narrow the fault quickly?**
+
+   Identify which hop generated the status, then check ingress/gateway route, Service endpoints, Pod readiness, port/protocol, NetworkPolicy, and application logs/traces. Compare old/new replica health and rollout events. Restore traffic to known-good capacity if users are impacted, then test the exact failing request path.
+
+3. **A database connection pool is exhausted after horizontal Pod scaling. What are your immediate and lasting fixes?**
+
+   Calculate total possible connections across replicas and compare with database safe capacity. Check leaks, queue wait, query duration, retries, and connection churn. Stabilize with bounded concurrency and backpressure; then tune pool sizes, add a suitable pooler, optimize slow queries, or scale the database based on measured limits. Avoid adding replicas that multiply connections without a cap.
+
+4. **A DNS change appears not to have taken effect. What do you tell the interviewer and what do you check?**
+
+   Explain that resolver caching follows TTL and client/application caches may persist independently. Compare authoritative and recursive answers, record type, TTL, delegation, split-horizon views, and client resolver. Verify endpoint health separately; DNS propagation does not establish load-balancer or application health.
+
 ## Quick self-check
 
 <details>

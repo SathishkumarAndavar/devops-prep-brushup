@@ -121,7 +121,7 @@
         <label for="topic-search">Search topics, guides, and question banks
           <input id="topic-search" type="search" placeholder="Try AWS networking, Redis sync, TLS 1.3, or Cassandra" autocomplete="off">
         </label>
-        <span class="topic-count" id="topic-count" aria-live="polite">8 topic groups</span>
+        <span class="topic-count" id="topic-count" aria-live="polite">9 topic groups</span>
       </div>
       <p class="topic-summary" id="search-status" role="status">Type at least two characters to search guides and question banks. Search PDFs in your PDF viewer.</p>
       <ol class="search-results" id="search-results" aria-label="Full-text search results" hidden></ol>
@@ -197,6 +197,16 @@
           </div></div>
         </details>
 
+        <details class="topic-card" data-search="open source opensource cncf platform engineering kubernetes containerd cri-o cilium calico ebpf terraform opentofu ansible crossplane argocd argo flux gitops jenkins tekton opa gatekeeper kyverno vault openbao trivy syft grype cosign sigstore slsa sbom prometheus opentelemetry grafana loki tempo falco backstage">
+          <summary><span class="topic-icon">OSS</span><span><span class="topic-title">Open-source platform &amp; security ecosystem</span><span class="topic-summary">Connect the tools, trust boundaries, and operating model</span></span></summary>
+          <div class="topic-body"><p>Use a layer-by-layer map instead of memorizing project names. Trace source, build evidence, GitOps reconciliation, admission, runtime networking, and observability.</p><div class="subtopics">
+            <article class="subtopic"><h3>Architecture &amp; infrastructure</h3><p>Kubernetes, containerd, CNI, Cilium/Calico, Terraform/OpenTofu, Ansible, Crossplane.</p><div class="subtopic-links"><a href="preparation/15-open-source-platform-ecosystem.md#open-source-platform-map">Platform map</a><a href="preparation/15-open-source-platform-ecosystem.md#interview-questions-infrastructure-and-kubernetes">Infrastructure questions</a></div></article>
+            <article class="subtopic"><h3>CI/CD, GitOps &amp; supply chain</h3><p>Argo CD, Flux, Tekton/Jenkins, SBOM, provenance, signing, and admission verification.</p><div class="subtopic-links"><a href="preparation/15-open-source-platform-ecosystem.md#change-to-production-sequence">Release sequence</a><a href="preparation/15-open-source-platform-ecosystem.md#interview-questions-cicd-and-gitops">CI/CD questions</a></div></article>
+            <article class="subtopic"><h3>Policy &amp; security</h3><p>OPA/Gatekeeper, Kyverno, Sigstore, SLSA, vulnerability response, and runtime evidence.</p><div class="subtopic-links"><a href="preparation/15-open-source-platform-ecosystem.md#security-controls-across-the-software-supply-chain">Security controls</a><a href="preparation/15-open-source-platform-ecosystem.md#interview-questions-security-and-software-supply-chain">Security questions</a></div></article>
+            <article class="subtopic"><h3>Observability &amp; reliability</h3><p>Prometheus, OpenTelemetry, log/trace backends, cardinality, SLOs, and incident response.</p><div class="subtopic-links"><a href="preparation/15-open-source-platform-ecosystem.md#interview-questions-observability-and-operations">Operations questions</a><a href="preparation/07-observability-sre.md">Observability deep dive</a></div></article>
+          </div></div>
+        </details>
+
         <details class="topic-card" data-search="source banks original pdf phases question inventory diagrams archive public resources all questions">
           <summary><span class="topic-icon">BANK</span><span><span class="topic-title">Original question banks &amp; visual library</span><span class="topic-summary">Keep source recall separate from curated explanations</span></span></summary>
           <div class="topic-body"><p>The focused guides explain; the historical banks preserve original batches and numbering. Use these when you want breadth or a PDF page reference.</p><div class="subtopics">
@@ -218,7 +228,7 @@
       </div>
     </section>
 
-    <footer class="footer">Static GitHub Pages dashboard with no third-party services. Full-text search fetches the repository's own search index; drill scores remain in browser storage. Source question wording and numbering remain in their original folders.</footer>
+    <footer class="footer">Static GitHub Pages dashboard. Full-text search fetches the repository's own index; focused question pages use the jsDelivr Markdown and Mermaid renderers to display readable explanations and diagrams. If those scripts cannot load, the guide source remains visible. Drill scores remain in browser storage, and original question wording stays in its source folders.</footer>
   </div>
   <script>
     const search = document.getElementById("topic-search");
@@ -250,7 +260,7 @@
         const item = document.createElement("li");
         item.className = "search-result";
         const link = document.createElement("a");
-        link.href = entry.guide_url || entry.url;
+        link.href = entry.url || entry.guide_url;
         link.textContent = entry.kind === "question"
           ? `${entry.question}${entry.part ? ` (${entry.part})` : ""}`
           : `${entry.title} · ${entry.section}`;
@@ -262,8 +272,14 @@
         paragraph.textContent = `${start ? "…" : ""}${entry.content.slice(start, end).replace(/\s+/g, " ")}${end < entry.content.length ? "…" : ""}`;
         const meta = document.createElement("small");
         meta.append(document.createTextNode(entry.kind === "question"
-          ? `Read the explanation and diagram · ${entry.path}, line ${entry.line} · `
+          ? `Open the focused answer, diagram, and walkthrough · ${entry.path}, line ${entry.line} · `
           : `Read the explanation and diagram · ${entry.path} · `));
+        if (entry.kind === "question" && entry.guide_url) {
+          const guide = document.createElement("a");
+          guide.href = entry.guide_url;
+          guide.textContent = "Topic guide";
+          meta.append(guide, document.createTextNode(" · "));
+        }
         const original = document.createElement("a");
         original.href = entry.source_url || entry.url;
         original.textContent = entry.kind === "question" ? "Open this question in the source" : "Open source section";
@@ -274,7 +290,7 @@
       }));
       searchResults.hidden = visible.length === 0;
       if (matches.length) {
-        searchStatus.textContent = `Found ${matches.length} matching sections. Showing ${visible.length}${matches.length > visible.length ? " strongest results" : " results"}.`;
+          searchStatus.textContent = `Found ${matches.length} matches. Question results open a focused answer with its diagram and walkthrough; source links remain available.`;
       } else {
         searchStatus.textContent = `No full-text matches for “${query}”. Try fewer or different words.`;
       }

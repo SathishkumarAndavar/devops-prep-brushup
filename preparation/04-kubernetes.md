@@ -159,6 +159,24 @@ Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparin
 
 Related: [Kubernetes question banks](../phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md), [operations and networking](../phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [security](../phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md), [GKE Autopilot, EKS, and PDB follow-ups](13-node-selection-storage-cache.md), [source visual index](../source-materials/visuals/README.md).
 
+## Senior Kubernetes interviewer questions
+
+1. **A Deployment rollout is stuck: new Pods are Pending, while old Pods remain Ready. Walk me through your first five checks.**
+
+   Compare desired/current/available replicas, then inspect Pod events, scheduler constraints, resource requests, quotas, node capacity, affinity/taints, and storage binding. Check whether `maxSurge` temporarily exceeds quota or capacity. Keep healthy replicas serving; fix the constraint or roll back based on impact, and verify placement and readiness after the change.
+
+2. **How do you upgrade a busy cluster without turning a node drain into an outage?**
+
+   Check workload replicas, topology spread, PDB allowance, spare capacity, local storage, and termination grace. A PDB limits voluntary eviction; it cannot create capacity or protect against every involuntary failure. Upgrade a small node pool slice, observe rescheduling and service SLIs, then continue; have a pause/rollback path and an exception process for workloads that cannot drain.
+
+3. **A service has 30 replicas but only a few nodes carry traffic. How do you improve resilience?**
+
+   Inspect actual Pod-to-node/zone placement, topology constraints, anti-affinity, scheduler events, and capacity fragmentation. Set appropriate `topologySpreadConstraints`, requests, and disruption budgets; ensure the cluster has room to satisfy them during failure and rollout. Validate with a node/zone disruption exercise, not only the manifest.
+
+4. **A team wants cluster-admin access to deploy its application. What platform design do you propose?**
+
+   Separate cluster operations from application delivery. Use namespace-scoped RBAC, workload identity, admission policy, resource quotas/limits, network policy, secret management, and centrally managed upgrades. Provide a paved deployment path with audit and break-glass access; test tenant escape boundaries and make ownership of cluster-scoped resources explicit.
+
 ## Quick self-check
 
 <details>

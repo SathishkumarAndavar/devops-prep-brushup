@@ -98,6 +98,24 @@ The incident lead owns coordination and decisions; the technical lead owns inves
 
 Related: [capacity Q161–Q200](../supplemental-practice/16-capacity-reliability-leadership/README.md), [Principal SRE bank](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [answer framework](02-answer-frameworks.md).
 
+## Principal-level capacity and incident questions
+
+1. **Your autoscaler adds nodes, but request latency keeps rising. What is your diagnosis path?**
+
+   Check end-to-end demand and saturation across ingress, application, queue, database, and dependency tiers. Verify scale signals, provisioning lag, Pod startup/readiness, quotas, bin-packing, and downstream limits. Autoscaling can amplify load on a constrained database; use admission control, bounded queues, concurrency limits, and graceful degradation while adding capacity where the bottleneck actually sits.
+
+2. **How do you size a new service when the product has no reliable traffic forecast?**
+
+   Build low/base/peak scenarios from comparable traffic and user actions. State request mix, payload size, concurrency, cache behavior, and growth assumptions; estimate with Little's Law and safe measured throughput, then validate with load tests. Include one-zone failure, rollout surge, warm-up, and headroom. Instrument actual demand and schedule a recalibration after launch.
+
+3. **A regional incident has unclear ownership and several teams are changing systems at once. How do you lead?**
+
+   Establish an incident commander, communications lead, and technical workstream owners. State impact and known facts, create a timeline, stop conflicting changes, and select reversible mitigations tied to recovery signals. Give stakeholders a cadence, record decisions, and after stabilization separate contributing conditions from blame before assigning durable follow-up owners.
+
+4. **A cost-reduction proposal saves 25% but removes redundancy. How do you assess it?**
+
+   Compare marginal savings with failure impact, SLO/error budget, demand variability, recovery time, and the cost of lost work. Model ordinary and failure-mode capacity, validate with game days/load tests, and consider staged or reversible alternatives such as rightsizing, scheduling, or storage lifecycle changes. Present assumptions and residual risk to the accountable owner.
+
 ## Quick self-check
 
 <details>

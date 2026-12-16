@@ -76,6 +76,24 @@ A useful SLO package includes:
 
 Related: [observability questions](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE questions](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [source diagrams](../source-materials/visuals/README.md).
 
+## Senior SRE interviewer questions
+
+1. **A service meets its monthly availability target but users report frequent brownouts. What would you change?**
+
+   Validate the user journey and define SLIs for success, latency, and correctness at meaningful boundaries. Monthly averages can hide short severe windows, so inspect event-level and rolling-window distributions, regional/tenant slices, and tail latency. Pair alert windows with actionable burn-rate policies and test whether the SLI captures user harm.
+
+2. **An alert fires during every traffic peak but no incident is found. How do you fix alert quality?**
+
+   Identify whether it measures a symptom or a noisy cause. Tie paging to user impact and a response action, use a suitable window/threshold and seasonality context, and route lower-severity diagnostics to tickets or dashboards. Replay historical incidents and quiet periods to check missed events and false positives.
+
+3. **A trace shows a slow request, but logs and metrics disagree about which service is responsible. What do you do?**
+
+   Align trace/span IDs, clock synchronization, sampling, deployment version, and resource attributes. Compare span duration with queueing and downstream spans; verify instrumentation does not omit asynchronous boundaries. Preserve high-cardinality identifiers in traces/logs while keeping metric labels bounded, and check telemetry pipeline loss or delay.
+
+4. **How would you decide whether to spend an error budget on a risky launch?**
+
+   Check current and recent burn, customer impact, rollback readiness, blast radius, and reversibility. A budget policy should define who can approve exceptions and what reliability work is required afterward. Prefer a canary with explicit abort signals; do not treat unused budget as permission to skip safeguards.
+
 ## Quick self-check
 
 <details>

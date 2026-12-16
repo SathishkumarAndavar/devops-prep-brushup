@@ -8,6 +8,27 @@ For each data domain, identify the source of truth, read/write pattern, consiste
 
 Choose the data model from the access pattern and correctness contract. “NoSQL” is a broad category, not one consistency model or one scaling strategy. Many systems combine multiple stores; keep one authoritative owner for each fact and define how derived indexes/caches are rebuilt.
 
+```mermaid
+flowchart TD
+    NEED[Start with queries, invariants, and consistency] --> TX{Need joins, constraints, or multi-row ACID transactions?}
+    TX -->|Yes| SQL[Relational SQL store<br/>Normalize core facts; add indexes and replicas]
+    TX -->|No| ACCESS{What is the dominant access pattern?}
+    ACCESS -->|Known key lookup| KV[Key-value<br/>Cache, session, or durable key state]
+    ACCESS -->|Fetch or update an aggregate| DOC[Document store<br/>Flexible records with targeted indexes]
+    ACCESS -->|High-volume partitioned writes| WIDE[Wide-column store<br/>Partition by query; control hot keys]
+    ACCESS -->|Traverse relationships| GRAPH[Graph store<br/>Model edges and traversal paths]
+    ACCESS -->|Large analytical scans| OLAP[Columnar warehouse<br/>Separate analytical workload]
+    SQL --> CHECK[Validate p99 latency, write rate, growth, recovery, and cost]
+    KV --> CHECK
+    DOC --> CHECK
+    WIDE --> CHECK
+    GRAPH --> CHECK
+    OLAP --> CHECK
+    CHECK --> OWNER[Name the source of truth; define replicas, cache, and rebuild paths]
+```
+
+**How to narrate it:** choose from query shape and correctness first, then validate with measured load and failure tests. “NoSQL scales better” is not a sufficient design answer: relational systems also scale out through replicas/partitioning, and each NoSQL family has different data and consistency trade-offs. A cache or search index is usually derived state; state how it is rebuilt from the authoritative store.
+
 | Type | Data/access shape | Good fit | Main trade-off / interview question |
 |---|---|---|---|
 | **Relational (OLTP)** | Rows, joins, constraints, transactions | Orders, payments, inventory, user/account records requiring constraints and multi-row transactions | How will write contention, connection limits, schema changes, and replicas be handled? |
@@ -38,6 +59,51 @@ These equations are starting points for a capacity model, not vendor sizing guar
 **Worked example:** A telemetry service ingests 2,000 records/second at 600 bytes per record and retains 30 days. Raw data is `2,000 × 600 × 30 × 24 × 3,600 = 3,110,400,000,000` bytes, or about **3.11 TB decimal**. With three stored copies and a measured 1.4× index/metadata factor, the rough provision is `3.11 × 3 × 1.4 ≈ 13.1 TB`, before snapshots, compression effects, growth, and operational headroom. State every assumption in the interview.
 
 **Practical selection questions:** Is the access pattern key lookup, relational join, document fetch, relationship traversal, or analytical scan? What is the consistency boundary? What is the expected peak read/write rate and data retention? Which queries must meet p99? How will partition skew, failover, backup restore, and schema evolution be tested?
+
+## MySQL vs PostgreSQL: interviewer comparison
+
+Both are mature relational databases with transactions, constraints, indexes, replication options, and managed-cloud offerings. Start with the application's SQL features, operating model, workload, and team expertise; avoid claiming one is universally faster or more scalable. Validate with representative queries and failure tests.
+
+| Decision area | MySQL | PostgreSQL | What an architect should verify |
+|---|---|---|---|
+| Transactional behavior | InnoDB is the normal transactional engine; row-level locking and ACID transactions are widely used | Strong SQL and transactional feature set; MVCC is central to concurrent reads and writes | Isolation level, lock contention, transaction duration, and retry behavior |
+| SQL and data types | Broad ecosystem and familiar relational features; exact behavior depends on version, engine, and SQL mode | Rich SQL features and extensible types/operators; useful where query expression and data modeling need flexibility | Required constraints, JSON use, generated columns, extensions, and portability |
+| Indexing and queries | Common B-tree indexes plus engine/version-specific options | B-tree, GIN, GiST, BRIN, and other index types for different query shapes | `EXPLAIN` plans, selectivity, write amplification, index size, and maintenance |
+| Replication and HA | Common primary/replica patterns and managed HA choices | Common streaming/logical replication patterns and managed HA choices | Failover authority, replica lag, promotion, split brain, and tested RTO/RPO |
+| Operations | Familiar to many teams; deployment, backup, and HA depend on product/distribution | Rich ecosystem; vacuum, bloat, connection management, and extension lifecycle need deliberate operations | Managed service boundaries, connection pooling, upgrades, restore drills, and staffing |
+
+```mermaid
+flowchart LR
+    REQ[Requirements and real query workload] --> FEAT{Need specific SQL features, constraints, or extensions?}
+    FEAT -->|Yes| FIT[Prototype MySQL and PostgreSQL feature fit]
+    FEAT -->|No| WORK{Compare workload and operational fit}
+    FIT --> WORK
+    WORK --> TEST[Benchmark representative reads and writes]
+    TEST --> FAIL[Exercise failover, restore, upgrades, and connection saturation]
+    FAIL --> DECIDE[Choose on measured latency, correctness, cost, and team readiness]
+```
+
+### Senior interviewer questions: relational database choice
+
+1. **A payments service uses MySQL and the team proposes PostgreSQL for a rewrite. How do you decide whether to migrate?**
+
+   Establish the reason for change first. Inventory schema, SQL dialect, stored procedures, transaction isolation, drivers, extensions, reporting queries, and operational tooling. Replay representative production queries and migration data into a test environment; compare correctness, p95/p99 latency, write contention, failover, backups, and cost. Plan a reversible migration with dual-read or CDC validation where justified, explicit cutover criteria, and a tested rollback boundary. Do not migrate solely because one database is described as more advanced.
+
+2. **A workload has many concurrent reads and a burst of inventory updates. What do you examine before selecting MySQL or PostgreSQL?**
+
+   Measure read/write mix, hot rows, transaction size, isolation needs, query plans, index selectivity, connection counts, and lock waits. Both products can fit; benchmark the actual schema and engine/version, then test replicas under lag and write bursts. Protect correctness with constraints and idempotent retries, and size from safe measured throughput rather than a vendor-wide benchmark.
+
+3. **A team says PostgreSQL is slow and asks you to move to MySQL. How do you lead the investigation?**
+
+   Separate database saturation from application connection pressure and inefficient queries. Inspect p95/p99 latency, CPU, I/O, locks, cache hit behavior, query plans, table/index growth, autovacuum or engine maintenance, and connection pooling. Reproduce the slow path and fix the measured bottleneck first. Consider migration only if a concrete feature or workload mismatch remains after a fair benchmark.
+
+4. **How would you design high availability and disaster recovery for MySQL or PostgreSQL?**
+
+   Define regional failure scope, RTO/RPO, write ownership, synchronous versus asynchronous replication, promotion authority, fencing, and client reconnection behavior. Keep backups isolated from the primary failure domain and prove point-in-time restore. Test loss of a zone, replica lag at failover, stale DNS/connections, and failback; a replica alone is not a backup or a complete DR plan.
+
+5. **When would you choose both MySQL and PostgreSQL in one platform?**
+
+   Use multiple engines only when distinct requirements justify the operational cost—for example, a product already depends on MySQL while a bounded service needs PostgreSQL-specific capabilities. Assign each fact one authoritative writer, define ownership and schema contracts, and avoid synchronous cross-database transactions unless the business invariant requires them. Use outbox/CDC and reconciliation for derived copies, with clear lag and repair objectives.
 
 ## Replication and failover flow
 

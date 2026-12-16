@@ -28,6 +28,7 @@ Every preparation guide contains at least one Mermaid diagram. The guides includ
 | Hands-on labs | Evidence-led path across host, Kubernetes, network, and SLO symptoms | [Labs and runbooks](../preparation/12-labs-and-runbooks.md) |
 | Node selection, storage, and cache | GKE fallback chain, placement, PDB/priority, GCS access, and Redis patterns | [Platform follow-ups](../preparation/13-node-selection-storage-cache.md) |
 | Cloud platforms | AWS, Google Cloud, Azure packet paths, and cross-provider network model | [Cloud comparison and networking](../preparation/14-cloud-platforms-and-networking.md) |
+| Open-source platform ecosystem | Source-to-runtime trust chain, CI/CD sequence, CNI/policy layers, and project boundaries | [Open-source platform engineering](../preparation/15-open-source-platform-ecosystem.md) |
 
 ## Choose a visual
 

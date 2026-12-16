@@ -14,7 +14,7 @@ OUTPUT = ROOT / "search-index.json"
 GITHUB = "https://github.com/SathishkumarAndavar/devops-prep-brushup/blob/main/"
 MAX_CHARS = 4200
 OVERLAP = 450
-QUESTION_LINE = re.compile(r"^\s{1,10}(\d{1,3})[.)]\s+(.+?)\s*$")
+QUESTION_LINE = re.compile(r"^\s{0,10}(\d{1,3})[.)]\s+(.+?)\s*$")
 QUESTION_STARTERS = (
     "what ", "why ", "how ", "when ", "where ", "which ", "who ", "whom ",
     "whose ", "explain ", "describe ", "design ", "compare ", "discuss ",
@@ -63,7 +63,22 @@ def split_text(value: str) -> list[str]:
 def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     """Map a question/source section to its curated explanation and diagram."""
     haystack = f"{path} {section} {question}".lower()
+    if "15-open-source-platform-ecosystem" in path:
+        section_routes = [
+            ("system and platform architecture", "interview-questions-system-and-platform-architecture"),
+            ("infrastructure and kubernetes", "interview-questions-infrastructure-and-kubernetes"),
+            ("security and software supply chain", "interview-questions-security-and-software-supply-chain"),
+            ("ci/cd and gitops", "interview-questions-cicd-and-gitops"),
+            ("observability and operations", "interview-questions-observability-and-operations"),
+        ]
+        for marker, anchor in section_routes:
+            if marker in section.lower():
+                return "preparation/15-open-source-platform-ecosystem.md", anchor
+        return "preparation/15-open-source-platform-ecosystem.md", "open-source-platform-map"
+    if "mysql" in haystack and ("postgres" in haystack or "postgresql" in haystack):
+        return "preparation/08-data-dr.md", "mysql-vs-postgresql-interviewer-comparison"
     choices = [
+        (("interviewer-led live troubleshooting",), "preparation/12-labs-and-runbooks.md", "common-drill-path"),
         (("symmetric", "asymmetric", "cipher suite"), "preparation/05-networking-security.md", "symmetric-vs-asymmetric-encryption-concise-answer"),
         (("tls", "cipher suite", "certificate"), "preparation/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
         (("dns record", "mx record", "cname", "aaaa", "ptr record"), "preparation/05-networking-security.md", "dns-record-types-what-each-one-answers"),
@@ -106,6 +121,7 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         ("12-cicd-gitops", "preparation/06-cicd-gitops.md", "delivery-flow"),
         ("13-observability", "preparation/07-observability-sre.md", "telemetry-architecture"),
         ("14-databases", "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
+        ("15-open-source-platform-ecosystem", "preparation/15-open-source-platform-ecosystem.md", "open-source-platform-map"),
         ("15-principal-sre", "preparation/09-capacity-leadership.md", "incident-leadership"),
         ("17-ai-llm", "preparation/10-specializations.md", "ai-llms-and-aiops"),
         ("18-cassandra", "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
@@ -128,8 +144,10 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
         match = QUESTION_LINE.match(line)
         if not match:
             continue
-        question = match.group(2).strip()
+        question = plain_text(match.group(2)).strip()
         lower = question.lower()
+        if not line[:len(line) - len(line.lstrip())] and "?" not in question:
+            continue
         if "?" not in question and not lower.startswith(QUESTION_STARTERS):
             continue
         candidates.append((index, int(match.group(1)), question))
