@@ -1,12 +1,13 @@
 # Capacity, reliability, and Principal leadership
 
-This supplemental Q161–Q200 study set covers workload sizing, overload control, multi-region capacity, reliability reviews, incident leadership, and technical influence. The three installments are reconstructed practice material; use the provenance notes in each file when comparing them with historical batches.
+This supplemental Q161–Q200 study set covers workload sizing, overload control, multi-region capacity, reliability reviews, incident leadership, and technical influence. The installments are reconstructed practice material; use the provenance notes in each file when comparing them with historical batches. The autoscaling guide also includes a practical follow-up on balanced Kubernetes scale-out across zones.
 
 ## Study sequence
 
 1. [Capacity engineering Q161–Q170](01-capacity-engineering-q161-q170.md): model demand, measure resource cost, find the saturation knee, and size for a failure domain.
-2. [Autoscaling and overload Q171–Q180](02-autoscaling-overload-q171-q180.md): make scaling responsive while bounding concurrency, retries, and dependency load.
+2. [Autoscaling and overload Q171–Q180](02-autoscaling-overload-q171-q180.md): make scaling responsive while bounding concurrency, retries, and dependency load; includes balanced scale-out discussion.
 3. [Multi-region and Principal leadership Q181–Q200](03-multiregion-principal-leadership-q181-q200.md): plan surviving regional capacity, failover, and cross-team reliability work.
+4. Review the [node selection, cloud storage, and cache guide](../preparation/13-node-selection-storage-cache.md) for GKE Autopilot, GCS buckets, EKS instance types, Redis/database consistency, and PDB vs. PriorityClass.
 
 ## Capacity planning flow
 
@@ -23,6 +24,25 @@ flowchart LR
 ```
 
 Use the loop with p95/p99 latency, queue depth, errors, and throttling alongside utilization. A replica count is valid only while shared dependencies and the surviving failure domains can carry the resulting load.
+
+## Quick-glance map
+
+```mermaid
+flowchart TD
+    Q[What is the workload?] --> M[Measure cost per work unit]
+    M --> K[Find saturation knee]
+    K --> H[Keep headroom for scale lag and failure]
+    H --> S[Bound queues, retries, and concurrency]
+    S --> R[Prove regional recovery and ownership]
+    R --> V[Verify customer SLO and cost]
+```
+
+| Question range | Recall this first |
+|---|---|
+| Q161–Q170 | Demand × cost per unit; bottleneck and surviving capacity |
+| Q171–Q180 | Scaling lag; bounded concurrency, queues, and retries |
+| Q181–Q190 | Failover capacity; RTO/RPO, quotas, and replication lag |
+| Q191–Q200 | Customer risk; explicit decision, ownership, and measurable outcome |
 
 ## Source diagrams for whiteboard practice
 

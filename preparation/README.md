@@ -11,8 +11,20 @@ This is the curated route through the repository for a Lead or Principal DevOps/
 5. Connect operations through [observability and incident response](07-observability-sre.md), [data and disaster recovery](08-data-dr.md), and [capacity and leadership](09-capacity-leadership.md).
 6. Use [specialist topic notes](10-specializations.md) and the [mock interview plan](11-mock-interview.md) to close gaps.
 7. Run the [hands-on drills and runbooks](12-labs-and-runbooks.md), then repeat the mock with a new failure scenario.
+8. Use the [node selection, cloud storage, and cache guide](13-node-selection-storage-cache.md) for GKE Autopilot hardware fallbacks, AWS EKS instance types, GCS buckets, Redis/database consistency, and PDB vs. PriorityClass.
 
 ## Curriculum map
+
+```mermaid
+flowchart LR
+    PLAN[Study plan] --> CORE[Design + Kubernetes]
+    CORE --> PLATFORM[Network + delivery]
+    PLATFORM --> OPERATE[SRE + data resilience]
+    OPERATE --> LEAD[Capacity + leadership]
+    LEAD --> MOCK[Mock + labs]
+    MOCK --> REVIEW[Weak-area review]
+    REVIEW --> MOCK
+```
 
 | Order | Skill area | What you should be able to explain | Existing question bank |
 |---:|---|---|---|
@@ -23,6 +35,7 @@ This is the curated route through the repository for a Lead or Principal DevOps/
 | 5 | SRE and observability | SLIs/SLOs, error budgets, telemetry, alert quality, incident command, and learning | [Observability](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md) |
 | 6 | Data and resilience | Consistency, replication, queues, backup/restore, failover, and RTO/RPO | [Data and DR](../phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md) |
 | 7 | Specialist depth | Service mesh, Cassandra, JVM, automation, AI systems, capacity, and resume evidence | [Phase 3](../phase-3-advanced-specializations-and-resume/README.md), [resume practice](../17-resume-based-interview/README.md) |
+| 8 | Platform follow-ups | Node placement, cloud storage, cache consistency, disruption budgets, and scheduling priority | [Practical follow-up guide](13-node-selection-storage-cache.md) |
 
 ## Source and authorship
 

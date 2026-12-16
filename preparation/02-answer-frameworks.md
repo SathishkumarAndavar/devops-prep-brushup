@@ -45,6 +45,25 @@ Choose stories that demonstrate:
 
 Before saying “availability improved,” identify the eligible requests, success definition, measurement window, and excluded events. Before saying “MTTR fell,” define the start and end events and compare the same service scope. Use only metrics you can defend under follow-up questions.
 
+## Metric qualification checklist
+
+```mermaid
+flowchart TD
+    M[Metric claim] --> J{Journey and population clear?}
+    J -- No --> D[Define eligible customer work]
+    J -- Yes --> W{Window and boundaries clear?}
+    W -- No --> B[Define time, scope, and exclusions]
+    W -- Yes --> S{Baseline and source clear?}
+    S -- No --> L[Define baseline and measurement source]
+    S -- Yes --> V[State the result and its uncertainty]
+```
+
+Examples of follow-up-proof claims:
+
+- “Checkout success improved from 99.2% to 99.7% for authenticated checkouts in the two weeks before and after the rollout.”
+- “We restored normal payment success in 14 minutes, measured from the first customer-impact alert to the first five-minute SLI window in which success exceeded 99.5%.”
+- “P95 latency decreased 20% for the catalog read journey, but only after the cache hit rate reached a stable state.”
+
 ## Principal-level discussion
 
 Connect local engineering work to service outcomes. Explain who owns a system, how teams adopt the change, what gets measured, what risks remain, and how you avoid creating a central team as a delivery bottleneck.

@@ -10,6 +10,28 @@ N = \left\lceil \frac{\lambda \cdot c}{u \cdot r} \right\rceil
 
 Here \(\lambda\) is demand per second, \(c\) is CPU-seconds per unit, \(u\) is target utilization as a fraction, and \(r\) is cores per replica. The estimate excludes memory, I/O, startup delay, shared dependencies, and failure headroom; validate those separately.
 
+## From estimate to tested capacity
+
+```mermaid
+flowchart LR
+    U[Measure unit cost] --> L[Define load shape]
+    L --> E[Estimate replica and dependency capacity]
+    E --> X[Run representative load test]
+    X --> C{Does tail latency stay in target?}
+    C -- Yes --> F[Add failure and scale-up headroom]
+    C -- No --> T[Find bottleneck and retry smaller test]
+    F --> O[Monitor and revisit after workload changes]
+```
+
+A capacity answer should include the bottleneck order, not just replica count:
+
+1. Arrival rate and workload mix.
+2. CPU, memory, I/O, connection, and pool limits.
+3. Database, queue, cache, and external-provider limits.
+4. Scale-out and scale-up lag.
+5. Failure headroom and quota for a permitted failure domain.
+6. Cost and traffic-shedding behavior at overload.
+
 | Signal | What it says | Pair it with |
 |---|---|---|
 | Utilization | Fraction of a resource in use | Queue depth, latency, throttling, and run queue |

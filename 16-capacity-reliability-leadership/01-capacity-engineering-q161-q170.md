@@ -6,6 +6,19 @@
 
 Capacity planning, workload characterization, utilization and saturation, demand forecasting, performance diagnosis, load testing, resilience, SLOs, multi-region capacity, cost/reliability trade-offs, and Principal-level decision making.
 
+## Capacity at a glance
+
+```mermaid
+flowchart LR
+    D[Demand and mix] --> C[Cost per request/job]
+    C --> B[Measure bottleneck and saturation knee]
+    B --> H[Add peak and failure headroom]
+    H --> L[Load test and validate SLO]
+    L --> O[Observe production and rebaseline]
+```
+
+Read this file as a progression: **model demand → find the limiting resource → reserve failure headroom → prove the model under representative load**.
+
 ## Q161. How do you build a capacity model for a service?
 
 **Answer**

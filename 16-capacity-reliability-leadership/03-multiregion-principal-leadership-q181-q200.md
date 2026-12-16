@@ -2,6 +2,20 @@
 
 > **Provenance: reconstructed supplemental edition.** This installment continues the Batch 16 topic scope. It is newly authored practice material, not a verbatim reproduction of the historical Batch 16 response.
 
+## Multi-region and leadership at a glance
+
+```mermaid
+flowchart LR
+    NORMAL[Normal regional load] --> LOSS[Failure or degradation]
+    LOSS --> FENCE[Fence unsafe writer / confirm failure]
+    FENCE --> CAP[Check surviving capacity, quota, and dependencies]
+    CAP --> SHIFT[Shift traffic within agreed RTO/RPO]
+    SHIFT --> VERIFY[Verify customer journey and data integrity]
+    VERIFY --> LEARN[Record risk, owner, and follow-up]
+```
+
+Recall the governing questions: **who decides, what data may be lost, can the survivor carry load, and what evidence permits failback?**
+
 ## Q181. How do you plan capacity for an active-active multi-region service?
 
 **Answer**

@@ -2,6 +2,18 @@
 
 > **Provenance:** Reconstructed interview practice based on the resume content supplied for preparation and the previously discussed 28-question Rakuten interview set. These are not claimed to be verbatim transcripts of an interview. Personal contact details are intentionally excluded.
 
+## Q15–Q28 at a glance
+
+```mermaid
+flowchart TD
+    DOMAIN[Specialist topic] --> BOUNDARY[State ownership and trust boundary]
+    BOUNDARY --> FAILURE[Explain failure and recovery]
+    FAILURE --> MEASURE[Name the metric or proof]
+    MEASURE --> LEAD[Show trade-off and organizational impact]
+```
+
+The database and Redis consistency section in **Q18** compares the common write/read patterns and their failure semantics. The short answer: there is no general atomic commit across a relational database and Redis, so explicitly choose a source of truth and an acceptable consistency window.
+
 ## Q15. How would you use Istio in a production Kubernetes platform?
 
 **Suggested answer**
@@ -41,6 +53,78 @@ Choose based on access patterns, consistency, transaction requirements, data mod
 
 Discuss replication, backup/restore, schema evolution, partitioning, hot keys, consistency, and failure recovery. No database removes the need to design for its failure modes.
 
+### Redis and database synchronization: choose a consistency contract
+
+If Redis is a cache, the relational or durable database is normally the **system of record**. A Redis write and a database transaction are separate operations; without a distributed transaction protocol, they do not commit atomically. Choose which failure window is acceptable rather than promising “perfect sync.”
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant A as Application
+    participant R as Redis
+    participant D as System-of-record DB
+    participant C as CDC / outbox consumer
+    participant Q as Durable write queue / worker
+
+    alt Cache-aside: DB write then invalidate
+        A->>D: Commit business update
+        D-->>A: Commit acknowledged
+        A->>R: DEL cache key
+        Note over A,R: A crash before DEL leaves stale data until expiry or repair
+    else Write-through: synchronous cache facade
+        A->>R: SET through configured cache layer
+        R->>D: Persist synchronously
+        D-->>R: Durable write acknowledged
+        R-->>A: Return success
+        Note over A,D: Semantics depend on the cache product; not a cross-store atomic transaction
+    else Write-behind: asynchronous persistence
+        A->>Q: Enqueue mutation through write-behind service
+        Q-->>A: Acknowledge durable acceptance per contract
+        A->>R: Update cache or mark pending version
+        Q->>D: Persist later, retrying idempotently
+        D-->>Q: Commit acknowledged
+        Q->>R: Invalidate or publish committed version
+        Note over A,D: DB is temporarily stale; cache and queue still need reconciliation
+    else Event-driven invalidation / refresh
+        A->>D: Commit business update
+        D-->>C: Committed change via log or outbox
+        C->>R: DEL key or apply versioned update
+        Note over C,R: Eventual consistency; duplicates, lag, and ordering must be handled
+    end
+```
+
+| Pattern | Write order and read path | Consistency / suitable use | Main failure mode and guard |
+|---|---|---|---|
+| **Cache-aside (lazy load)** | Read Redis; on miss read DB and populate. Write DB, then delete or refresh key. | Common default for read-heavy data where brief staleness is acceptable. | App crash or race can leave stale cache. Use TTL as a backstop, invalidate after commit, and consider version fencing for hot/race-prone keys. |
+| **Write-through** | Application writes through a cache layer; that layer synchronously persists to DB before acknowledging. | Lower stale-read window when the implementation supports this contract and added write latency is acceptable. | “Write-through” is a cache-layer behavior, not a Redis guarantee. A partial failure still needs defined retry/reconciliation; do not describe Redis as primary unless it is intentionally designed and operated as the durable source of truth. |
+| **Write-behind / write-back** | A write-behind service accepts the mutation, updates/stages cache state, and persists to DB asynchronously through a durable queue or log. | Low write latency and burst absorption when temporary DB lag is acceptable. | Redis does not automatically write SQL changes through. Acknowledged updates can be lost or delayed if the buffer is not durable; backlog can grow. Require a durable queue/log, bounded backlog, idempotent replay, monitoring, cache reconciliation, and an explicit RPO. |
+| **Event-driven / CDC invalidation** | Commit DB first; CDC or an outbox consumer asynchronously invalidates or refreshes Redis. | Keeps the DB authoritative and decouples cache maintenance; works across multiple writers. | Event lag, duplicate delivery, or reordering creates stale values. Make consumers idempotent, monitor lag, and use an outbox when publishing an event must not be lost after the DB commit. |
+
+#### Quick decision guide
+
+```mermaid
+flowchart TD
+    Q{Can reads tolerate brief staleness?}
+    Q -- Yes --> C[Cache-aside + invalidate after DB commit]
+    Q -- No --> S{Must every writer update the cache consistently?}
+    S -- No --> V[Versioned reads or bypass cache for read-after-write]
+    S -- Yes --> W{Can write latency include synchronous persistence?}
+    W -- Yes --> T[Write-through only if its failure contract is proven]
+    W -- No --> A[Durable write-behind with explicit loss window]
+    C --> E{Multiple writers or independent DB changes?}
+    E -- Yes --> CDC[Add CDC/outbox invalidation or refresh]
+    E -- No --> TTL[TTL as repair backstop; measure stale-read window]
+```
+
+#### Important correctness details
+
+- **Invalidate after the database commit.** Invalidating before commit can let a reader reload the old database value and repopulate the cache.
+- **Account for the stale-resurrection race.** A reader may fetch the old DB value, pause, then populate Redis after a writer has already invalidated the key. TTL alone bounds duration, not correctness. For strict read-after-write needs, return the committed value directly, bypass cache for that caller, or use versioned/fenced cache writes.
+- **Use an outbox when the DB update and event must not diverge.** Write business state and an outbox record in the same DB transaction; a publisher/CDC consumer retries delivery. Delivery is commonly at least once, so the Redis consumer must be idempotent.
+- **Do not assume Redis transactions or Lua make a SQL+Redis operation atomic.** They can make Redis-local work atomic only.
+- **Treat write-behind as a durability decision.** A successful Redis response is not proof that the database has the update. Define persistence, replication, backup, replay, and acceptable data loss before using it for business-critical writes.
+- **Protect the database during cache failure.** Bound miss-path concurrency, coalesce requests for the same key, and define degradation or admission control to prevent a cache outage from becoming a database outage.
+
 ## Q19. How would you troubleshoot Redis latency?
 
 **Suggested answer**
@@ -50,6 +134,17 @@ Start by determining whether latency is isolated to Redis or observed by the app
 Inspect command latency, slow log, CPU, memory fragmentation, eviction, key cardinality, large values, hot keys, blocked clients, connection count, persistence activity, replication lag, and network RTT. Compare latency by command and key pattern.
 
 Avoid expensive commands or unbounded scans on production data paths. Use bounded scans, pipelining where appropriate, key design that avoids hot spots, and client-side timeouts. If Redis is a cache, define behavior for cache misses and Redis unavailability so the database is not overwhelmed.
+
+```mermaid
+flowchart LR
+    APP[Observed request latency] --> CLIENT[Client pool, timeout, serialization]
+    CLIENT --> NET[Network RTT and connection health]
+    NET --> REDIS[Redis CPU, command latency, memory, hot keys]
+    REDIS --> DB[Miss rate and database origin load]
+    DB --> APP
+```
+
+Correlate cache hit ratio and miss-path latency with Redis metrics and database saturation. A lower Redis latency does not guarantee a faster user request if misses, serialization, or database waits dominate.
 
 ## Q20. How could AI/LLMs improve incident management, and what are the risks?
 

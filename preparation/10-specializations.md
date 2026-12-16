@@ -2,6 +2,18 @@
 
 Depth matters most in the core topics. For specialist questions, explain the operating model, failure modes, and one concrete trade-off rather than reciting terminology.
 
+## Specialist answer pattern
+
+```mermaid
+flowchart LR
+    P[Problem and constraint] --> M[Operating model]
+    M --> D[Data/identity/network boundary]
+    D --> F[Failure and recovery behavior]
+    F --> T[Trade-off and evidence]
+```
+
+Use the specialist domain to test depth, not as a substitute for requirements. Name the part that the technology owns, the part the application owns, and the operational owner. A good specialist answer ends with a test or rollout that would prove the assumption.
+
 ## Service mesh: Istio and Envoy
 
 Explain the control plane's configuration/certificate role and Envoy's data-plane proxy role. Discuss identity, mTLS, traffic policy, telemetry, retries/timeouts, and the added operational cost. A mesh does not remove the need for application deadlines, bounded retries, and dependency-aware design.

@@ -57,6 +57,51 @@ flowchart TD
 
 Useful first commands: `kubectl rollout status`, `kubectl describe deployment`, `kubectl get pods -o wide`, `kubectl describe pod`, `kubectl logs --previous`, `kubectl get events --sort-by=.lastTimestamp`, and `kubectl get endpointslices`.
 
+## Probe and traffic lifecycle
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant K as kubelet
+    participant C as Container
+    participant EP as EndpointSlice controller
+    participant S as Service
+    participant X as Traffic
+
+    K->>C: Startup probe
+    alt Startup succeeds
+        K->>C: Readiness probe
+        alt Ready
+            K-->>EP: Report Pod ready
+            EP-->>S: Add ready endpoint
+            X->>S: Request
+        else Not ready
+            K-->>EP: Keep Pod excluded
+            X->>S: Route to another ready endpoint
+        end
+    else Startup/liveness failure
+        K->>C: Restart or wait according to probe policy
+    end
+```
+
+Probe configuration is part of application reliability:
+
+- A startup probe protects a slow initialization phase from premature liveness restarts.
+- Readiness can fail for a specific dependency without necessarily killing the process.
+- Liveness should detect unrecoverable process-level hangs; it should not call broad external dependencies.
+- Probe timeouts, periods, and traffic endpoints must reflect actual recovery and startup behavior.
+- Removing a Pod from readiness does not automatically drain existing connections.
+
+## Deployment safety matrix
+
+| Risk | Control | Evidence of readiness |
+|---|---|---|
+| Bad image or config | Canary, immutable digest, validation, and rollback | Metrics/health stay within guardrails |
+| Insufficient scheduling capacity | Requests, limits, PDB, spread, autoscaling headroom | Desired Pods become schedulable and ready |
+| Data incompatibility | Expand/contract migration and versioned schemas | Old and new Pods operate safely during rollout |
+| Mass endpoint loss | MaxUnavailable, draining, and external rate limits | Existing connections drain; traffic remains served |
+| Cluster/node outage | Multi-zone placement and spare capacity | Replicas remain distributed and customer SLIs recover |
+
 ## Operational details interviewers probe
 
 - **Requests and limits:** requests guide scheduling; CPU limits can throttle; memory limit breaches can trigger OOM kills.

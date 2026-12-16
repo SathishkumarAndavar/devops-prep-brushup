@@ -2,6 +2,19 @@
 
 > **Provenance:** Reconstructed interview practice based on the resume content supplied for preparation and the previously discussed 28-question Rakuten interview set. These are not claimed to be verbatim transcripts of an interview. Personal contact details are intentionally excluded.
 
+## Q1–Q14 at a glance
+
+```mermaid
+flowchart LR
+    CONTEXT[Context and customer impact] --> ROLE[Your scope and decision]
+    ROLE --> CHANGE[Architecture or operational change]
+    CHANGE --> SAFETY[Failure handling and rollout safety]
+    SAFETY --> RESULT[Measured result and evidence]
+    RESULT --> LEARN[Trade-off and learning]
+```
+
+For resume metrics in this set, prepare the **definition, baseline, time window, scope, and data source**. Do not infer individual ownership from a team-level outcome.
+
 ## Q1. Tell me about yourself.
 
 **Suggested answer**
@@ -156,6 +169,8 @@ Start with isolation requirements: trust boundaries, workload criticality, regul
 Provide standard cluster lifecycle automation, identity and RBAC, network policies, resource quotas, admission policies, secrets management, observability, backup and upgrade processes, and GitOps delivery. Offer paved-road templates and self-service workflows with clear exceptions and ownership.
 
 Measure adoption, deployment lead time, incident rate, platform availability, upgrade compliance, and developer effort. Platform success is not the number of clusters created; it is the reduction in cognitive load and operational risk for product teams.
+
+For deeper follow-up on GKE node placement, Autopilot hardware constraints, balanced scale-out, and PDBs versus PriorityClasses, see the [node selection, cloud storage, and cache guide](../preparation/13-node-selection-storage-cache.md).
 
 ## Q14. How do you make GitOps reliable at scale?
 

@@ -52,4 +52,26 @@ flowchart TD
 
 During impact, restoration and communication lead. Root cause analysis follows with evidence. A blameless review should produce owned actions that improve prevention, detection, or recovery.
 
+## SLO to action
+
+```mermaid
+flowchart TD
+    J[Customer journey] --> SLI[Measure good versus bad outcomes]
+    SLI --> T[Rolling or calendar time window]
+    T --> B[Budget consumed by burn rate]
+    B --> A{User impact or budget policy breached?}
+    A -- User impact --> I[Page and mitigate]
+    A -- Budget policy --> C[Slow or stop change velocity]
+    A -- Neither --> N[Continue observation]
+```
+
+A useful SLO package includes:
+
+1. The exact customer journey and eligible work.
+2. The success condition and measurement source.
+3. The target and time window.
+4. Exclusions and fallback behavior.
+5. Fast and slow alert burn thresholds.
+6. The owner responsible for review and change decisions.
+
 Related: [observability questions](../phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE questions](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [source diagrams](../source-materials/visuals/README.md).

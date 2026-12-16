@@ -28,6 +28,17 @@ The supplied interview plan prioritizes system design, Kubernetes, cloud network
 | 25 min | Resume stories, metrics, and leadership |
 | 20 min | One mock question and final diagram redraw |
 
+```mermaid
+flowchart LR
+    E[Explain requirements] --> D[Draw architecture]
+    D --> T[Trace a request]
+    T --> F[Remove one failure]
+    F --> R[Recover and verify]
+    R --> C[State trade-offs]
+```
+
+For each timed block, use this same loop: 10 minutes of requirements and assumptions, 10 minutes of diagramming, 10 minutes of failure analysis, and 5–10 minutes of follow-up questions. This produces more useful evidence than rereading a large set of answers.
+
 ## Eighteen-hour window, six hours of study
 
 Do not turn the full window into continuous study. Split the six focused hours into three blocks of about two hours, with food, sleep, and a short reset between blocks.
@@ -49,3 +60,14 @@ Score each item from 0 (cannot explain) to 2 (clear, accurate, and supported by 
 | Trade-offs | Names cost, complexity, consistency, and operational ownership |
 | Leadership | Gives a specific example, own contribution, evidence, and learning |
 | Communication | Answers directly, then adds depth when asked |
+
+## Evidence-based review
+
+After every practice answer, use the following order of review:
+
+1. Did I clarify the requirement before choosing a technology?
+2. Did I draw the critical synchronous and asynchronous paths?
+3. Did I give a measurable requirement, or clearly label it as an assumption?
+4. Did I explain what fails, what the customer sees, and how recovery works?
+5. Did I define one key trade-off and its operating cost?
+6. Could I answer three likely follow-ups without relying on a script?

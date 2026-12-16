@@ -93,6 +93,37 @@ The diagram is illustrative: real payment workflows depend on provider semantics
 | Backpressure | Queue limits, concurrency bounds, admission control | Overload propagated into databases and providers |
 | Multi-region | Choose write ownership and failover rules per data domain | Split-brain, stale reads, or ambiguous writes |
 
+## State and consistency boundaries
+
+| State | Ownership | Consistency and recovery |
+|---|---|---|
+| Catalog/search | Catalog service or upstream source | Read replication and bounded staleness; reconcile search from source events |
+| Cart | User/session-scoped store | Preserve retry-safe updates; define guest-to-user merge behavior |
+| Inventory | Inventory service as the reservation owner | Serialize reservation updates or use atomic conditional changes |
+| Payment | Payment provider plus reconciliation state | Use provider idempotency keys and a reconciliation workflow |
+| Order | Order database as local business-record owner | Transactionally write order state and outbox event |
+| Notifications | Async delivery service | At-least-once delivery with recipient and message de-duplication |
+
+## Failure-domain walkthrough
+
+```mermaid
+flowchart TD
+    F[Inject a failure] --> P[Determine affected services and user journeys]
+    P --> I[State blast radius and data loss window]
+    I --> M[Choose mitigation: reject, retry, drain, fail over, or degrade]
+    M --> V[Verify recovery in the customer journey]
+    V --> Q{Would consistent recovery require operator action?}
+    Q -- Yes --> RUN[Document trigger, owner, and decision criteria]
+    Q -- No --> AUTO[Define guardrails and reconciliation]
+```
+
+For every failure, answer these four questions:
+
+1. What request or state is affected?
+2. How is the failure detected?
+3. What behavior should the user see while impact remains?
+4. How is steady state restored without retry storms or conflicting writes?
+
 ## 5. Capacity model
 
 For a CPU-bound service, a first estimate is:

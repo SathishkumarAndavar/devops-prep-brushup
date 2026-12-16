@@ -81,3 +81,24 @@ Follow-up action, owner, due date:
 ```
 
 Use the runbook to communicate facts and next actions. Keep hypotheses clearly labelled until evidence supports them. For a full incident flow, see [observability and SRE](07-observability-sre.md) and the [production incident diagram](../diagrams/production-request-path.md).
+
+## Evidence ladder
+
+```mermaid
+flowchart TD
+    C[Customer and SLI impact] --> T[Timestamp and scope]
+    T --> E[Change, configuration, and dependency timeline]
+    E --> H[Hypothesis]
+    H --> X[Small test or reversible mitigation]
+    X --> V[User-facing verification]
+    V --> R[Rollback or restoration]
+    R --> P[Post-incident evidence and prevention]
+```
+
+Before a drill is complete, say out loud:
+
+1. What is the first customer-visible signal?
+2. Which evidence separates this hypothesis from alternatives?
+3. What reversible action reduces impact with the least collateral risk?
+4. What signal proves the mitigation worked?
+5. What remains to be repaired or prevented after the immediate recovery?

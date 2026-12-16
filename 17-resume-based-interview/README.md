@@ -23,6 +23,24 @@ flowchart LR
 
 Keep the answer specific to your contribution. Separate team outcomes from your actions, state the measurement window, and explain the evidence behind each number. For an incident, include customer impact, mitigation, recovery signal, and prevention work.
 
+## Quick-glance interview map
+
+```mermaid
+flowchart LR
+    STORY[Resume claim] --> EVIDENCE[Metric, baseline, and scope]
+    EVIDENCE --> DESIGN[Architecture and decisions]
+    DESIGN --> FAILURE[Failure mode and recovery]
+    FAILURE --> TRADEOFF[Trade-off and lesson]
+    TRADEOFF --> PROOF[What would verify it today?]
+```
+
+| Question set | Main thread |
+|---|---|
+| Q1–Q4 | Role fit, scope, and defensible evidence |
+| Q5–Q14 | Platform migration, SLOs, incidents, capacity, DR, Kubernetes, GitOps |
+| Q15–Q20 | Mesh, drift, delivery, databases/Redis, and AI operations |
+| Q21–Q28 | Automation, cost, influence, prioritization, and leadership |
+
 ## Architecture visuals to support technical answers
 
 These diagrams are whiteboard references from the supplied PDF, not evidence that a particular architecture or outcome belongs to your resume.

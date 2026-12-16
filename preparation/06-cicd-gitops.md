@@ -21,6 +21,29 @@ flowchart LR
 
 Separate CI validation and artifact creation from the controller that reconciles deployment state. The same immutable artifact should be promoted across environments; do not rebuild a different image for production.
 
+## Promotion and rollback decisions
+
+```mermaid
+flowchart TD
+    C[Artifact passes CI] --> V{Digest, provenance, and policy valid?}
+    V -- No --> STOP[Reject and preserve evidence]
+    V -- Yes --> P[Promote reviewed configuration]
+    P --> CANARY[Deploy a small population]
+    CANARY --> G{SLI and business guardrails healthy?}
+    G -- No --> PAUSE[Pause and revert desired state]
+    G -- Yes --> SCALE[Increase rollout progressively]
+    SCALE --> G
+    PAUSE --> VERIFY[Verify traffic and data recovery]
+```
+
+Roll back or roll forward? The answer depends on data compatibility, irreversible external side effects, and whether the new process is healthy. Before release, define:
+
+- The smallest blast radius and maximum canary exposure.
+- Guardrails that stop rollout automatically.
+- Schema and data migration compatibility.
+- Which external jobs or queues may continue from the previous release.
+- The rollback owner and the maximum time allowed for decision and recovery.
+
 ## Release stages and gates
 
 1. **Change validation:** review, unit/integration tests, formatting, policy and secret checks.

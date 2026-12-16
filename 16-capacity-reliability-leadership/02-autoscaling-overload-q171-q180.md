@@ -2,6 +2,23 @@
 
 > **Provenance: reconstructed supplemental edition.** These questions extend the recovered Batch 16 topic scope. They are newly written practice material, not a verbatim copy of the historical Batch 16 response.
 
+## Autoscaling and overload at a glance
+
+```mermaid
+flowchart LR
+    D[Demand signal] --> A[Autoscaler decision]
+    A --> P[Pod scheduling]
+    P --> N[Node capacity / quota]
+    N --> W[Startup and readiness]
+    W --> S[Serve bounded concurrency]
+    S --> G{Dependencies within budget?}
+    G -- Yes --> T[Meet latency and error SLO]
+    G -- No --> X[Backpressure, shed, or degrade]
+    X --> T
+```
+
+Scaling adds capacity only after a control-loop delay. Protect the service during that delay with warm capacity, admission control, bounded queues, and dependency-aware limits.
+
 ## Q171. How should autoscaling decisions be made for a Kubernetes service?
 
 **Answer**
@@ -88,6 +105,29 @@ Common contributors:
 - Quota limits or cloud-provider capacity constraints.
 
 Mitigations include predictive or scheduled scaling for known peaks, a warm minimum replica count, faster but safe startup, pre-pulled images, capacity reservations, and admission control. Test the complete scale-out path under load; an HPA configuration alone does not prove that capacity will arrive in time.
+
+### Follow-up: What does balanced scale-out mean across zones?
+
+**Answer**
+
+Separate two controls that are often confused:
+
+1. **Pod placement balance:** `topologySpreadConstraints` asks the scheduler to distribute matching Pods across zones or nodes. `maxSkew: 1` aims to keep eligible domains close in replica count. With `whenUnsatisfiable: DoNotSchedule`, a Pod can remain Pending if the required balance cannot be met.
+2. **Node-group balance:** the cluster autoscaler chooses which node group or Availability Zone to grow. On AWS Cluster Autoscaler, `--balance-similar-node-groups` can balance similar groups; groups must actually be comparable and configured for discovery. This does not guarantee identical live node counts when capacity, quotas, Pod constraints, or instance availability differ.
+
+```mermaid
+flowchart LR
+    HPA[HPA creates replicas] --> SCHED[Scheduler applies topology spread]
+    SCHED -->|No feasible node| PENDING[Pod remains Pending]
+    PENDING --> CA[Cluster autoscaler evaluates eligible groups]
+    CA --> AZ[Scale a feasible zone / node group]
+    AZ --> READY[Node joins and Pod becomes schedulable]
+    READY --> SCHED
+```
+
+For example, a zonal spread rule balances **Pods**, while a node-group autoscaler balances **compute capacity**. Both are needed for resilient scale-out; neither can create capacity when the zone is out of quota or the required instance type is unavailable. Verify Pod counts by zone, pending events, node-group sizes, subnet IP headroom, and per-zone capacity. For stateful EKS workloads using zonal EBS volumes, follow the EKS guidance for AZ-scoped node groups and balancing similar groups.
+
+For GKE Autopilot, node provisioning behavior depends on the Pod constraints and any ComputeClass priority/fallback rules. See the [node selection, cloud storage, and cache guide](../preparation/13-node-selection-storage-cache.md) for GKE `Pending` cases, GCS choices, AWS instance-type examples, and PDB vs. PriorityClass.
 
 ## Q173. How do you troubleshoot Kubernetes memory pressure and OOMKilled containers?
 

@@ -28,3 +28,25 @@ Run a 60–75 minute session. Answer aloud without reading. Ask the interviewer 
 Score 1–4 for each: structure, technical correctness, failure analysis, trade-offs, evidence, and communication. A 4 means the answer is clear, specific, and handles follow-up questions. For every score below 3, write one concrete revision and repeat the answer once.
 
 End the mock by redrawing the main architecture from memory and stating three assumptions that would need validation in a real design review.
+
+## Mock review loop
+
+```mermaid
+flowchart LR
+    A[Answer without notes] --> B[Interviewer introduces challenge]
+    B --> C[Update assumptions and diagram]
+    C --> D[Verify with evidence]
+    D --> E[Score and revise]
+    E --> F[Repeat one weak answer]
+```
+
+For each score below 3, write the specific revision before retrying:
+
+| Rubric item | Revision prompt |
+|---|---|
+| Structure | “What should I state in the first 30 seconds?” |
+| Technical correctness | “Which detail or dependency did I get wrong?” |
+| Failure analysis | “Which customer-facing failure and recovery step was missing?” |
+| Trade-offs | “What cost or limitation did I avoid naming?” |
+| Evidence | “Which metric or event would prove this statement?” |
+| Communication | “Where did I become too abstract or too detailed?” |
