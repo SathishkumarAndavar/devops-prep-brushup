@@ -32,6 +32,25 @@ A capacity answer should include the bottleneck order, not just replica count:
 5. Failure headroom and quota for a permitted failure domain.
 6. Cost and traffic-shedding behavior at overload.
 
+### End-to-end scale-out path and its lag
+
+```mermaid
+flowchart LR
+    ARRIVE[Incoming requests / events] --> LIMIT[Admission, rate limits, queue bounds]
+    LIMIT --> WORK[Workload replicas]
+    WORK --> POOL[Connection pools / concurrency limits]
+    POOL --> DEP[Database, cache, queue, external API]
+    SIGNAL[Demand signal: queue age, concurrency, or CPU] --> HPA[Workload autoscaler]
+    HPA -->|replicas exceed ready capacity| SCHED[Scheduler sees unschedulable Pods]
+    SCHED --> PROVISION[Node provisioner checks quota, zone, selectors, and stock]
+    PROVISION --> READY[Node boot, image pull, startup, readiness]
+    READY --> WORK
+    POOL -. protect dependency budget .-> DEP
+    DEP -->|saturation / throttling| LIMIT
+```
+
+**Read the delay explicitly:** metric collection → scaling decision → capacity request → VM boot → image pull → application warm-up → readiness. During that interval, bound queued work and protect the slowest dependency; adding replicas before downstream headroom exists can turn a traffic spike into a database outage.
+
 | Signal | What it says | Pair it with |
 |---|---|---|
 | Utilization | Fraction of a resource in use | Queue depth, latency, throttling, and run queue |
@@ -55,6 +74,27 @@ For a cross-team initiative, cover:
 ## Incident leadership
 
 Assign incident roles early: incident lead, operations/technical lead, communications, and scribe as the incident size requires. Keep a timestamped record, state the current impact, and communicate the next update time. Mitigate safely, verify user-facing recovery, then lead the review and track action owners.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant IC as Incident lead
+    participant Ops as Technical lead / responders
+    participant Comms as Communications
+    participant Scribe as Scribe
+    participant SLI as Customer SLI
+    IC->>Ops: Set scope, roles, and one testable objective
+    IC->>Comms: Share impact, audience, and next update time
+    Ops->>Scribe: Send timestamped evidence and actions
+    Ops->>Ops: Apply smallest safe, reversible mitigation
+    Ops->>SLI: Check success, latency, and affected journeys
+    SLI-->>IC: Recovery signal or continuing impact
+    IC->>Comms: Communicate status and next decision
+    IC->>Ops: Stabilize, then assign follow-up owners
+    Scribe-->>IC: Timeline and decision record
+```
+
+The incident lead owns coordination and decisions; the technical lead owns investigation and execution. One person can hold multiple roles in a small incident, but separate communications from hands-on changes when the incident grows. Keep hypotheses and confirmed facts visibly distinct.
 
 Related: [capacity Q161–Q200](../supplemental-practice/16-capacity-reliability-leadership/README.md), [Principal SRE bank](../phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [answer framework](02-answer-frameworks.md).
 
