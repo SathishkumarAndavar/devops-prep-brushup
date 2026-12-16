@@ -166,6 +166,64 @@ The exact path depends on whether the service is regional or global, and whether
 4. Define DNS/traffic failover, health checks, data replication, and what happens to existing connections.
 5. Estimate cross-zone/region and egress cost, then test region loss, route withdrawal, identity failure, and dependency recovery.
 
+## VPN types: topology, protocol, routing, and high availability
+
+First distinguish **what is connected** from **how the tunnel is built**. Site-to-site and client-to-site describe topology; IPsec/IKE, TLS-based OpenVPN/SSTP, and WireGuard describe protocol choices. Route-based versus policy-based describes how traffic selectors and routes feed the tunnel. These are related choices, not one flat list of mutually exclusive VPN products.
+
+| Type / design choice | Connects | Typical use | Details interviewers expect |
+|---|---|---|---|
+| Site-to-site (S2S) | Network gateway to network gateway | Branch/on-prem to cloud or cloud-to-cloud | IPsec/IKE, non-overlapping CIDRs, route-based interfaces, redundant tunnels, static routes or BGP |
+| Client-to-site / point-to-site (P2S) | Individual laptop/user to a private network gateway | Remote worker or administrator access | Per-user/device identity, MFA, client routes, split/full tunnel, endpoint posture, revocation, DNS and access policy |
+| VNet/VPC-to-VNet/VPC | Cloud gateway to cloud gateway | Private connectivity between isolated cloud networks | IPsec/IKE tunnel, route exchange, CIDR overlap, gateway limits, and whether native peering is a better fit |
+| Host-to-host | One machine to another | Narrow server-to-server or administrative use | Host identity, local routing/firewall, key rotation, and operational scaling |
+| Mesh/overlay VPN | Many endpoints form a managed logical network | Distributed hosts, dev/test, or edge devices | Identity-based membership, key distribution, route advertisement, central coordination, and subnet access controls |
+| Dedicated private circuit | Network to network over a provider/private carrier path | Predictable higher-volume hybrid traffic | It is not a VPN by itself; add encryption separately if required. A VPN can provide encrypted backup over a separate path. |
+
+**Protocol and route choices:**
+
+- **IPsec/IKE:** Common for gateway-to-gateway S2S. IKE authenticates peers and negotiates security associations; ESP carries protected traffic. NAT traversal, phase/SA lifetime, traffic selectors, and MTU/MSS can affect connectivity.
+- **TLS VPN:** OpenVPN and SSTP use TLS-based client or gateway tunnels; firewall traversal and client compatibility can be useful. TLS transport does not replace user identity, MFA, route policy, or endpoint authorization.
+- **WireGuard:** A modern VPN protocol often used for host or mesh overlays. It is a protocol, not a topology; evaluate key/identity lifecycle, route management, and platform integration.
+- **Policy-based vs route-based IPsec:** Policy-based tunnels match configured traffic selectors; route-based tunnels attach to a virtual interface/tunnel so normal routing can select the path. Vendor capabilities and cloud products differ.
+- **Static vs dynamic routing:** Static routes are simple for small stable prefixes. BGP can exchange routes and support path/failover policy across redundant links; filtering, preferences, convergence, and asymmetric paths still need design.
+
+```mermaid
+flowchart LR
+    USER[Remote users / devices] -->|P2S: TLS or IPsec client tunnel| VPN[VPN gateway / access edge]
+    BRANCH[Branch or data center] -->|S2S: redundant IPsec tunnels| GW[Cloud VPN gateway]
+    GW <-->|BGP or static routes| ROUTER[Cloud router / route tables]
+    VPN --> ROUTER
+    ROUTER --> PRIVATE[Private workload subnets]
+    PRIVATE --> POLICY[Firewall, security group, and identity policy]
+    POLICY --> APP[Authorized application]
+    DIRECT[Dedicated private circuit] -->|Separate underlay; optional VPN encryption| ROUTER
+    HEALTH[DPD, tunnel metrics, BGP state, packet loss, MTU] -. validate and fail over .-> GW
+```
+
+**Cross-cloud facts:** AWS Site-to-Site VPN connections provide two tunnels; dynamic BGP or static routing depends on the gateway/device configuration. Google Cloud VPN is site-to-site IPsec: HA VPN uses dynamic BGP, while Classic VPN supports static routing; Cloud VPN is not a remote-user client VPN service. Azure VPN Gateway supports site-to-site, point-to-site, and VNet-to-VNet scenarios; ExpressRoute is private connectivity rather than an Internet VPN. Product limits and supported protocols vary by SKU and release, so verify the actual gateway documentation.
+
+### VPN interviewer questions
+
+1. **Which VPN type would you choose for branch offices, individual remote engineers, and two cloud VPCs?**
+
+   Use S2S IPsec for network gateways at branch/on-prem edges, P2S/client VPN for individual devices with per-user identity and MFA, and gateway-to-gateway IPsec or native private peering for cloud networks. Choose based on traffic volume, route model, identity, compliance, overlap, and operations. Do not equate a VPN protocol name with a topology.
+
+2. **The IPsec tunnel is up, but an application across the tunnel hangs on large responses. What do you check?**
+
+   Test small versus large packets in both directions. Inspect path MTU, IPsec encapsulation overhead, fragmentation, TCP MSS clamping, ICMP/PMTUD filtering, asymmetric routing, and firewall state. Capture at both tunnel endpoints and validate the effective route; an “up” IKE/IPsec SA proves negotiation, not usable application traffic.
+
+3. **How do you make a site-to-site VPN highly available across a cloud and a data center?**
+
+   Use independent tunnel endpoints and network paths, redundant customer gateways where possible, and BGP when supported. Advertise only approved prefixes, set deterministic preferences, monitor tunnel and BGP state, and test failover/failback including convergence and existing sessions. Keep CIDRs non-overlapping and prove that firewalls and return routes accept the alternate path.
+
+4. **When is a VPN the wrong answer compared with Direct Connect, Interconnect, or ExpressRoute?**
+
+   Compare throughput, latency/jitter, predictable performance, data volume, setup time, availability, cost, and compliance. A VPN is encrypted IP connectivity and can be a fast primary or backup path; a dedicated circuit provides private underlay connectivity but does not automatically provide application encryption. Test failover between genuinely independent paths.
+
+5. **A remote-access VPN works, but users can reach every subnet. What would you change?**
+
+   Map user/device groups to identity-aware authorization and least-privilege routes. Separate admin and general user pools, require MFA/device posture as appropriate, restrict DNS and network policy, log access decisions, and verify revocation. Split tunneling is a traffic-routing choice, not a substitute for access control or endpoint security.
+
 ## 5. Cloud networking troubleshooting sequence
 
 ```mermaid
