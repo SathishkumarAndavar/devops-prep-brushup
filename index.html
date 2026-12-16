@@ -44,6 +44,12 @@
     label { display:grid; gap:6px; color:var(--muted); font-size:.85rem; font-weight:700; }
     input[type="search"] { width:min(420px,calc(100vw - 36px)); min-height:46px; padding:9px 13px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--surface); font:inherit; }
     .topic-count { color:var(--muted); font-size:.9rem; }
+    .search-results { display:grid; gap:9px; margin:0 0 18px; padding:0; list-style:none; }
+    .search-results[hidden] { display:none; }
+    .search-result { padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .search-result a { font-weight:800; }
+    .search-result p { margin:5px 0 0; color:var(--muted); font-size:.9rem; }
+    .search-result small { display:block; margin-top:6px; color:var(--muted); font-size:.78rem; }
     .topic-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
     .topic-card { overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--surface); box-shadow:var(--shadow); }
     .topic-card[hidden] { display:none; }
@@ -111,11 +117,13 @@
         <div><p class="eyebrow">Explore by domain</p><h2 id="topics-heading">Topic dashboard</h2><p>Open any area to see its subtopics and choose whether to learn, browse source questions, or practice.</p></div>
       </div>
       <div class="topic-controls">
-        <label for="topic-search">Search all topics and subtopics
-          <input id="topic-search" type="search" placeholder="Try AWS networking, Redis, TLS, or Cassandra" autocomplete="off">
+        <label for="topic-search">Search topics, guides, and question banks
+          <input id="topic-search" type="search" placeholder="Try AWS networking, Redis sync, TLS 1.3, or Cassandra" autocomplete="off">
         </label>
         <span class="topic-count" id="topic-count" aria-live="polite">8 topic groups</span>
       </div>
+      <p class="topic-summary" id="search-status" role="status">Type at least two characters to search guides and question banks. Search PDFs in your PDF viewer.</p>
+      <ol class="search-results" id="search-results" aria-label="Full-text search results" hidden></ol>
       <div class="topic-grid" id="topic-grid">
 
         <details class="topic-card" data-search="foundations interview study plan answer framework linux troubleshooting system design architecture">
@@ -209,13 +217,97 @@
       </div>
     </section>
 
-    <footer class="footer">Static GitHub Pages dashboard. No third-party scripts or network calls are used. Drill scores remain in browser storage. Source question wording and numbering remain in their original folders.</footer>
+    <footer class="footer">Static GitHub Pages dashboard with no third-party services. Full-text search fetches the repository's own search index; drill scores remain in browser storage. Source question wording and numbering remain in their original folders.</footer>
   </div>
   <script>
     const search = document.getElementById("topic-search");
     const cards = [...document.querySelectorAll(".topic-card")];
     const count = document.getElementById("topic-count");
     const empty = document.getElementById("no-results");
+    const searchStatus = document.getElementById("search-status");
+    const searchResults = document.getElementById("search-results");
+    let indexPromise;
+    let currentResultCount = 0;
+
+    function loadSearchIndex() {
+      if (!indexPromise) {
+        indexPromise = fetch("search-index.json").then((response) => {
+          if (!response.ok) throw new Error(`Search index request failed (${response.status})`);
+          return response.json();
+        }).then((entries) => entries.map((entry) => ({
+          ...entry,
+          searchable: `${entry.title} ${entry.section} ${entry.content}`.toLowerCase()
+        })));
+      }
+      return indexPromise;
+    }
+
+    function showSearchResults(matches, query) {
+      currentResultCount = matches.length;
+      const visible = matches.slice(0, 20);
+      searchResults.replaceChildren(...visible.map(({ entry, score }) => {
+        const item = document.createElement("li");
+        item.className = "search-result";
+        const link = document.createElement("a");
+        link.href = entry.url;
+        link.textContent = `${entry.title} · ${entry.section}`;
+        const paragraph = document.createElement("p");
+        const lowered = entry.content.toLowerCase();
+        const firstMatch = query.split(/\s+/).map((term) => lowered.indexOf(term)).filter((position) => position >= 0).sort((a, b) => a - b)[0] ?? 0;
+        const start = Math.max(0, firstMatch - 85);
+        const end = Math.min(entry.content.length, start + 260);
+        paragraph.textContent = `${start ? "…" : ""}${entry.content.slice(start, end).replace(/\s+/g, " ")}${end < entry.content.length ? "…" : ""}`;
+        const meta = document.createElement("small");
+        meta.textContent = `${entry.path} · relevance ${score}`;
+        item.append(link, paragraph, meta);
+        return item;
+      }));
+      searchResults.hidden = visible.length === 0;
+      if (matches.length) {
+        searchStatus.textContent = `Found ${matches.length} matching sections. Showing ${visible.length}${matches.length > visible.length ? " strongest results" : " results"}.`;
+      } else {
+        searchStatus.textContent = `No full-text matches for “${query}”. Try fewer or different words.`;
+      }
+      empty.hidden = cards.some((card) => !card.hidden) || currentResultCount > 0;
+    }
+
+    async function searchRepository(query) {
+      if (query.length < 2) {
+        currentResultCount = 0;
+        searchResults.hidden = true;
+        searchResults.replaceChildren();
+        searchStatus.textContent = "Search covers topic cards, study guides, and Markdown question banks. The PDF can be searched in your PDF viewer.";
+        empty.hidden = cards.some((card) => !card.hidden);
+        return;
+      }
+      searchStatus.textContent = "Loading the full-text index…";
+      try {
+        const entries = await loadSearchIndex();
+        if (search.value.trim().toLowerCase() !== query) return;
+        const terms = query.split(/\s+/).filter(Boolean);
+        const matches = [];
+        for (const entry of entries) {
+          if (!terms.every((term) => entry.searchable.includes(term))) continue;
+          let score = terms.length;
+          const title = entry.title.toLowerCase();
+          const section = entry.section.toLowerCase();
+          for (const term of terms) {
+            if (title.includes(term)) score += 12;
+            if (section.includes(term)) score += 6;
+            if (entry.searchable.includes(query)) score += 3;
+          }
+          matches.push({ entry, score });
+        }
+        matches.sort((a, b) => b.score - a.score || a.entry.title.localeCompare(b.entry.title));
+        showSearchResults(matches, query);
+      } catch (error) {
+        searchResults.hidden = true;
+        currentResultCount = 0;
+        searchStatus.textContent = `Full-text search could not load its index. Topic filters still work. ${error.message}`;
+        empty.hidden = cards.some((card) => !card.hidden);
+      }
+    }
+
     search.addEventListener("input", () => {
       const query = search.value.trim().toLowerCase();
       let visible = 0;
@@ -225,7 +317,8 @@
         if (show) visible += 1;
       }
       count.textContent = `${visible} of ${cards.length} topic groups`;
-      empty.hidden = visible !== 0;
+      empty.hidden = visible !== 0 || currentResultCount > 0;
+      searchRepository(query);
     });
   </script>
 </body>
