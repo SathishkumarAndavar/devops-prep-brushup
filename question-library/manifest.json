@@ -1,12 +1,12 @@
 {
   "generated_by": "tools/scripts/build_question_library.py",
-  "record_count": 1822,
-  "symlink_count": 1822,
+  "record_count": 1841,
+  "symlink_count": 1841,
   "topic_catalog": [
     {
       "id": "devops",
       "label": "DevOps",
-      "count": 570,
+      "count": 572,
       "subtopics": [
         {
           "id": "fundamentals",
@@ -23,7 +23,7 @@
         {
           "id": "networking",
           "label": "Networking",
-          "count": 161,
+          "count": 163,
           "guide": "guides/05-networking-security.md"
         },
         {
@@ -49,18 +49,18 @@
     {
       "id": "cloud",
       "label": "Cloud",
-      "count": 116,
+      "count": 120,
       "subtopics": [
         {
           "id": "aws",
           "label": "AWS",
-          "count": 41,
+          "count": 43,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
           "id": "gcp",
           "label": "Google Cloud (GCP)",
-          "count": 35,
+          "count": 37,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
@@ -105,12 +105,12 @@
     {
       "id": "iac",
       "label": "Infrastructure as Code",
-      "count": 98,
+      "count": 99,
       "subtopics": [
         {
           "id": "terraform",
           "label": "Terraform",
-          "count": 66,
+          "count": 67,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
@@ -124,7 +124,7 @@
     {
       "id": "kubernetes",
       "label": "Kubernetes",
-      "count": 347,
+      "count": 348,
       "subtopics": [
         {
           "id": "architecture",
@@ -135,7 +135,7 @@
         {
           "id": "operations-scheduling",
           "label": "Operations, workloads, and scheduling",
-          "count": 25,
+          "count": 26,
           "guide": "guides/platform/kubernetes-scheduling-compute.md"
         },
         {
@@ -155,42 +155,42 @@
     {
       "id": "ai",
       "label": "AI",
-      "count": 76,
+      "count": 82,
       "subtopics": [
         {
           "id": "foundations",
           "label": "AI and ML foundations",
-          "count": 19,
+          "count": 20,
           "guide": "guides/ai/01-foundations/README.md"
         },
         {
           "id": "mlops",
           "label": "MLOps",
-          "count": 4,
+          "count": 5,
           "guide": "guides/ai/02-mlops/README.md"
         },
         {
           "id": "llm-inference",
           "label": "LLM systems and inference",
-          "count": 19,
+          "count": 20,
           "guide": "guides/ai/03-llm-inference/README.md"
         },
         {
           "id": "rag",
           "label": "RAG",
-          "count": 10,
+          "count": 11,
           "guide": "guides/ai/04-rag/README.md"
         },
         {
           "id": "vector-databases",
           "label": "Vector databases",
-          "count": 7,
+          "count": 8,
           "guide": "guides/ai/05-vector-databases/README.md"
         },
         {
           "id": "agents-aiops",
           "label": "Agents and AIOps",
-          "count": 17,
+          "count": 18,
           "guide": "guides/ai/06-agents-aiops/README.md"
         }
       ]
@@ -223,12 +223,12 @@
     {
       "id": "data",
       "label": "Data and resilience",
-      "count": 173,
+      "count": 174,
       "subtopics": [
         {
           "id": "databases",
           "label": "Databases and distributed systems",
-          "count": 69,
+          "count": 70,
           "guide": "guides/08-data-dr.md"
         },
         {
@@ -279,12 +279,12 @@
     {
       "id": "platform",
       "label": "Platform engineering",
-      "count": 96,
+      "count": 100,
       "subtopics": [
         {
           "id": "service-mesh",
           "label": "Service mesh: Istio and Envoy",
-          "count": 53,
+          "count": 57,
           "guide": "guides/specializations/service-mesh.md"
         },
         {
@@ -344,14 +344,14 @@
     "devops": {
       "fundamentals": 160,
       "linux": 135,
-      "networking": 161,
+      "networking": 163,
       "containers": 62,
       "system-design": 49,
       "shell-scripting": 3
     },
     "cloud": {
-      "aws": 41,
-      "gcp": 35,
+      "aws": 43,
+      "gcp": 37,
       "azure": 2,
       "networking": 38
     },
@@ -361,22 +361,22 @@
       "git-build": 10
     },
     "iac": {
-      "terraform": 66,
+      "terraform": 67,
       "ansible": 32
     },
     "kubernetes": {
       "architecture": 215,
-      "operations-scheduling": 25,
+      "operations-scheduling": 26,
       "networking": 63,
       "security": 44
     },
     "ai": {
-      "foundations": 19,
-      "mlops": 4,
-      "llm-inference": 19,
-      "rag": 10,
-      "vector-databases": 7,
-      "agents-aiops": 17
+      "foundations": 20,
+      "mlops": 5,
+      "llm-inference": 20,
+      "rag": 11,
+      "vector-databases": 8,
+      "agents-aiops": 18
     },
     "observability": {
       "prometheus": 22,
@@ -384,7 +384,7 @@
       "slos-alerting": 36
     },
     "data": {
-      "databases": 69,
+      "databases": 70,
       "cassandra": 56,
       "redis-cache": 22,
       "messaging": 15,
@@ -395,7 +395,7 @@
       "supply-chain": 7
     },
     "platform": {
-      "service-mesh": 53,
+      "service-mesh": 57,
       "jvm": 42,
       "cloud-storage": 1
     },
@@ -436,37 +436,37 @@
     "archive/supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md": 14,
     "archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md": 14,
     "archive/supplemental-practice/18-ansible-automation/01-collections-task-flow-handlers-q201-q215.md": 15,
-    "archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/ai/foundations.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/ai/mlops.md": 4,
-    "archive/supplemental-practice/20-core-interview-basics/ai/rag.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/ai/vector-databases.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/ai/foundations.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/ai/mlops.md": 5,
+    "archive/supplemental-practice/20-core-interview-basics/ai/rag.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/ai/vector-databases.md": 2,
     "archive/supplemental-practice/20-core-interview-basics/cicd/git-build.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/cicd/git-commands.md": 4,
     "archive/supplemental-practice/20-core-interview-basics/cicd/gitops-release.md": 2,
     "archive/supplemental-practice/20-core-interview-basics/cicd/jenkins-groovy.md": 3,
-    "archive/supplemental-practice/20-core-interview-basics/cloud/aws.md": 5,
+    "archive/supplemental-practice/20-core-interview-basics/cloud/aws.md": 7,
     "archive/supplemental-practice/20-core-interview-basics/cloud/azure.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/cloud/gcp.md": 17,
+    "archive/supplemental-practice/20-core-interview-basics/cloud/gcp.md": 19,
     "archive/supplemental-practice/20-core-interview-basics/cloud/networking.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/data/cassandra.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/data/databases.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/data/databases.md": 2,
     "archive/supplemental-practice/20-core-interview-basics/data/disaster-recovery.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/data/messaging.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/data/redis-cache.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/devops/containers.md": 3,
     "archive/supplemental-practice/20-core-interview-basics/devops/fundamentals.md": 2,
     "archive/supplemental-practice/20-core-interview-basics/devops/linux.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/devops/networking.md": 4,
+    "archive/supplemental-practice/20-core-interview-basics/devops/networking.md": 6,
     "archive/supplemental-practice/20-core-interview-basics/devops/shell-scripting.md": 3,
     "archive/supplemental-practice/20-core-interview-basics/devops/system-design.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/iac/ansible.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/iac/terraform.md": 5,
+    "archive/supplemental-practice/20-core-interview-basics/iac/terraform.md": 6,
     "archive/supplemental-practice/20-core-interview-basics/interview/answer-frameworks.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/kubernetes/architecture.md": 6,
     "archive/supplemental-practice/20-core-interview-basics/kubernetes/networking.md": 3,
-    "archive/supplemental-practice/20-core-interview-basics/kubernetes/operations-scheduling.md": 4,
+    "archive/supplemental-practice/20-core-interview-basics/kubernetes/operations-scheduling.md": 5,
     "archive/supplemental-practice/20-core-interview-basics/kubernetes/security.md": 3,
     "archive/supplemental-practice/20-core-interview-basics/leadership/capacity.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/leadership/incident-leadership.md": 1,
@@ -476,7 +476,7 @@
     "archive/supplemental-practice/20-core-interview-basics/observability/slos-alerting.md": 3,
     "archive/supplemental-practice/20-core-interview-basics/platform/cloud-storage.md": 1,
     "archive/supplemental-practice/20-core-interview-basics/platform/jvm.md": 1,
-    "archive/supplemental-practice/20-core-interview-basics/platform/service-mesh.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/platform/service-mesh.md": 6,
     "archive/supplemental-practice/20-core-interview-basics/security/identity-secrets.md": 2,
     "archive/supplemental-practice/20-core-interview-basics/security/supply-chain.md": 1
   }

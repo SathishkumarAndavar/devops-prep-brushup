@@ -41,6 +41,40 @@ flowchart TD
 | **Columnar warehouse / OLAP** | Compressed columns and large scans/aggregations | BI, reporting, historical analysis, batch analytics | How are data freshness, scan cost, partitioning, and concurrent queries controlled? |
 | **In-memory cache** | Hot, derived values with low-latency reads | Cache-aside, rate limits, ephemeral coordination when semantics are understood | What is the cache-loss behavior, staleness window, eviction policy, and stampede protection? |
 
+### SQL query patterns to practice
+
+Use parameters for values instead of concatenating untrusted input. These examples use PostgreSQL-style `$1` placeholders; placeholder syntax varies by database driver.
+
+```sql
+-- Filter, sort, and limit
+SELECT order_id, status, created_at
+FROM orders
+WHERE status = $1
+ORDER BY created_at DESC
+LIMIT 20;
+
+-- Join and aggregate
+SELECT c.customer_id, c.name, COUNT(o.order_id) AS order_count
+FROM customers AS c
+LEFT JOIN orders AS o ON o.customer_id = c.customer_id
+GROUP BY c.customer_id, c.name
+HAVING COUNT(o.order_id) >= 3;
+
+-- Find the newest order for each customer
+WITH ranked AS (
+  SELECT order_id, customer_id, created_at,
+         ROW_NUMBER() OVER (
+           PARTITION BY customer_id ORDER BY created_at DESC
+         ) AS row_num
+  FROM orders
+)
+SELECT order_id, customer_id, created_at
+FROM ranked
+WHERE row_num = 1;
+```
+
+For slow queries, inspect the query plan with `EXPLAIN`; use `EXPLAIN ANALYZE` only when executing the statement is safe. Match indexes to measured predicates and ordering rather than adding indexes speculatively.
+
 ### Sizing equations to structure an estimate
 
 These equations are starting points for a capacity model, not vendor sizing guarantees. Use representative load tests to measure safe per-node, per-partition, or per-replica capacity; include failover headroom and uneven key distribution.

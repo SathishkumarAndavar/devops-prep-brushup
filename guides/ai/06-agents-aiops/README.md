@@ -69,4 +69,8 @@ Start read-only: gather time-bounded metrics/logs/traces and recent changes, lin
 
    Compare against a baseline using time-to-triage, correct hypothesis rate, evidence quality, unsafe suggestion/action rate, operator override, and customer impact. Include difficult incidents and adversarial inputs, and keep humans responsible for production decisions until the measured risk is acceptable.
 
+4. **What role do guardrails play in an AI application, and where should they be enforced?**
+
+   Use defense in depth: validate inputs, authorize retrieval before prompting, validate structured outputs and tool arguments, enforce permissions outside the model, require approval for consequential actions, and keep an audit trail. A prompt or model refusal is not an authorization boundary. Test prompt injection, data exposure, bypasses, and false positives/negatives.
+
 References: [NIST Generative AI Profile](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf), [OWASP RAG Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/RAG_Security_Cheat_Sheet.html), and [OWASP Prompt Injection](https://genai.owasp.org/glossary/prompt-injection/).

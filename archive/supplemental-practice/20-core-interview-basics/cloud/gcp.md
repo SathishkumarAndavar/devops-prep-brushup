@@ -146,3 +146,21 @@ gcloud iam service-accounts add-iam-policy-binding \
 Use the actual project number, pool, mapped claim, and trusted repository. The service account also needs the narrowly scoped IAM role on the target resource. Federation avoids downloadable long-lived service-account keys; it does not remove the need to validate issuer, audience, claim mapping, conditions, and resource authorization.
 
 **Reference:** [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) and [service account impersonation](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-providers).
+
+## Q385. What is Google Cloud Private Service Connect (PSC)?
+
+**Answer**
+
+Private Service Connect provides private, service-oriented connectivity between a consumer VPC and a Google-managed or published producer service. A consumer can use an internal IP endpoint (or a PSC backend when load-balancer features are needed) without routing through the public internet or peering the entire VPCs. Producers publish services with a service attachment; PSC interfaces support the reverse connection direction for supported use cases. PSC also supports private endpoints for Google APIs.
+
+Choose the PSC feature by direction and need: endpoint for Layer 4 access, backend for load-balancer features, published service/service attachment for producer access, and interface when a producer needs to initiate connections into a consumer VPC. Plan endpoint IPs, DNS, IAM/service policy, producer acceptance, and regional/global-access requirements. PSC is not general transitive VPC routing.
+
+**Reference:** [Private Service Connect overview](https://cloud.google.com/vpc/docs/private-service-connect).
+
+## Q389. What does Google Cloud Organization Policy control, and how is it different from IAM?
+
+**Answer**
+
+Organization Policy applies constraints to how resources may be configured across an organization, folder, or project—for example, restricting resource locations or limiting allowed sharing domains. IAM answers who can perform which actions on which resources; Organization Policy constrains what configurations or behaviors are allowed. A policy constraint is not an IAM permission grant. Review inheritance and overrides through the resource hierarchy, test a constraint on a lower-level project, and define an exception process.
+
+**Reference:** [Organization Policy overview](https://cloud.google.com/resource-manager/docs/organization-policy/overview).

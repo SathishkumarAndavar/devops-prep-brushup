@@ -57,3 +57,17 @@ locals {
 ```
 
 **Reference:** [Terraform built-in functions](https://developer.hashicorp.com/terraform/language/functions) and [`terraform console`](https://developer.hashicorp.com/terraform/cli/commands/console).
+
+## Q390. How do you enable verbose Terraform logs for troubleshooting?
+
+**Answer**
+
+Set `TF_LOG` to a level such as `TRACE`, `DEBUG`, `INFO`, `WARN`, or `ERROR`; `TRACE` is the most verbose. Set `TF_LOG_PATH` to append logs to a file, but `TF_LOG` must also be enabled. For example:
+
+```sh
+TF_LOG=DEBUG TF_LOG_PATH=terraform-debug.log terraform plan
+```
+
+Use the least verbose level that can reproduce the issue, restrict access to the log, and remove or securely archive it afterward: provider logs can expose resource attributes, request details, or sensitive values. `TF_LOG_CORE` and `TF_LOG_PROVIDER` can narrow logging to Terraform core or provider plugins.
+
+**Reference:** [Terraform debugging and logging](https://developer.hashicorp.com/terraform/internals/debugging).

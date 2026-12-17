@@ -31,3 +31,13 @@ KubeGreen is a Kubernetes operator for scheduling eligible workloads down during
 The scheduler places new Pods on nodes. The descheduler evaluates existing placements against configured strategies and may evict selected Pods so the scheduler can place replacements more suitably; it does not directly move a Pod or add cluster capacity. Review the eviction policy, PodDisruptionBudgets, workload availability, resource requests, and strategy thresholds before enabling it, then monitor evictions and rescheduling outcomes.
 
 **Reference:** [Kubernetes SIG Scheduling descheduler](https://github.com/kubernetes-sigs/descheduler).
+
+## Q391. What happens to a PersistentVolume when its PersistentVolumeClaim is deleted?
+
+**Answer**
+
+The PV's `persistentVolumeReclaimPolicy` determines what happens after its claim is released. `Retain` leaves the PV and backing storage for an administrator to recover or clean up; the PV is not automatically ready for a new claim. `Delete` asks the provisioner to delete the PV and, for supported dynamic volumes, the underlying storage asset. `Recycle` is deprecated and should not be used.
+
+The reclaim policy is a PV property; a `StorageClass` sets the policy used for dynamically provisioned PVs. Check the actual PV and StorageClass before deleting a PVC, and never treat `Retain` as a backup—data can still be lost through separate storage or administrative actions.
+
+**Reference:** [Kubernetes PersistentVolumes: reclaiming](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming) and [StorageClasses](https://kubernetes.io/docs/concepts/storage/storage-classes/).

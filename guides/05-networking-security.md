@@ -5,6 +5,7 @@
 - **Network request path**
   - [Request path](#request-path)
   - [DNS, TCP, and TLS sequence](#dns-tcp-and-tls-explanation)
+  - [Traceroute and TTL](#traceroute-and-ttl)
   - [DNS records and load-balancer algorithms](#dns-record-types-what-each-one-answers)
   - [Cloud network design questions](#cloud-network-design-questions)
 - **Cryptography and transport security**
@@ -65,6 +66,31 @@ sequenceDiagram
 3. The client opens a transport connection to the selected address. TCP success proves only that the network path and listening endpoint permit a connection.
 4. TLS negotiates cryptographic parameters and proves server identity using a certificate chain and client trust store. Certificate expiry, hostname mismatch, or an incomplete chain is a certificate result, not a network-route failure.
 5. HTTP routing then uses host, path, method, authentication, and gateway policy. A successful handshake can still be followed by 401, 403, 404, 429, 503, or application timeout.
+
+## Traceroute and TTL
+
+`traceroute` sends probes with a TTL/hop limit that starts at 1 and increases on each round. Each router decrements it; a router that receives a probe with the value exhausted may return ICMP Time Exceeded, which identifies that hop and its probe round-trip time. Probes continue until the destination responds or the configured limit is reached.
+
+An asterisk means no reply arrived before the timeout, not necessarily a broken hop. Firewalls may filter or rate-limit responses, and ECMP/load balancing can make probes follow different paths. UDP, ICMP, and TCP probe modes can produce different results; use the mode and port closest to the application path, and remember that traceroute does not test the application's full request or return path.
+
+```mermaid
+sequenceDiagram
+    participant C as Client
+    participant R1 as Router 1
+    participant R2 as Router 2
+    participant D as Destination
+    C->>R1: Probe with TTL 1
+    R1-->>C: ICMP Time Exceeded
+    C->>R1: Probe with TTL 2
+    R1->>R2: TTL decremented to 1
+    R2-->>C: ICMP Time Exceeded
+    C->>R1: Probe with TTL 3
+    R1->>R2: TTL decremented
+    R2->>D: TTL reaches destination
+    D-->>C: Destination response
+```
+
+Reference: [RFC 792: ICMP](https://www.rfc-editor.org/rfc/rfc792) and [`traceroute` manual](https://man7.org/linux/man-pages/man8/traceroute.8.html).
 
 ## TLS 1.2 vs TLS 1.3: complete handshake walkthrough
 

@@ -29,6 +29,23 @@ sequenceDiagram
 
 **Prefill** processes the input prompt and builds attention state; **decode** generates output tokens iteratively. Tail latency depends on input length, output length, queueing, batch composition, model size, and hardware. Stream first-token latency and total completion time separately.
 
+## Context windows, token budgets, and conversation state
+
+A context window is the model/API's bounded working context for one request or turn. It is not persistent memory. The token budget can include policy instructions, conversation history, retrieved documents, tool results, and generated output; the exact accounting is provider/model-specific.
+
+```mermaid
+flowchart LR
+    POLICY[System and developer instructions] --> BUDGET[Request token budget]
+    HISTORY[Recent conversation] --> BUDGET
+    RETRIEVAL[Authorized relevant passages] --> BUDGET
+    TOOLS[Validated tool results] --> BUDGET
+    BUDGET --> MODEL[Model context window]
+    MODEL --> OUTPUT[Reserved output tokens]
+    MEMORY[(Durable application state)] -. retrieve only relevant facts .-> BUDGET
+```
+
+Budget output and safety instructions first, then include only useful recent history, retrieved context, and tool results. Summarize older turns with source/provenance checks or retrieve durable state from an authorized store; do not assume the model remembers prior requests. Blind truncation can remove constraints or evidence. Longer prompts can increase prefill latency and KV-cache use, reducing concurrency, so measure end-task quality alongside tokens and serving cost. See [the LLM topic question bank](../../../read.html?path=question-library/topics/ai/llm-inference/README.md) for the context-window definition and scenario.
+
 ## Serving controls that matter
 
 - **Token and context budgets:** cap input/output tokens and reserve context for system instructions, retrieved passages, and tool results. A request exceeding context should be rejected, summarized, or routed deliberately.
@@ -56,7 +73,11 @@ Clarify whether the workload is generation, classification, extraction, code, or
 
    The context window is the model's bounded working input/output context for a request or turn. Instructions, history, retrieved passages, tool results, and output consume its token budget according to the model/API contract; it is not automatically persistent memory. A larger window can increase prefill work and KV-cache memory, reducing concurrency and raising latency/cost. Retrieve or summarize only useful context and measure end-task quality, not context length by itself.
 
-4. **A model change reduces serving cost but slightly lowers benchmark quality. Would you ship it?**
+4. **A long-running assistant starts dropping important constraints. How do you manage its context window?**
+
+   Count all request components, preserve policy instructions and output reserve, and compact or summarize old turns only with provenance checks. Retrieve relevant durable state from an authorized store instead of treating the context as memory. Compare answer quality, token cost, prefill latency, and cache pressure; never solve the problem by blindly truncating safety-critical instructions.
+
+5. **A model change reduces serving cost but slightly lowers benchmark quality. Would you ship it?**
 
    Define acceptable quality by task and cohort, test production-shaped examples, safety/refusal behavior, latency, and failure cases. Canary with business and quality guardrails, preserve the old model for rollback, and ship only if measured unit cost improves without violating the product's quality floor.
 

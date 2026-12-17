@@ -39,4 +39,60 @@ Istio `PERMISSIVE` peer authentication accepts both mTLS and plaintext connectio
 
 Do not treat `PERMISSIVE` as proof that all connections are encrypted. For cross-mesh or external traffic, define the appropriate gateway and trust boundary rather than weakening the in-mesh policy.
 
+## Istio and Anthos / Google Cloud Service Mesh
+
+Istio is the open-source project and API ecosystem. Anthos Service Mesh was Google's Istio-based offering; the current Google Cloud documentation uses **Cloud Service Mesh** and includes migration/continuing-customer guidance for Anthos Service Mesh. It is the same service-mesh problem space, but not every control-plane mode or feature is identical. Compare who operates upgrades, supported APIs, data-plane mode, telemetry integration, and version compatibility.
+
+### Service discovery
+
+Kubernetes Service DNS provides stable names and virtual addresses; EndpointSlices track backend endpoints. Istio watches service and endpoint state and distributes endpoint/routing configuration to Envoy with xDS. Envoy can then load-balance to current healthy endpoints. The mesh complements Kubernetes DNS and readiness; it does not make DNS, network policy, or endpoint health irrelevant.
+
+```mermaid
+flowchart LR
+    CLIENT[Application request to service DNS name] --> DNS[Kubernetes DNS / Service]
+    DNS --> SIDECAR[Source Envoy]
+    CONTROL[Istio or managed mesh control plane] -->|xDS: clusters and endpoints| SIDECAR
+    CONTROL -->|xDS: listener/route/endpoint config| DEST[Destination Envoy]
+    SIDECAR --> DEST
+    DEST --> POD[Ready destination Pod]
+    API[Kubernetes Service and EndpointSlice] --> CONTROL
+```
+
+### Circuit breaking and outlier detection
+
+Istio configures Envoy connection-pool limits, pending-request limits, and outlier detection with a `DestinationRule`. Connection limits reject or queue excess work at the proxy; outlier detection temporarily ejects repeatedly failing endpoints. These are local proxy controls, not one globally shared circuit. Size limits from backend capacity, monitor rejection/ejection signals, and avoid retry policies that multiply overload.
+
+```yaml
+trafficPolicy:
+  connectionPool:
+    tcp:
+      maxConnections: 100
+    http:
+      http1MaxPendingRequests: 50
+      maxRequestsPerConnection: 10
+  outlierDetection:
+    consecutive5xxErrors: 5
+    interval: 10s
+    baseEjectionTime: 30s
+    maxEjectionPercent: 50
+```
+
+### Traffic mirroring (shadowing)
+
+Mirroring copies a configured portion of requests to a candidate while the primary response remains authoritative. It is useful for compatibility or performance comparisons, but can duplicate writes, expose production payloads, and add backend load. Disable or isolate candidate side effects, restrict sensitive data, begin at a low percentage, and compare the candidate's telemetry separately.
+
+```yaml
+http:
+  - route:
+      - destination:
+          host: reviews.default.svc.cluster.local
+          subset: stable
+    mirror:
+      host: reviews-shadow.default.svc.cluster.local
+    mirrorPercentage:
+      value: 5.0
+```
+
+Use the API supported by the installed Istio/Cloud Service Mesh version and ensure the shadow destination is reachable and has sufficient capacity.
+
 Reference: [Istio and Envoy bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md), [source mesh diagram](../../resources/source-materials/visuals/istio-service-mesh-p08.jpg).

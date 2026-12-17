@@ -90,6 +90,12 @@ VPC Flow Logs can be enabled at VPC, subnet, or network-interface scope to obser
 
 An EC2 Elastic Network Interface (ENI) is a virtual network card attached to an instance in one Availability Zone, carrying addresses and security-group associations. An interface VPC endpoint uses endpoint ENIs in selected subnets to provide private connectivity to a supported service through AWS PrivateLink. A gateway endpoint, commonly used for S3 or DynamoDB, is instead attached through route tables. Check private DNS, endpoint policy, security groups, service policy, and route selection.
 
+### AWS IAM policies and Organizations guardrails
+
+An inline IAM policy is embedded in one identity and has a one-to-one relationship with that user, group, or role. Customer-managed policies are standalone and reusable; AWS-managed policies are maintained by AWS. Use managed policies for shared permission sets and governance, and inline policies only when the permissions intentionally belong to one identity.
+
+An Organizations Service Control Policy (SCP) sets a maximum-permissions guardrail for principals in member accounts; it does not grant permissions. An action must still be allowed by the applicable identity/resource policies and not denied by organization guardrails. SCPs do not affect principals in the management account. Test inherited policy effects in a member account before attaching a restrictive SCP broadly.
+
 <a id="gcp"></a>
 ## 3. Google Cloud: the interview map
 
@@ -130,6 +136,20 @@ A Google Cloud VPC network is global; its subnets are regional. Routes and VPC f
 5. **Cloud VPN or Cloud Interconnect?** Compare encrypted tunnel over the internet versus dedicated connectivity, throughput/latency needs, BGP, redundant attachments, cost, and failover.
 6. **Global load balancer: what does “global” not guarantee?** It does not remove backend health, regional capacity, DNS/client caching, session, data consistency, quota, or failover testing requirements.
 
+### Private Service Connect (PSC)
+
+PSC provides service-oriented private connectivity between a consumer VPC and Google-managed or published producer services, without peering the two entire VPCs. Consumers use PSC endpoints for Layer 4 access or PSC backends when load-balancer features are required; producers publish services through service attachments. PSC interfaces support service-to-consumer connection initiation in supported designs. PSC also provides private endpoints for Google APIs.
+
+```mermaid
+flowchart LR
+    CONSUMER[Consumer workload] --> ENDPOINT[Internal PSC endpoint or backend]
+    ENDPOINT --> PRODUCER[Google-managed service or producer service attachment]
+    PRODUCER --> SERVICE[Managed service / published application]
+    PRODUCER -. producer-initiated flow where supported .-> INTERFACE[PSC interface into consumer VPC]
+```
+
+Choose the PSC feature by traffic direction and required load-balancer behavior. Plan endpoint address allocation, DNS, producer acceptance, service IAM/policy, and regional/global-access requirements. PSC is not general VPC peering or transitive routing; private reachability still needs service authorization and a valid return path.
+
 ### Google Cloud service fundamentals
 
 | Service | Core interview distinction |
@@ -157,6 +177,10 @@ flowchart LR
 ```
 
 This is short-lived federation, not anonymous access. Lock down issuer, audience, subject/repository claims, mapping, and conditions; audit the resulting principal and test denied access as well as the intended operation. Avoid service-account key files.
+
+### Organization Policy guardrails
+
+Google Cloud Organization Policy applies constraints through the organization, folder, and project hierarchy, such as allowed locations or restricted sharing domains. IAM answers who can take an action; Organization Policy constrains how resources may be configured. A constraint does not grant IAM access. Review inheritance and overrides, test policies on a lower-level project, and define a controlled exception process.
 
 <a id="provider-comparison"></a>
 ## 4. AWS vs GCP (Google Cloud) vs Azure: compare the network model
@@ -433,9 +457,12 @@ Provider-specific Terraform resources differ, but a safe workflow is consistent:
 
 - AWS: [VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), [subnet route tables](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html), and [VPC planning](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-getting-started.html).
 - AWS: [VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html), [Elastic Network Interfaces](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html), and [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html).
+- AWS governance: [managed and inline policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html) and [Service Control Policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).
 - Google Cloud: [VPC overview](https://docs.cloud.google.com/vpc/docs/vpc), [routes](https://docs.cloud.google.com/vpc/docs/routes), and [network connectivity options](https://docs.cloud.google.com/docs/networking/connect).
 - Google Cloud: [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) and [federation with other providers](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-providers).
+- Google Cloud: [Private Service Connect](https://cloud.google.com/vpc/docs/private-service-connect) and [Organization Policy](https://cloud.google.com/resource-manager/docs/organization-policy/overview).
 - Azure: [route tables](https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table), [NAT Gateway](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-resource), and [Google Cloud to Azure service comparison](https://learn.microsoft.com/en-us/azure/architecture/gcp-professional/services).
 - Terraform: [expressions](https://developer.hashicorp.com/terraform/language/expressions), [strings and templates](https://developer.hashicorp.com/terraform/language/expressions/strings), [`templatefile`](https://developer.hashicorp.com/terraform/language/functions/templatefile), [dynamic blocks](https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks), [state security](https://developer.hashicorp.com/terraform/language/state/sensitive-data), and [state locking](https://developer.hashicorp.com/terraform/language/state/locking).
+- Terraform diagnostics: [debugging and `TF_LOG`](https://developer.hashicorp.com/terraform/internals/debugging).
 - VPN design: [AWS Site-to-Site VPN routing](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html), [Google Cloud VPN overview](https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview), [Azure VPN Gateway connection types](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways), and [Azure point-to-site protocols](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about).
 - TLS protocol detail: [TLS 1.2 RFC 5246](https://www.rfc-editor.org/rfc/rfc5246) and [TLS 1.3 RFC 8446](https://www.rfc-editor.org/rfc/rfc8446).

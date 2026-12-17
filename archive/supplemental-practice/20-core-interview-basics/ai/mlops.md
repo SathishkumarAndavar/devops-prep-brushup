@@ -8,6 +8,14 @@ Preserve the model artifact and digest, source code and dependency environment, 
 
 **Reference:** [Google Cloud: MLOps continuous delivery and automation pipelines](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning).
 
+## Q425. A new model improves offline F1 but increases production timeouts and missing features. How do you release or roll it back?
+
+**Answer**
+
+Do not promote on offline F1 alone. Compare feature schemas and freshness between training and serving, validate the artifact and runtime dependencies, and canary or shadow the candidate on representative traffic with explicit quality and latency/error guardrails. Track model outcomes separately from service SLOs. If the candidate breaches either guardrail, stop promotion and restore the previous immutable model/configuration; investigate the feature pipeline and reproduce the discrepancy before retraining or trying again.
+
+**Reference:** [Google Cloud MLOps architecture](https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning).
+
 ## Q421. What are the main stages in an MLOps lifecycle?
 
 **Answer**

@@ -39,3 +39,19 @@ Choose from access frequency, retrieval latency, availability/resilience, locati
 An Elastic Network Interface (ENI) is a virtual network card attached to an EC2 instance in one Availability Zone; it carries subnet addresses, security groups, and other network attributes. An interface VPC endpoint is a PrivateLink connection to a supported service that creates endpoint network interfaces in selected subnets. It is not a general-purpose route or an instance NIC. By contrast, gateway endpoints for S3 and DynamoDB use route-table entries rather than endpoint ENIs. Check endpoint DNS, security groups, endpoint policy, service policy, and routes.
 
 **Reference:** [Elastic network interfaces](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html) and [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html).
+
+## Q387. When would you use an AWS IAM inline policy instead of a managed policy?
+
+**Answer**
+
+An inline policy has a strict one-to-one relationship with one IAM user, group, or role and is deleted with that identity. Use it when the permissions are intentionally unique to that identity and should not be reused independently. Customer-managed policies are standalone, reusable, centrally versionable policies; AWS-managed policies are maintained by AWS and may change. Prefer managed policies for shared patterns and governance, review permissions for least privilege, and account for policy size and IAM quotas.
+
+**Reference:** [AWS managed and inline policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html).
+
+## Q388. What does an AWS Organizations Service Control Policy (SCP) do?
+
+**Answer**
+
+An SCP sets the maximum permissions available to IAM users and roles in member accounts and can create organization-wide guardrails, such as denying use of unapproved Regions. It does not grant permissions: an identity or resource-based policy must still allow the action, and applicable organization guardrails must not deny it. SCPs do not affect principals in the management account. Test policy inheritance and effective permissions in a non-production account before broad attachment.
+
+**Reference:** [AWS Service Control Policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html).

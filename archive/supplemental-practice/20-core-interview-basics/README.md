@@ -48,7 +48,7 @@ This supplemental set adds one foundational question for each curated topic/subt
 - [Resume stories](leadership/resume-stories.md)
 - [Interview answer frameworks](interview/answer-frameworks.md)
 
-The [Google Cloud file](cloud/gcp.md) also fills service gaps with questions on Spanner, Apigee, Cloud DNS, Pub/Sub, Cloud Run, BigQuery, workload identity pools, and Cloud Storage classes. Focused follow-ups Q363–Q383 add practical Dockerfile, Terraform, AWS networking/storage, Kubernetes lifecycle/security, testing, certificates, shell, GitHub Actions, and Helm examples. The [Helm architecture and release operations guide](../../../guides/platform/helm-operations.md) expands on hooks, flow control, and post-renderers.
+The [Google Cloud file](cloud/gcp.md) also fills service gaps with questions on Spanner, Apigee, Cloud DNS, Pub/Sub, Cloud Run, BigQuery, workload identity pools, Cloud Storage classes, and Private Service Connect. Focused follow-ups Q363–Q396 add practical Dockerfile, Terraform logging, AWS networking/storage/policy, Kubernetes lifecycle/storage/security, traceroute, SQL, certificates, shell, GitHub Actions, and Istio/Cloud Service Mesh examples. AI scenario questions Q424–Q431 cover model evaluation, MLOps release safety, inference latency, RAG freshness, vector search regression, context-window management, and guardrails across the six AI subtopics. The [Helm architecture and release operations guide](../../../guides/platform/helm-operations.md) expands on hooks, flow control, and post-renderers.
 
 ## Selected public references
 

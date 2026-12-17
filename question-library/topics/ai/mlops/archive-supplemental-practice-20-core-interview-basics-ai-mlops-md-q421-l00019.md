@@ -5,8 +5,8 @@ Q421. What are the main stages in an MLOps lifecycle?
 
 **Topic:** AI → MLOps  
 **Source set:** Core interview basics · MLOps  
-**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-mlops-md-q421-l00011`  
-**Original source:** [Open the original source set (question starts at line 11)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/mlops.md)  
+**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-mlops-md-q421-l00019`  
+**Original source:** [Open the original source set (question starts at line 19)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/mlops.md)  
 **Study guide:** [Open the related guide](../../../../read.html?path=guides/ai/02-mlops/README.md)
 
 ---

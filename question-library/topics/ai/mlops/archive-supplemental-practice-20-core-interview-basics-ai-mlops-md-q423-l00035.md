@@ -5,8 +5,8 @@ Q423. What is the difference between data drift and model-quality degradation?
 
 **Topic:** AI → MLOps  
 **Source set:** Core interview basics · MLOps  
-**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-mlops-md-q423-l00027`  
-**Original source:** [Open the original source set (question starts at line 27)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/mlops.md)  
+**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-mlops-md-q423-l00035`  
+**Original source:** [Open the original source set (question starts at line 35)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/mlops.md)  
 **Study guide:** [Open the related guide](../../../../read.html?path=guides/ai/02-mlops/README.md)
 
 ---

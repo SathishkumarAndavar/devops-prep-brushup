@@ -26,6 +26,11 @@ flowchart LR
 
 The historical [AI/LLM/AIOps question bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains together because it preserves the supplied source. Use these guides to study each discipline separately, then use the source bank for broad recall.
 
+## Two cross-cutting interview essentials
+
+- **Context window:** a bounded per-request token budget, not persistent memory. Account for instructions, history, retrieval, tool results, and output; summarize or retrieve older state deliberately. Study the [LLM context-window guide](03-llm-inference/README.md#context-windows-token-budgets-and-conversation-state) and [LLM topic question bank](../../read.html?path=question-library/topics/ai/llm-inference/README.md).
+- **Guardrails:** enforce access, tool permissions, schema validation, human approval, and audit in deterministic application layers. Prompts and model refusals are not authorization controls. Study [agent safety and AIOps](06-agents-aiops/README.md) and the [agents topic question bank](../../read.html?path=question-library/topics/ai/agents-aiops/README.md).
+
 ## Interview traversal
 
 ```mermaid

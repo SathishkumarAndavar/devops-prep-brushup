@@ -6,7 +6,7 @@ Depth matters most in the core topics. Treat each specialist domain as its own r
 
 | Domain | Focus | Study guide | Related source bank |
 |---|---|---|---|
-| Service mesh | Istio/Envoy ownership, identity, traffic policy, retries, and telemetry | [Focused guide](specializations/service-mesh.md) | [Istio/Envoy batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md) |
+| Service mesh (Istio / Anthos Service Mesh) | Istio/Envoy ownership, discovery, identity, circuit breaking, mirroring, and telemetry; compare Google's current Cloud Service Mesh model | [Focused guide](specializations/service-mesh.md) | [Istio/Envoy batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md) |
 | Cassandra | Partitioning, replication, consistency, repair, and hot partitions | [Focused guide](specializations/cassandra.md) | [Cassandra batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md) |
 | Java/Kotlin/JVM | Heap/native memory, GC, thread pools, and container limits | [Focused guide](specializations/jvm-operations.md) | [JVM batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md) |
 | Ansible | Configuration management, collections, variable flow, and idempotency | [Focused guide](specializations/ansible.md) | [Ansible batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md) |

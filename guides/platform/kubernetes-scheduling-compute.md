@@ -359,6 +359,20 @@ See the Kubernetes documentation for [Pod disruptions and PDBs](https://kubernet
 4. Check GKE ComputeClass fallback/priority, quota, machine family and disk compatibility; or AWS NodePool/node-group instance types, labels, zones, capacity type, subnet/quota.
 5. Remove accidental hard constraints, widen compatible instance families/zones, or request the correct class. Do not remove a real hardware/security requirement just to make the Pod run.
 
+## PersistentVolume reclaim policy: retain or delete
+
+The reclaim policy is configured on the `PersistentVolume`; for dynamically provisioned volumes, the `StorageClass` supplies the policy used when the PV is created. It is not a PVC field.
+
+| Policy | What happens after the PVC is released | Operational use |
+|---|---|---|
+| `Retain` | PV and backing storage remain for manual recovery/cleanup; the PV is typically `Released` and is not automatically reusable | Preserve data pending review or controlled recovery |
+| `Delete` | Provisioner deletes the PV and supported backing storage | Disposable data when deletion is intended and tested |
+| `Recycle` | Deprecated legacy behavior | Do not use for new workloads |
+
+Before deleting a PVC, inspect the bound PV and its reclaim policy. `Retain` is not a backup, and `Delete` may remove the backing disk. Test restoration and reuse separately.
+
+Reference: [PersistentVolume reclaiming](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#reclaiming) and [StorageClasses](https://kubernetes.io/docs/concepts/storage/storage-classes/).
+
 ## Interview questions
 
 1. **Why is a Pod still Pending in Autopilot during a stockout?** A hard Pod requirement with no matching capacity remains unsatisfied. Check `FailedScheduling` and `FailedScaleUp` events, ComputeClass priority status, `whenUnsatisfiable`, quota, subnet IP space, zone, accelerator and storage compatibility. General-purpose platform capacity can resize flexibly, but it does not guarantee capacity for every constrained request.
