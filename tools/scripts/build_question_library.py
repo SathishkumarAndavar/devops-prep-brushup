@@ -219,10 +219,10 @@ def classify(question: Question) -> tuple[str, str]:
     if "17-ai-llm-aiops" in source:
         return classify_ai(text)
     security_terms = ("security", "rbac", "iam", "secret", "encrypt", "vulnerability", "supply chain", "pod security")
-    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod ", "pods ", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "cni", "helm", "etcd", "coredns")
-    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system", "iptables", "ipvs", "packet loss", "reverse proxy", "forward proxy", "cdn", "ssl", "certificate authority", "csr", "open ports")
+    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "replicaset", "cronjob", "endpointslice", "readiness probe", "liveness probe", "startup probe", "cni", "helm", "etcd", "coredns", "cri", "csi", "hpa", "vpa", "karpenter", "reconciliation loop")
+    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system", "iptables", "ipvs", "packet loss", "reverse proxy", "forward proxy", "cdn", "ssl", "sni", "alpn", "certificate", "certificate authority", "certificate pinning", "certificate chain", "certificate revocation", "cipher suite", "private key", "public key", "csr", "http/1.1", "http/2", "http/3", "websocket", "grpc", "open ports", "cannot access your application", "end-to-end troubleshooting")
     obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "slos", "slis", "error budget")
-    data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid", "raft", "paxos", "consensus algorithm")
+    data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid", "raft", "paxos", "consensus algorithm", "storage area network")
 
     if "18-cassandra" in source or "cassandra" in text:
         return "data", "cassandra"
@@ -258,7 +258,7 @@ def classify(question: Question) -> tuple[str, str]:
         return "platform", "cloud-storage"
 
     k8s_source = any(marker in source for marker in ("07-containers-kubernetes", "08-kubernetes", "09-kubernetes"))
-    if strong_match(text, k8s_terms) or (k8s_source and "deployment" in text):
+    if strong_match(text, k8s_terms) or (k8s_source and "deployment" in text) or ("02-original-question" in source and "deployment" in text):
         if strong_match(text, security_terms):
             return "kubernetes", "security"
         if strong_match(text, ("network", "cni", "coredns", "ingress", "service", "dns", "networkpolicy")):
@@ -272,7 +272,7 @@ def classify(question: Question) -> tuple[str, str]:
     if strong_match(text, security_terms):
         return "security", "identity-secrets"
 
-    if strong_match(text, ("docker", "dockerfile", "containerd", "container runtime", "oci image", "container image", "image layer", "cgroups", "namespaces")):
+    if strong_match(text, ("docker", "dockerfile", "container", "containerd", "container runtime", "oci image", "oci", "image layer", "runc", "overlayfs", "cmd vs entrypoint", "cgroups", "namespaces")):
         return "devops", "containers"
     if strong_match(text, ("bash", "shell script", "shell scripting", "awk", "sed", "command-line scripting")):
         return "devops", "shell-scripting"
