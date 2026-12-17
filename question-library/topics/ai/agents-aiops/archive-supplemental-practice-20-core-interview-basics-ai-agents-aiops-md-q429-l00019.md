@@ -5,8 +5,8 @@ Q429. An AIOps agent recommends restarting a production database during an incid
 
 **Topic:** AI → Agents and AIOps  
 **Source set:** Core interview basics · Agents and AIOps  
-**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-agents-aiops-md-q429-l00011`  
-**Original source:** [Open the original source set (question starts at line 11)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md)  
+**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-agents-aiops-md-q429-l00019`  
+**Original source:** [Open the original source set (question starts at line 19)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md)  
 **Study guide:** [Open the related guide](../../../../read.html?path=guides/ai/06-agents-aiops/README.md)
 
 ---

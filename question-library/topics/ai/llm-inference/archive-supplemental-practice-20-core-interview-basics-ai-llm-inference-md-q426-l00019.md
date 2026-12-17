@@ -5,8 +5,8 @@ Q426. An LLM service's p95 latency and queue age rise during a traffic burst. Wh
 
 **Topic:** AI → LLM systems and inference  
 **Source set:** Core interview basics · LLM systems and inference  
-**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-llm-inference-md-q426-l00011`  
-**Original source:** [Open the original source set (question starts at line 11)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md)  
+**Record ID:** `archive-supplemental-practice-20-core-interview-basics-ai-llm-inference-md-q426-l00019`  
+**Original source:** [Open the original source set (question starts at line 19)](../../../../read.html?path=archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md)  
 **Study guide:** [Open the related guide](../../../../read.html?path=guides/ai/03-llm-inference/README.md)
 
 ---

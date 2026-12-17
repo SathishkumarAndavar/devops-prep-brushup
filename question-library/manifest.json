@@ -1,7 +1,7 @@
 {
   "generated_by": "tools/scripts/build_question_library.py",
-  "record_count": 1841,
-  "symlink_count": 1841,
+  "record_count": 1843,
+  "symlink_count": 1843,
   "topic_catalog": [
     {
       "id": "devops",
@@ -155,7 +155,7 @@
     {
       "id": "ai",
       "label": "AI",
-      "count": 82,
+      "count": 84,
       "subtopics": [
         {
           "id": "foundations",
@@ -172,7 +172,7 @@
         {
           "id": "llm-inference",
           "label": "LLM systems and inference",
-          "count": 20,
+          "count": 21,
           "guide": "guides/ai/03-llm-inference/README.md"
         },
         {
@@ -190,7 +190,7 @@
         {
           "id": "agents-aiops",
           "label": "Agents and AIOps",
-          "count": 18,
+          "count": 19,
           "guide": "guides/ai/06-agents-aiops/README.md"
         }
       ]
@@ -373,10 +373,10 @@
     "ai": {
       "foundations": 20,
       "mlops": 5,
-      "llm-inference": 20,
+      "llm-inference": 21,
       "rag": 11,
       "vector-databases": 8,
-      "agents-aiops": 18
+      "agents-aiops": 19
     },
     "observability": {
       "prometheus": 22,
@@ -436,9 +436,9 @@
     "archive/supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md": 14,
     "archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md": 14,
     "archive/supplemental-practice/18-ansible-automation/01-collections-task-flow-handlers-q201-q215.md": 15,
-    "archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md": 3,
     "archive/supplemental-practice/20-core-interview-basics/ai/foundations.md": 2,
-    "archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md": 3,
     "archive/supplemental-practice/20-core-interview-basics/ai/mlops.md": 5,
     "archive/supplemental-practice/20-core-interview-basics/ai/rag.md": 2,
     "archive/supplemental-practice/20-core-interview-basics/ai/vector-databases.md": 2,
