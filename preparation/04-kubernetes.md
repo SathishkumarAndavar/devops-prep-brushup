@@ -245,6 +245,83 @@ Probe configuration is part of application reliability:
 | Mass endpoint loss | MaxUnavailable, draining, and external rate limits | Existing connections drain; traffic remains served |
 | Cluster/node outage | Multi-zone placement and spare capacity | Replicas remain distributed and customer SLIs recover |
 
+## Kubernetes deployment strategies: rollout, traffic, and rollback
+
+Start by separating the **controller's Pod replacement strategy** from the **release traffic strategy**. A Kubernetes Deployment natively supports `RollingUpdate` (the default) and `Recreate`. Canary and blue/green describe release patterns; they need separate Deployments plus controlled Service/Ingress/service-mesh traffic, or a progressive-delivery controller such as Argo Rollouts.
+
+| Strategy | How it works | Use it when | Main trade-off / guardrail |
+|---|---|---|---|
+| **Rolling update** | Gradually scales the new ReplicaSet up and the old ReplicaSet down. Configure `maxSurge` and `maxUnavailable`. | Normal stateless changes where old and new versions can serve together | Requires temporary capacity and backward-compatible API/data changes; readiness must mean the Pod can really serve |
+| **Recreate** | Terminates old Deployment Pods before creating the new revision during an upgrade | The versions cannot run together, such as an exclusive singleton or incompatible local resource | Causes downtime; it is not a zero-downtime option |
+| **Blue/green** | Runs a complete new environment beside the current one, validates it, then switches the stable Service/route | Fast cutover and rapid traffic rollback are important, and duplicated capacity is affordable | Usually close to double capacity; database changes and background side effects still need compatibility and fencing |
+| **Canary** | Sends a small, measured share of production traffic to the new version, then increases exposure in steps | Risky changes benefit from real traffic and automatic SLI checks | Needs traffic splitting and trustworthy metrics; define abort thresholds and keep the canary representative |
+| **Ring / wave rollout** | Promotes through internal, low-risk, regional, tenant, or cluster cohorts | Many clusters, regions, or customer groups need staged exposure | Slower and more operationally involved; cohort ordering must reflect blast radius and dependency topology |
+| **A/B experiment** | Routes eligible users to variants to compare a product/business outcome | Testing user behavior or conversion differences | It is an experiment design, not a substitute for health gates; randomization, sample size, privacy, and rollback still matter |
+| **Shadow / traffic mirroring** | Copies requests to a candidate without using its response for the live request | Compatibility or load testing with production-shaped requests | Candidate side effects must be disabled or isolated; protect sensitive payloads and account for doubled backend load |
+
+### Rolling update: configure the capacity envelope
+
+```yaml
+spec:
+  replicas: 3
+  minReadySeconds: 10
+  progressDeadlineSeconds: 600
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+```
+
+With three replicas, this asks Kubernetes to keep all three available while allowing one surge Pod above the desired count. That requires node, quota, IP, and downstream headroom for the extra Pod. `minReadySeconds` prevents a newly Ready Pod from immediately counting as available; `progressDeadlineSeconds` surfaces a stalled rollout but does not automatically roll it back. A PDB governs voluntary eviction through the Eviction API; it does not replace the Deployment's `maxUnavailable` rollout setting.
+
+Do not choose `maxUnavailable: 0` mechanically. It can stall if surge capacity is impossible, a quota is exhausted, or new Pods cannot become Ready. For small replica counts, inspect percentage rounding and set values deliberately. The application must support old/new version overlap and expand/contract database migrations; rollback is only safe while the previous version can still read and write the changed data format.
+
+### Progressive-release decision flow
+
+```mermaid
+flowchart TD
+    START[Define customer risk, SLOs, rollback target, and data compatibility] --> OVERLAP{Can old and new versions run together?}
+    OVERLAP -->|No| RECREATE[Recreate or controlled maintenance window]
+    OVERLAP -->|Yes| SMALL{Need small real-traffic exposure?}
+    SMALL -->|No| ROLL[Rolling update with capacity and readiness guardrails]
+    SMALL -->|Yes| TRAFFIC{Need instant environment switch?}
+    TRAFFIC -->|Yes| BG[Blue/green: validate full new environment, then switch route]
+    TRAFFIC -->|No| CANARY[Canary: small cohort, measure, expand in steps]
+    ROLL --> GATE{SLIs and business checks pass?}
+    BG --> GATE
+    CANARY --> GATE
+    GATE -->|Yes| PROMOTE[Promote and observe through the risk window]
+    GATE -->|No| ABORT[Pause or shift traffic back; preserve evidence]
+    PROMOTE --> VERIFY[Verify customer outcome, data correctness, and capacity]
+```
+
+For canary or blue/green, monitor error rate, latency percentiles, saturation, dependency health, and a business signal such as successful checkout. Compare candidate and baseline over a representative window; define minimum sample size, abort thresholds, who/what can pause the rollout, and a fallback when automated analysis is unavailable. A Pod being `Ready` proves only its configured readiness condition, not that the release is safe.
+
+### Interview questions: choose and operate a rollout
+
+1. **A Deployment has three replicas and a new version fails readiness. How do `maxSurge` and `maxUnavailable` affect availability and progress?**
+
+   Explain the upper bound on extra Pods and lower bound on available Pods. Check quota, scheduler capacity, readiness, and `ProgressDeadlineExceeded`; preserve healthy old Pods and pause/rollback based on impact. A progress deadline reports a stalled rollout; it is not an automatic rollback.
+
+2. **When would you choose Recreate instead of a rolling update?**
+
+   Only when old and new versions cannot safely coexist, and the planned downtime is acceptable. Explain how to reduce or schedule the outage, how readiness is verified after replacement, and whether a database or singleton resource truly requires exclusive version ownership.
+
+3. **Design a canary for a checkout API. What signals promote or abort it?**
+
+   Route a small representative cohort to the candidate, compare it with the baseline, and promote in measured steps only when latency, errors, saturation, payment correctness, and checkout success remain within explicit guardrails. Set sample/time windows, owner, pause/abort action, and safe rollback; isolate migrations and side effects.
+
+4. **Blue/green gives you a fast route switch. Does that guarantee a fast, safe rollback?**
+
+   No. Confirm the old environment remains healthy and compatible with current database writes, queues, caches, sessions, and external side effects. Keep the old version fenced from duplicate processing, test the route switch, and define what data changes make rollback unsafe.
+
+5. **Can a PDB guarantee zero unavailable Pods during a Deployment rollout?**
+
+   No. A PDB constrains voluntary evictions through the Eviction API; the Deployment controller uses its own rolling-update parameters. Design both disruption and rollout behavior, plus spare capacity, probes, topology spread, and dependency headroom.
+
+References: [Deployment update strategies and surge/unavailable settings](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) and [Kubernetes workload management](https://kubernetes.io/docs/concepts/workloads/management/).
+
 ## PDB vs. PriorityClass: disruption budget is not scheduling priority
 
 | Control | What it controls | Example | Does not provide |

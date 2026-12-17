@@ -90,6 +90,7 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         return "preparation/08-data-dr.md", "mysql-vs-postgresql-interviewer-comparison"
     choices = [
         (("interviewer-led live troubleshooting",), "preparation/12-labs-and-runbooks.md", "common-drill-path"),
+        (("canary deployment", "canary release", "blue-green deployment", "blue-green release", "rolling update", "deployment rollout strategy", "progressive deployment"), "preparation/04-kubernetes.md", "kubernetes-deployment-strategies-rollout-traffic-and-rollback"),
         (("statefulset", "daemonset", "cronjob", "job", "init container", "native sidecar", "sidecar", "readiness probe", "liveness probe", "startup probe", "oomkilled", "oom killed"), "preparation/04-kubernetes.md", "workload-controllers-init-containers-sidecars-probes-and-oomkilled"),
         (("password", "salt", "argon2", "bcrypt", "pbkdf2"), "preparation/05-networking-security.md", "password-storage-salts-and-slow-password-hashes"),
         (("symmetric", "asymmetric", "cipher suite"), "preparation/05-networking-security.md", "symmetric-vs-asymmetric-encryption-concise-answer"),
