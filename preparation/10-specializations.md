@@ -29,13 +29,13 @@ sequenceDiagram
     CP-->>EA: Route, policy, and workload certificate
     CP-->>EB: Route, policy, and workload certificate
     A->>EA: Local outbound request + deadline
-    EA->>EA: Select route; apply bounded timeout/retry policy
+    EA->>EA: Select route, apply bounded timeout/retry policy
     EA->>EB: mTLS request with workload identity
     EB->>EB: Validate identity and authorization policy
     EB->>B: Forward accepted request
     B-->>EB: Response
     EB-->>EA: Response + telemetry
-    EA-->>A: Response; record latency and outcome
+    EA-->>A: Response, record latency and outcome
 ```
 
 The control plane distributes configuration and certificates; Envoy proxies carry the request data path. Retries at both the application and mesh layers multiply load, so assign one retry owner, propagate an end-to-end deadline, and retry only operations that are safe to repeat.
@@ -104,7 +104,7 @@ flowchart LR
     PREFLIGHT --> CHECKMODE[Check mode / diff where supported]
     CHECKMODE --> CANARY[Apply to one host or small serial batch]
     CANARY --> VERIFY{Health and intended state verified?}
-    VERIFY -->|No| STOP[Stop batch; capture diff and recover host]
+    VERIFY -->|No| STOP[Stop batch, capture diff and recover host]
     VERIFY -->|Yes| NEXT[Continue serial rollout]
     NEXT --> DRIFT[Recheck idempotence and configuration drift]
     DRIFT --> DONE[Record completion and remaining exceptions]
@@ -211,9 +211,9 @@ Idempotency means repeatedly applying the same automation to an already-correct 
 flowchart LR
     PLAY[Run playbook] --> CHECK[Module reads current state]
     CHECK --> MATCH{Already in desired state?}
-    MATCH -->|Yes| NOOP[changed=false; no handler]
+    MATCH -->|Yes| NOOP[changed=false, no handler]
     MATCH -->|No| APPLY[Apply minimal correction]
-    APPLY --> CHANGED[changed=true; notify handler if required]
+    APPLY --> CHANGED[changed=true, notify handler if required]
     CHANGED --> VERIFY[Verify service / config health]
     NOOP --> RERUN[Run same playbook again]
     VERIFY --> RERUN

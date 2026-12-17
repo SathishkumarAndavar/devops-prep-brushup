@@ -76,7 +76,7 @@ sequenceDiagram
         R->>D: Persist synchronously
         D-->>R: Durable write acknowledged
         R-->>A: Return success
-        Note over A,D: Semantics depend on the cache product; not a cross-store atomic transaction
+        Note over A,D: Semantics depend on the cache product, not a cross-store atomic transaction
     else Write-behind: asynchronous persistence
         A->>Q: Enqueue mutation through write-behind service
         Q-->>A: Acknowledge durable acceptance per contract
@@ -84,12 +84,12 @@ sequenceDiagram
         Q->>D: Persist later, retrying idempotently
         D-->>Q: Commit acknowledged
         Q->>R: Invalidate or publish committed version
-        Note over A,D: DB is temporarily stale; cache and queue still need reconciliation
+        Note over A,D: DB is temporarily stale, cache and queue still need reconciliation
     else Event-driven invalidation / refresh
         A->>D: Commit business update
         D-->>C: Committed change via log or outbox
         C->>R: DEL key or apply versioned update
-        Note over C,R: Eventual consistency; duplicates, lag, and ordering must be handled
+        Note over C,R: Eventual consistency, duplicates, lag, and ordering must be handled
     end
 ```
 
@@ -113,7 +113,7 @@ flowchart TD
     W -- No --> A[Durable write-behind with explicit loss window]
     C --> E{Multiple writers or independent DB changes?}
     E -- Yes --> CDC[Add CDC/outbox invalidation or refresh]
-    E -- No --> TTL[TTL as repair backstop; measure stale-read window]
+    E -- No --> TTL[TTL as repair backstop, measure stale-read window]
 ```
 
 #### Important correctness details

@@ -6,7 +6,7 @@ These exercises use read-only inspection commands. Run Kubernetes commands only 
 
 ```mermaid
 flowchart TD
-    SYMPTOM[State the user-visible symptom and scope] --> TIME[Set the time window; compare healthy and failing cases]
+    SYMPTOM[State the user-visible symptom and scope] --> TIME[Set the time window, compare healthy and failing cases]
     TIME --> CHANGE[Check deploy, config, certificate, quota, and provider events]
     CHANGE --> LAYER{Choose the nearest failing layer}
     LAYER -->|Host/process| HOST[CPU, memory, disk, sockets, process logs]

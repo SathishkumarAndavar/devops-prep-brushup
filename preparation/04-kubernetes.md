@@ -117,13 +117,13 @@ sequenceDiagram
     participant S as Native sidecar
     participant A as Application container
     participant E as EndpointSlice / Service
-    K->>I: Run in order; require successful completion
+    K->>I: Run in order, require successful completion
     K->>S: Start init container with restartPolicy: Always
     S-->>K: startupProbe succeeds (if configured)
     K->>A: Start application containers
     K->>A: startupProbe gates readiness/liveness
     K->>A: readinessProbe checks traffic eligibility
-    K-->>E: Ready=true adds endpoint; failure removes endpoint
+    K-->>E: Ready=true adds endpoint, failure removes endpoint
     K->>A: livenessProbe detects unrecoverable local failure
     K->>A: Restart only the failing container after threshold
 ```
@@ -292,7 +292,7 @@ flowchart TD
     BG --> GATE
     CANARY --> GATE
     GATE -->|Yes| PROMOTE[Promote and observe through the risk window]
-    GATE -->|No| ABORT[Pause or shift traffic back; preserve evidence]
+    GATE -->|No| ABORT[Pause or shift traffic back, preserve evidence]
     PROMOTE --> VERIFY[Verify customer outcome, data correctness, and capacity]
 ```
 
@@ -334,13 +334,13 @@ References: [Deployment update strategies and surge/unavailable settings](https:
 ```mermaid
 flowchart LR
     DRAIN[Node drain requests eviction] --> PDB{PDB allows disruption?}
-    PDB -- No --> WAIT[Drain waits; restore healthy replicas or capacity]
+    PDB -- No --> WAIT[Drain waits, restore healthy replicas or capacity]
     PDB -- Yes --> EVICT[Evict Pod through API]
     EVICT --> SCHED[Replacement Pod enters scheduler queue]
     SCHED --> PRIO[PriorityClass orders Pod]
     PRIO --> FIT{Matching node capacity?}
     FIT -- Yes --> READY[Replacement becomes Ready]
-    FIT -- No --> PENDING[Pod stays Pending; provision feasible capacity]
+    FIT -- No --> PENDING[Pod stays Pending, provision feasible capacity]
 ```
 
 ```yaml

@@ -83,9 +83,9 @@ sequenceDiagram
 
     opt Dependency timeout or overload
         D--xA: Timeout / connection failure
-        A->>A: Stop retries at deadline; classify error
+        A->>A: Stop retries at deadline, classify error
         A-->>G: Controlled error or fallback
-        G-->>C: Bounded response; do not amplify retries
+        G-->>C: Bounded response, do not amplify retries
         A-)T: Record dependency error and latency
     end
 ```
@@ -119,10 +119,10 @@ flowchart TD
     APPCHECK --> HYPOTHESIS
     DEPCHECK --> HYPOTHESIS
     PATH --> HYPOTHESIS
-    HYPOTHESIS --> ACTION[Choose smallest safe mitigation; record expected effect]
+    HYPOTHESIS --> ACTION[Choose smallest safe mitigation, record expected effect]
     ACTION --> VERIFY{Did user-facing signals recover?}
     VERIFY -- No --> SIGNALS
-    VERIFY -- Yes --> STABLE[Watch through a representative period; avoid premature closure]
+    VERIFY -- Yes --> STABLE[Watch through a representative period, avoid premature closure]
     STABLE --> CLOSE[Communicate resolution, timeline, and follow-up owners]
     CLOSE --> LEARN[Review causes and improve prevention, detection, and recovery]
 ```

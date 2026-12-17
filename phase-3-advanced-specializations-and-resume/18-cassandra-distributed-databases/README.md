@@ -23,7 +23,7 @@ flowchart LR
     SST --> MERGE[Compaction and tombstone cleanup]
     APP --> READ[Read by partition key]
     READ --> REPLICAS[Read required replicas]
-    REPLICAS --> RECON[Reconcile versions; repair divergence]
+    REPLICAS --> RECON[Reconcile versions, repair divergence]
     RECON --> APP
 ```
 

@@ -196,7 +196,7 @@ flowchart LR
     ROUTER --> PRIVATE[Private workload subnets]
     PRIVATE --> POLICY[Firewall, security group, and identity policy]
     POLICY --> APP[Authorized application]
-    DIRECT[Dedicated private circuit] -->|Separate underlay; optional VPN encryption| ROUTER
+    DIRECT[Dedicated private circuit] -->|Separate underlay, optional VPN encryption| ROUTER
     HEALTH[DPD, tunnel metrics, BGP state, packet loss, MTU] -. validate and fail over .-> GW
 ```
 

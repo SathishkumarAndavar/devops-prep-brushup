@@ -11,11 +11,11 @@ Choose the data model from the access pattern and correctness contract. “NoSQL
 ```mermaid
 flowchart TD
     NEED[Start with queries, invariants, and consistency] --> TX{Need joins, constraints, or multi-row ACID transactions?}
-    TX -->|Yes| SQL[Relational SQL store<br/>Normalize core facts; add indexes and replicas]
+    TX -->|Yes| SQL[Relational SQL store<br/>Normalize core facts, add indexes and replicas]
     TX -->|No| ACCESS{What is the dominant access pattern?}
     ACCESS -->|Known key lookup| KV[Key-value<br/>Cache, session, or durable key state]
     ACCESS -->|Fetch or update an aggregate| DOC[Document store<br/>Flexible records with targeted indexes]
-    ACCESS -->|High-volume partitioned writes| WIDE[Wide-column store<br/>Partition by query; control hot keys]
+    ACCESS -->|High-volume partitioned writes| WIDE[Wide-column store<br/>Partition by query, control hot keys]
     ACCESS -->|Traverse relationships| GRAPH[Graph store<br/>Model edges and traversal paths]
     ACCESS -->|Large analytical scans| OLAP[Columnar warehouse<br/>Separate analytical workload]
     SQL --> CHECK[Validate p99 latency, write rate, growth, recovery, and cost]
@@ -24,7 +24,7 @@ flowchart TD
     WIDE --> CHECK
     GRAPH --> CHECK
     OLAP --> CHECK
-    CHECK --> OWNER[Name the source of truth; define replicas, cache, and rebuild paths]
+    CHECK --> OWNER[Name the source of truth, define replicas, cache, and rebuild paths]
 ```
 
 **How to narrate it:** choose from query shape and correctness first, then validate with measured load and failure tests. “NoSQL scales better” is not a sufficient design answer: relational systems also scale out through replicas/partitioning, and each NoSQL family has different data and consistency trade-offs. A cache or search index is usually derived state; state how it is rebuilt from the authoritative store.

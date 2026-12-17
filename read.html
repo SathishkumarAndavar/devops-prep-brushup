@@ -82,9 +82,27 @@
       routeMarkdownLinks(content);
       if (window.mermaid) {
         mermaid.initialize({ startOnLoad: false, theme: matchMedia("(prefers-color-scheme: light)").matches ? "default" : "dark", securityLevel: "strict" });
-        await mermaid.run({ querySelector: ".mermaid" });
+        let diagramErrors = 0;
+        for (const diagram of content.querySelectorAll(".mermaid")) {
+          const source = diagram.textContent;
+          try {
+            await mermaid.run({ nodes: [diagram] });
+          } catch {
+            diagramErrors += 1;
+            const details = document.createElement("details");
+            const summary = document.createElement("summary");
+            const code = document.createElement("pre");
+            summary.textContent = "Diagram could not render · show source";
+            code.textContent = source;
+            details.append(summary, code);
+            diagram.replaceWith(details);
+          }
+        }
+        if (diagramErrors) status.textContent = `${path} · ${diagramErrors} diagram source${diagramErrors === 1 ? "" : "s"} could not render`;
+        else status.textContent = path;
+      } else {
+        status.textContent = `${path} · diagram renderer did not load`;
       }
-      status.textContent = path;
       status.className = "";
       if (requestedAnchor) {
         const target = document.getElementById(requestedAnchor) || [...content.querySelectorAll("h1,h2,h3,h4,h5,h6")].find((heading) => slug(heading.textContent) === requestedAnchor);

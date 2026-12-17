@@ -187,13 +187,13 @@ flowchart TD
     REQ[Incoming connection or request] --> LAYER{What can the balancer inspect?}
     LAYER -->|IP, port, connection state| L4[Layer 4: connection algorithm]
     LAYER -->|HTTP host/path/header/cookie| L7[Layer 7: request routing and algorithm]
-    L4 --> HEALTH[Remove unhealthy targets; respect draining]
+    L4 --> HEALTH[Remove unhealthy targets, respect draining]
     L7 --> HEALTH
     HEALTH --> ALG{Traffic pattern and target capacity?}
     ALG -->|Similar short work| RR[Round robin]
     ALG -->|Unequal capacity| WRR[Weighted algorithm]
     ALG -->|Long or variable connections| LC[Least connections / outstanding requests]
-    ALG -->|Affinity required| HASH[Consistent hash; plan for hot keys]
+    ALG -->|Affinity required| HASH[Consistent hash, plan for hot keys]
     RR --> METRIC[Validate latency, errors, active work, and distribution]
     WRR --> METRIC
     LC --> METRIC
