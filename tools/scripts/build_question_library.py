@@ -199,14 +199,30 @@ def strong_match(text: str, terms: tuple[str, ...]) -> bool:
     )
 
 
+def classify_ai(text: str) -> tuple[str, str]:
+    if strong_match(text, ("vector database", "vector db", "vector similarity", "ann index", "nearest neighbor", "embedding")):
+        return "ai", "vector-databases"
+    if strong_match(text, ("retrieval-augmented", "retrieval augmented", "rag", "chunking", "reranking")):
+        return "ai", "rag"
+    if strong_match(text, ("agent", "tool calling", "aiops", "ai-driven operations", "incident assistant", "remediation approval", "incident root cause analysis", "ai-powered troubleshooting", "automated incident remediation", "correlate logs", "mcp")):
+        return "ai", "agents-aiops"
+    if strong_match(text, ("mlops", "model registry", "training pipeline", "model drift", "model lifecycle", "pretraining", "fine-tuning", "model training", "model deployment", "model evaluation")):
+        return "ai", "mlops"
+    if strong_match(text, ("llm", "transformer", "token", "kv cache", "quantization", "gpu inference", "model serving")):
+        return "ai", "llm-inference"
+    return "ai", "foundations"
+
+
 def classify(question: Question) -> tuple[str, str]:
     text = f"{question.text} {question.section}".lower()
     source = question.source.lower()
+    if "17-ai-llm-aiops" in source:
+        return classify_ai(text)
     security_terms = ("security", "rbac", "iam", "secret", "encrypt", "vulnerability", "supply chain", "pod security")
-    k8s_terms = ("kubernetes", "k8s", "kube", "pod ", "pods ", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "cni", "helm", "etcd")
-    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system")
-    obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "error budget")
-    data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid")
+    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod ", "pods ", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "cni", "helm", "etcd", "coredns")
+    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system", "iptables", "ipvs", "packet loss", "reverse proxy", "forward proxy", "cdn", "ssl", "certificate authority", "csr", "open ports")
+    obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "slos", "slis", "error budget")
+    data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid", "raft", "paxos", "consensus algorithm")
 
     if "18-cassandra" in source or "cassandra" in text:
         return "data", "cassandra"
@@ -225,20 +241,9 @@ def classify(question: Question) -> tuple[str, str]:
     if strong_match(text, ("github actions", "gitlab ci", "git commit", "git rebase", "git merge", "git branch", "version control", "git repository", "git ")):
         return "cicd", "git-build"
 
-    ai_source = "17-ai-llm-aiops" in source
-    ai_terms = ("aiops", "machine learning", "deep learning", "llm", "rag", "vector database", "embedding", "agent", "model registry", "inference")
-    if ai_source or strong_match(text, ai_terms):
-        if strong_match(text, ("vector database", "vector db", "vector similarity", "ann index", "nearest neighbor", "embedding")):
-            return "ai", "vector-databases"
-        if strong_match(text, ("retrieval-augmented", "retrieval augmented", "rag", "chunking", "reranking")):
-            return "ai", "rag"
-        if strong_match(text, ("agent", "tool calling", "aiops", "incident assistant", "remediation approval", "incident root cause analysis", "ai-powered troubleshooting", "automated incident remediation", "correlate logs", "mcp")):
-            return "ai", "agents-aiops"
-        if strong_match(text, ("mlops", "model registry", "training pipeline", "model drift", "model lifecycle", "pretraining", "fine-tuning", "model training", "model deployment", "model evaluation")):
-            return "ai", "mlops"
-        if strong_match(text, ("llm", "transformer", "token", "kv cache", "quantization", "gpu inference", "model serving")):
-            return "ai", "llm-inference"
-        return "ai", "foundations"
+    ai_terms = ("aiops", "ai-driven operations", "machine learning", "deep learning", "llm", "rag", "vector database", "embedding", "agent", "model registry", "inference")
+    if strong_match(text, ai_terms):
+        return classify_ai(text)
 
     if strong_match(text, ("jenkins", "groovy", "ci/cd", "cicd", "gitops", "continuous delivery", "deployment pipeline", "release engineering")):
         return ("cicd", "jenkins-groovy") if strong_match(text, ("jenkins", "groovy")) else ("cicd", "gitops-release")
@@ -288,13 +293,13 @@ def classify(question: Question) -> tuple[str, str]:
             return "data", "disaster-recovery"
         return "data", "databases"
 
-    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call", "environment variable", "iowait", "disk utilisation", "disk utilization", "disk full", "disk latency", "df and du", "file system mount", "nfs", "lvm", "raid", "ulimit", "d-state", "core dump", "cpu affinity", "numa", "resource limit", "deleted files")):
+    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "cpu", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call", "environment variable", "iowait", "load average", "disk utilisation", "disk utilization", "disk usage", "disk full", "disk latency", "df and du", "file system mount", "nfs", "lvm", "raid", "ulimit", "d-state", "core dump", "cpu affinity", "numa", "resource limit", "deleted files", "memory usage")):
         return "devops", "linux"
     if strong_match(text, network_terms):
         if strong_match(text, ("aws", "gcp", "google cloud", "azure", "vpc", "vnet", "terraform")):
             return "cloud", "networking"
         return "devops", "networking"
-    if strong_match(text, ("capacity", "autoscal", "overload", "throughput", "saturation", "performance engineering", "traffic spike", "traffic surge", "10x traffic", "peak load", "load spike", "horizontal vs vertical scaling", "cpu throttling", "resource exhaustion", "noisy neighbor", "noisy neighbour")):
+    if strong_match(text, ("capacity", "autoscal", "overload", "throughput", "saturation", "performance engineering", "traffic spike", "traffic surge", "10x traffic", "peak load", "load spike", "horizontal vs vertical scaling", "cpu throttling", "resource exhaustion", "noisy neighbor", "noisy neighbour", "noisy-neighbour", "peak requests", "requests per second", "concurrent users", "reliability and cloud cost", "reliability vs cost")):
         return "leadership", "capacity"
     if strong_match(text, ("highly available", "scalable distributed system", "system design", "architecture design", "multi-region application", "design a distributed", "distributed system", "circuit breaker", "bulkhead pattern", "exponential backoff", "idempotency", "rate limiting", "architectural bottleneck")):
         return "devops", "system-design"
