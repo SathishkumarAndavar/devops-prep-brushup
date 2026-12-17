@@ -191,15 +191,20 @@ def source_title(source: str) -> str:
 
 
 def strong_match(text: str, terms: tuple[str, ...]) -> bool:
-    return any(term in text for term in terms)
+    return any(
+        re.search(rf"\b{re.escape(term)}\b", text) is not None
+        if term.isalnum() and len(term) <= 4
+        else term in text
+        for term in terms
+    )
 
 
 def classify(question: Question) -> tuple[str, str]:
     text = f"{question.text} {question.section}".lower()
     source = question.source.lower()
     security_terms = ("security", "rbac", "iam", "secret", "encrypt", "vulnerability", "supply chain", "pod security")
-    k8s_terms = ("kubernetes", "k8s", "pod ", "pods ", "kubelet", "kubectl", "statefulset", "daemonset", "cni", "helm")
-    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking")
+    k8s_terms = ("kubernetes", "k8s", "kube", "pod ", "pods ", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "cni", "helm", "etcd")
+    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system")
     obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "error budget")
     data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid")
 
@@ -283,17 +288,17 @@ def classify(question: Question) -> tuple[str, str]:
             return "data", "disaster-recovery"
         return "data", "databases"
 
-    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call")):
+    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call", "environment variable", "iowait", "disk utilisation", "disk utilization", "disk full", "disk latency", "df and du", "file system mount", "nfs", "lvm", "raid", "ulimit", "d-state", "core dump", "cpu affinity", "numa", "resource limit", "deleted files")):
         return "devops", "linux"
     if strong_match(text, network_terms):
         if strong_match(text, ("aws", "gcp", "google cloud", "azure", "vpc", "vnet", "terraform")):
             return "cloud", "networking"
         return "devops", "networking"
-    if strong_match(text, ("capacity", "autoscal", "overload", "throughput", "saturation", "performance engineering", "traffic spike", "traffic surge", "10x traffic", "peak load", "load spike")):
+    if strong_match(text, ("capacity", "autoscal", "overload", "throughput", "saturation", "performance engineering", "traffic spike", "traffic surge", "10x traffic", "peak load", "load spike", "horizontal vs vertical scaling", "cpu throttling", "resource exhaustion", "noisy neighbor", "noisy neighbour")):
         return "leadership", "capacity"
-    if strong_match(text, ("highly available", "scalable distributed system", "system design", "architecture design", "multi-region application", "design a distributed")):
+    if strong_match(text, ("highly available", "scalable distributed system", "system design", "architecture design", "multi-region application", "design a distributed", "distributed system", "circuit breaker", "bulkhead pattern", "exponential backoff", "idempotency", "rate limiting", "architectural bottleneck")):
         return "devops", "system-design"
-    if strong_match(text, ("incident", "postmortem", "leadership", "principal engineer", "stakeholder", "resume", "career story", "cascading failure", "reliability over feature")):
+    if strong_match(text, ("incident", "postmortem", "leadership", "principal engineer", "stakeholder", "resume", "career story", "cascading failure", "reliability over feature", "technical roadmap", "sre team", "introduce a new technology", "production issues", "position your experience", "revision checklist")):
         return ("leadership", "resume-stories") if strong_match(text, ("resume", "project story", "achievement")) else ("leadership", "incident-leadership")
     if "22-capacity" in source:
         return "leadership", "capacity"
