@@ -14,7 +14,7 @@ OUTPUT = ROOT / "search-index.json"
 GITHUB = "https://github.com/SathishkumarAndavar/devops-prep-brushup/blob/main/"
 MAX_CHARS = 4200
 OVERLAP = 450
-QUESTION_LINE = re.compile(r"^\s{0,10}(\d{1,3})[.)]\s+(.+?)\s*$")
+QUESTION_LINE = re.compile(r"^\s{0,10}(?:#{1,6}\s*)?(?:Q(?:uestion)?\s*)?(\d{1,3})[.):]\s+(.+?)\s*$", re.IGNORECASE)
 SECTION_QUESTION_LINE = re.compile(r"^\s{0,10}Questions\s+(\d{1,3})[–—-][^.]*\.\s+(.+?)\s*$", re.IGNORECASE)
 QUESTION_STARTERS = (
     "what ", "why ", "how ", "when ", "where ", "which ", "who ", "whom ",
@@ -23,6 +23,12 @@ QUESTION_STARTERS = (
     "tell me ", "a ", "an ", "your ", "assume ", "given ", "consider ",
     "suppose ", "you have ", "you are ", "a service ", "a system ", "write ",
 )
+ARCHIVE_ROOTS = {
+    "phase-1-foundations-and-core-batches",
+    "phase-2-cloud-platform-sre-and-architecture",
+    "phase-3-advanced-specializations-and-resume",
+    "supplemental-practice",
+}
 
 
 def heading_slug(value: str) -> str:
@@ -191,11 +197,12 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
         match = match or section_match
         question = plain_text(match.group(2)).strip()
         lower = question.lower()
+        explicit_question = bool(re.match(r"^\s{0,10}(?:#{1,6}\s*)?q(?:uestion)?\s*\d", line, re.IGNORECASE))
         if relative.endswith("04-expanded-500-question-bank/README.md") and lower.startswith(("definition:", "internals:", "implementation:", "failure:", "trade-off:")):
             continue
-        if not line[:len(line) - len(line.lstrip())] and "?" not in question:
+        if not line[:len(line) - len(line.lstrip())] and "?" not in question and not explicit_question:
             continue
-        if "?" not in question and not lower.startswith(QUESTION_STARTERS):
+        if "?" not in question and not lower.startswith(QUESTION_STARTERS) and not explicit_question:
             continue
         candidates.append((index, int(match.group(1)), question))
         if relative.endswith("04-expanded-500-question-bank/README.md") and int(match.group(1)) == 500:
@@ -281,40 +288,53 @@ def document_entries(path: Path) -> list[dict[str, str]]:
         sections = [("Document", "", lines, 1)]
 
     entries: list[dict[str, object]] = []
+    is_canonical_question = relative.startswith("question-library/topics/")
     for section, anchor, section_lines, first_line in sections:
         content = plain_text("\n".join(section_lines))
         chunks = split_text(content)
-        for index, chunk in enumerate(chunks, start=1):
-            suffix = f" · part {index}" if len(chunks) > 1 else ""
-            url = quote(relative, safe="/-._~")
-            if anchor:
-                url += "#" + quote(anchor, safe="-_~")
-            url = quote(relative, safe="/-._~")
-            if anchor:
-                url += "#" + quote(anchor, safe="-_~")
-            entries.append({
-                "kind": "section",
-                "title": page_title,
-                "section": f"{section}{suffix}",
-                "path": relative,
-                "url": url,
-                "guide_url": (GITHUB + url if relative.startswith("preparation/") else GITHUB + quote(relevant_guide(relative, section, "")[0], safe="/-._~") + "#" + quote(relevant_guide(relative, section, "")[1], safe="-_~")),
-                "source_url": GITHUB + quote(relative, safe="/-._~") + ("#" + quote(anchor, safe="-_~") if anchor else ""),
-                "content": chunk,
-            })
+        if not is_canonical_question:
+            for index, chunk in enumerate(chunks, start=1):
+                suffix = f" · part {index}" if len(chunks) > 1 else ""
+                url = quote(relative, safe="/-._~")
+                if anchor:
+                    url += "#" + quote(anchor, safe="-_~")
+                entries.append({
+                    "kind": "section",
+                    "title": page_title,
+                    "section": f"{section}{suffix}",
+                    "path": relative,
+                    "url": url,
+                    "guide_url": (GITHUB + url if relative.startswith("preparation/") else GITHUB + quote(relevant_guide(relative, section, "")[0], safe="/-._~") + "#" + quote(relevant_guide(relative, section, "")[1], safe="-_~")),
+                    "source_url": GITHUB + quote(relative, safe="/-._~") + ("#" + quote(anchor, safe="-_~") if anchor else ""),
+                    "content": chunk,
+                })
         if not relative.startswith("source-archive/"):
             entries.extend(question_entries(path, page_title, section, section_lines, first_line))
     return entries
 
 
+def should_index(path: Path) -> bool:
+    relative = path.relative_to(ROOT).as_posix()
+    parts = relative.split("/")
+    if len(parts) > 2 and parts[0] in ARCHIVE_ROOTS:
+        return False
+    if parts[0] == "source-archive" and len(parts) > 1:
+        return False
+    if parts[:2] == ["question-library", "by-source"]:
+        return False
+    return True
+
+
 def main() -> None:
     entries = []
+    markdown_files = []
     for path in sorted(ROOT.rglob("*.md")):
-        if ".git" in path.parts:
+        if ".git" in path.parts or not should_index(path):
             continue
+        markdown_files.append(path)
         entries.extend(document_entries(path))
     OUTPUT.write_text(json.dumps(entries, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
-    print(f"Indexed {len(entries)} sections from {len(list(ROOT.rglob('*.md')))} Markdown files into {OUTPUT.name} ({OUTPUT.stat().st_size:,} bytes).")
+    print(f"Indexed {len(entries)} sections from {len(markdown_files)} Markdown files into {OUTPUT.name} ({OUTPUT.stat().st_size:,} bytes).")
 
 
 if __name__ == "__main__":
