@@ -6,26 +6,26 @@ This repository is organized for preparation first and source lookup second. The
 
 For topic-first question practice, start with the [question library](read.html?path=question-library/README.md). It organizes more than 1,700 original-source question records by domain and subtopic; repeated numbering and overlapping source collections are preserved rather than presented as unique questions.
 
-1. Choose a time budget in the [study plan](read.html?path=preparation/01-study-plan.md).
-2. Review the [answer frameworks](read.html?path=preparation/02-answer-frameworks.md).
-3. Work through the [system design guide](read.html?path=preparation/03-system-design.md) and [Kubernetes guide](read.html?path=preparation/04-kubernetes.md).
-4. Use the [Cloud platform and networking dashboard](read.html?path=preparation/14-cloud-platforms-and-networking.md) to compare AWS, Google Cloud, and Azure, then study [DNS, TLS, security, and load balancing](read.html?path=preparation/05-networking-security.md).
-5. Continue with [CI/CD/GitOps](read.html?path=preparation/06-cicd-gitops.md), [observability/SRE](read.html?path=preparation/07-observability-sre.md), and [data/DR](read.html?path=preparation/08-data-dr.md).
-6. Review [capacity and leadership](read.html?path=preparation/09-capacity-leadership.md), [specialist topics](read.html?path=preparation/10-specializations.md), and the [mock interview](read.html?path=preparation/11-mock-interview.md).
-7. Follow the dedicated [AI systems study map](read.html?path=preparation/ai/README.md): AI/ML foundations, MLOps, LLM inference, RAG, vector databases, and agents/AIOps have separate guides and drill routes.
-8. Practice with [hands-on drills and runbooks](read.html?path=preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
-9. Run the [interactive interview drill](read.html?path=practice-tools/README.md) for timed scenario practice and local self-review.
+1. Choose a time budget in the [study plan](read.html?path=guides/01-study-plan.md).
+2. Review the [answer frameworks](read.html?path=guides/02-answer-frameworks.md).
+3. Work through the [system design guide](read.html?path=guides/03-system-design.md) and [Kubernetes guide](read.html?path=guides/04-kubernetes.md).
+4. Use the [Cloud platform and networking dashboard](read.html?path=guides/14-cloud-platforms-and-networking.md) to compare AWS, Google Cloud, and Azure, then study [DNS, TLS, security, and load balancing](read.html?path=guides/05-networking-security.md).
+5. Continue with [CI/CD/GitOps](read.html?path=guides/06-cicd-gitops.md), [observability/SRE](read.html?path=guides/07-observability-sre.md), and [data/DR](read.html?path=guides/08-data-dr.md).
+6. Review [capacity and leadership](read.html?path=guides/09-capacity-leadership.md), [specialist topics](read.html?path=guides/10-specializations.md), and the [mock interview](read.html?path=guides/11-mock-interview.md).
+7. Follow the dedicated [AI systems study map](read.html?path=guides/ai/README.md): AI/ML foundations, MLOps, LLM inference, RAG, vector databases, and agents/AIOps have separate guides and drill routes.
+8. Practice with [hands-on drills and runbooks](read.html?path=guides/12-labs-and-runbooks.md), then use the question banks linked from each guide.
+9. Run the [interactive interview drill](read.html?path=tools/practice/README.md) for timed scenario practice and local self-review.
 
-See the [curriculum map](read.html?path=preparation/README.md) for the full route.
+See the [curriculum map](read.html?path=guides/README.md) for the full route.
 
 ## Open the site with GitHub Pages
 
 This repository now has a static [homepage](index.html) that links to the interactive drill and study guides. To publish it, open **Settings → Pages** on the GitHub repository, select **Deploy from a branch**, choose `main` and `/(root)`, then save. After GitHub finishes its first build, use:
 
 - [Preparation homepage](https://sathishkumarandavar.github.io/devops-prep-brushup/)
-- [Direct interview drill](https://sathishkumarandavar.github.io/devops-prep-brushup/practice-tools/interview-drill.html)
+- [Direct interview drill](https://sathishkumarandavar.github.io/devops-prep-brushup/tools/practice/interview-drill.html)
 
-The site reflects files pushed to `main`; local uncommitted changes will not appear there. The dashboard downloads its roughly 5 MB search index only after you enter a query. Click a question result to open a focused answer page with its matched study-guide section and diagram; the full guide and original source are linked there. Rebuild the index after Markdown changes with [`scripts/build_search_index.py`](read.html?path=scripts/README.md). The drill itself is self-contained and stores scores in the visitor's browser.
+The site reflects files pushed to `main`; local uncommitted changes will not appear there. The dashboard downloads its roughly 5 MB search index only after you enter a query. Click a question result to open a focused answer page with its matched study-guide section and diagram; the full guide and original source are linked there. Rebuild the index after Markdown changes with [`tools/scripts/build_search_index.py`](read.html?path=tools/scripts/README.md). The drill itself is self-contained and stores scores in the visitor's browser.
 
 ```mermaid
 flowchart LR
@@ -41,14 +41,14 @@ flowchart LR
 
 The source-preserving question sets are grouped by their original phases. Their numbering and ordering remain unchanged.
 
-1. [Phase 1 — Foundations and core interview batches](read.html?path=phase-1-foundations-and-core-batches/README.md)
-2. [Phase 2 — Cloud, platform, SRE and architecture](read.html?path=phase-2-cloud-platform-sre-and-architecture/README.md)
-3. [Phase 3 — Advanced specializations and resume-based interview](read.html?path=phase-3-advanced-specializations-and-resume/README.md)
-4. [Supplemental practice sets](read.html?path=supplemental-practice/README.md): capacity/reliability and resume-based Q&A
+1. [Phase 1 — Foundations and core interview batches](read.html?path=archive/historical/phase-1-foundations-and-core-batches/README.md)
+2. [Phase 2 — Cloud, platform, SRE and architecture](read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/README.md)
+3. [Phase 3 — Advanced specializations and resume-based interview](read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/README.md)
+4. [Supplemental practice sets](read.html?path=archive/supplemental-practice/README.md): capacity/reliability and resume-based Q&A
 
 ## Diagrams and page visuals
 
-The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](read.html?path=diagrams/README.md) links the source image library, supplemental system flows, and detailed visuals for every curated preparation topic.
+The supplied [Interview Preparation Plan PDF](resources/source-materials/Interview%20Preparation%20Plan.pdf) is stored with the repository. Topic extracts refer to a different 922-page edition; the supplied PDF has 775 physical pages, so the two page-number schemes remain distinct. The [diagram index](read.html?path=resources/diagrams/README.md) links the source image library, supplemental system flows, and detailed visuals for every curated preparation topic.
 
 ## Source integrity
 
@@ -63,25 +63,25 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 
 | Folder | Purpose |
 |---|---|
-| `preparation/` | Curated study map, study plans, core guides, drills, and mock interview plan |
+| `guides/` | Curated study map, study plans, core guides, drills, and mock interview plan |
 | `question-library/` | Generated topic/subtopic question files, source-order symlink aliases, and indexes |
-| `preparation/ai/` | Separate AI/ML, MLOps, LLM serving, RAG, vector database, and agents/AIOps learning paths |
-| `preparation/platform/` | Focused guides for Kubernetes scheduling/compute, cloud object storage, and cache consistency |
-| `preparation/specializations/` | Separate service mesh, Cassandra, JVM, and Ansible deep dives |
-| `phase-1-foundations-and-core-batches/`, `phase-2-cloud-platform-sre-and-architecture/`, `phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
-| `supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
-| `practice-tools/` | Offline interactive scenario drill and practice instructions |
-| `diagrams/` | Editable supplemental architecture and incident-flow diagrams |
-| `source-materials/` | Supplied PDF and extracted visual references |
-| `source-archive/` | Page-ordered source extracts and audit trail |
+| `guides/ai/` | Separate AI/ML, MLOps, LLM serving, RAG, vector database, and agents/AIOps learning paths |
+| `guides/platform/` | Focused guides for Kubernetes scheduling/compute, cloud object storage, and cache consistency |
+| `guides/specializations/` | Separate service mesh, Cassandra, JVM, and Ansible deep dives |
+| `archive/historical/phase-1-foundations-and-core-batches/`, `archive/historical/phase-2-cloud-platform-sre-and-architecture/`, `archive/historical/phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
+| `archive/supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
+| `tools/practice/` | Offline interactive scenario drill and practice instructions |
+| `resources/diagrams/` | Editable supplemental architecture and incident-flow diagrams |
+| `resources/source-materials/` | Supplied PDF and extracted visual references |
+| `archive/source-records/` | Page-ordered source extracts and audit trail |
 
 ## Repository references
 
-- [Phase map and source coverage](read.html?path=source-archive/README.md)
+- [Phase map and source coverage](read.html?path=archive/source-records/README.md)
 - [Progress tracker](read.html?path=PROGRESS.md)
 - [Source inventory](read.html?path=SOURCE_INVENTORY.md)
-- [Architecture and flow diagrams](read.html?path=diagrams/README.md)
-- [Preparation curriculum](read.html?path=preparation/README.md)
+- [Architecture and flow diagrams](read.html?path=resources/diagrams/README.md)
+- [Preparation curriculum](read.html?path=guides/README.md)
 - [Topic-first question library](read.html?path=question-library/README.md)
 
 ## Disclaimer

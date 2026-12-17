@@ -366,7 +366,7 @@ preemptionPolicy: PreemptLowerPriority
 description: "For approved customer-critical workloads."
 ```
 
-Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparingly and govern who can assign them; neither is an availability guarantee. See the deeper [PDB vs. PriorityClass explanation and eviction flow](../read.html?path=preparation/platform/kubernetes-scheduling-compute.md&anchor=4-pdb-vs-priorityclass-protect-service-during-disruption).
+Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparingly and govern who can assign them; neither is an availability guarantee. See the deeper [PDB vs. PriorityClass explanation and eviction flow](../read.html?path=guides/platform/kubernetes-scheduling-compute.md&anchor=4-pdb-vs-priorityclass-protect-service-during-disruption).
 
 ## Operational details interviewers probe
 
@@ -377,7 +377,7 @@ Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparin
 - **Security:** least-privilege RBAC, workload identity, admission controls, image provenance, restricted Pod settings, and network policies.
 - **Upgrade:** validate API deprecations, control-plane/node skew policy, add-on compatibility, surge capacity, drain behavior, and rollback limits.
 
-Related: [Kubernetes question banks](../read.html?path=phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md), [operations and networking](../read.html?path=phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [security](../read.html?path=phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md), [GKE Autopilot, EKS, and PDB follow-ups](../read.html?path=preparation/13-node-selection-storage-cache.md), [source visual index](../read.html?path=source-materials/visuals/README.md).
+Related: [Kubernetes question banks](../read.html?path=archive/historical/phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md), [operations and networking](../read.html?path=archive/historical/phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md), [security](../read.html?path=archive/historical/phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md), [GKE Autopilot, EKS, and PDB follow-ups](../read.html?path=guides/13-node-selection-storage-cache.md), [source visual index](../read.html?path=resources/source-materials/visuals/README.md).
 
 ## Senior Kubernetes interviewer questions
 

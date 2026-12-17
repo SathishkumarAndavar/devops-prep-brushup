@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 105-160. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [curriculum map](../../read.html?path=preparation/README.md) to select a topic, then answer a small set aloud before reading further. For Q153–Q163, open the detailed [workload controllers, init containers, sidecars, probes, and OOMKilled guide](../../read.html?path=preparation/04-kubernetes.md&anchor=workload-controllers-init-containers-sidecars-probes-and-oomkilled).
+**Study companion:** Use the [curriculum map](../../read.html?path=guides/README.md) to select a topic, then answer a small set aloud before reading further. For Q153–Q163, open the detailed [workload controllers, init containers, sidecars, probes, and OOMKilled guide](../../read.html?path=guides/04-kubernetes.md&anchor=workload-controllers-init-containers-sidecars-probes-and-oomkilled).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
 
@@ -24,7 +24,7 @@ flowchart TD
     RETEST --> PICK
 ```
 
-For a timed mock and self-review rubric, see the [mock interview plan](../../read.html?path=preparation/11-mock-interview.md).
+For a timed mock and self-review rubric, see the [mock interview plan](../../read.html?path=guides/11-mock-interview.md).
 
 
 ## Original PDF page 105

@@ -67,7 +67,7 @@ Track deployment frequency, change lead time, change failure rate, time to resto
 
 Common failures include mutable tags, untrusted build inputs, long-lived credentials, hidden manual changes, stale GitOps reconciliation, incompatible database migrations, and automated rollouts without a meaningful customer-health signal.
 
-Related: [CI/CD and GitOps questions](../read.html?path=phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md), [source CI/CD visual](../source-materials/visuals/cicd-gitops-p03.jpg), [production request and incident flow](../read.html?path=diagrams/production-request-path.md).
+Related: [CI/CD and GitOps questions](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md), [source CI/CD visual](../resources/source-materials/visuals/cicd-gitops-p03.jpg), [production request and incident flow](../read.html?path=resources/diagrams/production-request-path.md).
 
 ## Senior delivery-platform interviewer questions
 

@@ -282,7 +282,7 @@ flowchart LR
 
 Describe identity as a chain of **principal + authentication + authorization + resource scope + audit trail**. A service account name is not enough: explain audience, token lifetime, issuer trust, role binding, namespace scope, network reachability, and revoke/rotate behavior.
 
-For a Pod calling cloud APIs, use workload identity instead of a static cloud key in a Secret: GKE Workload Identity Federation for GKE, or EKS Pod Identity/IRSA. See the [cloud storage guide's bucket access flow](../read.html?path=preparation/platform/cloud-object-storage.md&anchor=give-workloads-bucket-access-without-static-keys) for the identity-to-IAM-to-bucket sequence.
+For a Pod calling cloud APIs, use workload identity instead of a static cloud key in a Secret: GKE Workload Identity Federation for GKE, or EKS Pod Identity/IRSA. See the [cloud storage guide's bucket access flow](../read.html?path=guides/platform/cloud-object-storage.md&anchor=give-workloads-bucket-access-without-static-keys) for the identity-to-IAM-to-bucket sequence.
 
 For a security interview, cover both **authentication** and **authorization**:
 
@@ -357,7 +357,7 @@ flowchart TD
 
 Use mitigation first when impact is clear and the action is reversible. Preserve packet/TCP/TLS evidence or trace IDs for the review, but never copy secrets or private payloads into interview notes.
 
-Related: [cloud networking question bank](../read.html?path=phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [DNS/TLS source diagrams](../read.html?path=source-materials/visuals/README.md), [Kubernetes operations](../read.html?path=preparation/04-kubernetes.md), [database types and sizing formulas](../read.html?path=preparation/08-data-dr.md&anchor=database-types-use-cases-and-first-order-sizing-formulas).
+Related: [cloud networking question bank](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [DNS/TLS source diagrams](../read.html?path=resources/source-materials/visuals/README.md), [Kubernetes operations](../read.html?path=guides/04-kubernetes.md), [database types and sizing formulas](../read.html?path=guides/08-data-dr.md&anchor=database-types-use-cases-and-first-order-sizing-formulas).
 
 ## Senior networking and security interviewer questions
 

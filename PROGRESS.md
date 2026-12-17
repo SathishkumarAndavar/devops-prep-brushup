@@ -1,7 +1,7 @@
 # Preparation progress
 
 ## Supplied source edition and visual update
-- [x] Stored the supplied 775-page `Interview Preparation Plan.pdf` under `source-materials/`.
+- [x] Stored the supplied 775-page `Interview Preparation Plan.pdf` under `resources/source-materials/`.
 - [x] Extracted and indexed 20 source diagrams by physical page in the supplied edition.
 - [x] Added a visual companion section to all 23 topic folders; only directly relevant diagrams are embedded.
 - [x] Documented that this supplied PDF is a separate edition from the historical 922-page inventory below.
@@ -24,11 +24,11 @@
 
 | Content | Repository path | Provenance |
 |---|---|---|
-| Capacity engineering Q161–Q170 | supplemental-practice/16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md | Reconstructed supplemental |
-| Autoscaling and overload Q171–Q180 | supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md | Reconstructed supplemental |
-| Multi-region and Principal leadership Q181–Q200 | supplemental-practice/16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md | Reconstructed supplemental |
-| Rakuten resume-based Q1–Q14 | supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md | Reconstructed from resume and prior interview scope |
-| Rakuten resume-based Q15–Q28 | supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md | Reconstructed from resume and prior interview scope |
+| Capacity engineering Q161–Q170 | archive/supplemental-practice/16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md | Reconstructed supplemental |
+| Autoscaling and overload Q171–Q180 | archive/supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md | Reconstructed supplemental |
+| Multi-region and Principal leadership Q181–Q200 | archive/supplemental-practice/16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md | Reconstructed supplemental |
+| Rakuten resume-based Q1–Q14 | archive/supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md | Reconstructed from resume and prior interview scope |
+| Rakuten resume-based Q15–Q28 | archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md | Reconstructed from resume and prior interview scope |
 
 ## Historical source recovery still required
 

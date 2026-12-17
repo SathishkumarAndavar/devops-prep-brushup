@@ -28,4 +28,4 @@ sequenceDiagram
 
 The control plane distributes configuration and certificates; Envoy proxies carry the request data path. Retries at both the application and mesh layers multiply load, so assign one retry owner, propagate an end-to-end deadline, and retry only operations that are safe to repeat.
 
-Reference: [Istio and Envoy bank](../../read.html?path=phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md), [source mesh diagram](../../source-materials/visuals/istio-service-mesh-p08.jpg).
+Reference: [Istio and Envoy bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md), [source mesh diagram](../../resources/source-materials/visuals/istio-service-mesh-p08.jpg).

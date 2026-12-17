@@ -22,4 +22,4 @@ flowchart LR
 
 The container limit covers heap plus native memory, thread stacks, direct buffers, metaspace, and runtime overhead. A bigger heap can reduce collection frequency while making full-heap pauses and container OOM risk worse; tune against allocation rate, live set, pause targets, and the actual memory limit.
 
-Reference: [Java/Kotlin/JVM bank](../../read.html?path=phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md), [Linux/process bank](../../read.html?path=phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md).
+Reference: [Java/Kotlin/JVM bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md), [Linux/process bank](../../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md).

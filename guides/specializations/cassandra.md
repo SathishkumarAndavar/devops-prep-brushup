@@ -28,4 +28,4 @@ flowchart LR
 
 Read and write consistency levels determine how many replicas must respond; replication factor alone does not define the client guarantee. A hot partition remains a key-distribution problem even when average cluster CPU is low. Include replica placement, hinted handoff/repair behavior supported by the chosen version, and what clients observe on timeout.
 
-Reference: [Cassandra bank](../../read.html?path=phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md), [distributed data/DR guide](../../read.html?path=preparation/08-data-dr.md).
+Reference: [Cassandra bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md), [distributed data/DR guide](../../read.html?path=guides/08-data-dr.md).

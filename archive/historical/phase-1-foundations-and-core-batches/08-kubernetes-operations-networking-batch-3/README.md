@@ -2,33 +2,33 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 326-374. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Follow the [Kubernetes operations guide](../../read.html?path=preparation/04-kubernetes.md), the [network path guide](../../read.html?path=preparation/05-networking-security.md), and the [placement/storage/cache follow-ups](../../read.html?path=preparation/13-node-selection-storage-cache.md).
+**Study companion:** Follow the [Kubernetes operations guide](../../read.html?path=guides/04-kubernetes.md), the [network path guide](../../read.html?path=guides/05-networking-security.md), and the [placement/storage/cache follow-ups](../../read.html?path=guides/13-node-selection-storage-cache.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../read.html?path=preparation/13-node-selection-storage-cache.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../read.html?path=guides/13-node-selection-storage-cache.md).
 
 ### DNS and TLS request flow — supplied PDF page 9
 
-![DNS and TLS request flow, extracted from supplied PDF physical page 9](../../source-materials/visuals/dns-tls-request-flow-p09.jpg)
+![DNS and TLS request flow, extracted from supplied PDF physical page 9](../../resources/source-materials/visuals/dns-tls-request-flow-p09.jpg)
 
 **Review:** Follow cache lookup, recursive resolution, TCP establishment, TLS negotiation, and the HTTPS request.
 
 ### Istio service mesh — supplied PDF page 8
 
-![Istio service mesh, extracted from supplied PDF physical page 8](../../source-materials/visuals/istio-service-mesh-p08.jpg)
+![Istio service mesh, extracted from supplied PDF physical page 8](../../resources/source-materials/visuals/istio-service-mesh-p08.jpg)
 
 **Review:** Separate control-plane configuration from data-plane traffic; review certificate rotation, telemetry, and failure behavior.
 
 ### TLS handshake sequence — supplied PDF page 46
 
-![TLS handshake sequence, extracted from supplied PDF physical page 46](../../source-materials/visuals/tls-handshake-sequence-p46.jpg)
+![TLS handshake sequence, extracted from supplied PDF physical page 46](../../resources/source-materials/visuals/tls-handshake-sequence-p46.jpg)
 
 **Review:** Review certificate validation, negotiated keys, trust roots, and when application data can safely flow.
 
 ### Kubernetes networking model — supplied PDF page 42
 
-![Kubernetes networking model, extracted from supplied PDF physical page 42](../../source-materials/visuals/kubernetes-networking-model-p42.jpg)
+![Kubernetes networking model, extracted from supplied PDF physical page 42](../../resources/source-materials/visuals/kubernetes-networking-model-p42.jpg)
 
 **Review:** Trace Pod-to-Pod, Pod-to-Service, external-to-Service, and node-to-node paths. The source graphic reuses some example IP addresses; do not memorize them. Real CNI routes and Service dataplanes vary by implementation.
 

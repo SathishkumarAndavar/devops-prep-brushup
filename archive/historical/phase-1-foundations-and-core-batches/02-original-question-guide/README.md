@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 30-100. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [answer frameworks](../../read.html?path=preparation/02-answer-frameworks.md) to practice concise, evidence-based responses. For workload controllers, init containers, probes, and OOMKilled, use the detailed [Kubernetes workload lifecycle guide](../../read.html?path=preparation/04-kubernetes.md&anchor=workload-controllers-init-containers-sidecars-probes-and-oomkilled).
+**Study companion:** Use the [answer frameworks](../../read.html?path=guides/02-answer-frameworks.md) to practice concise, evidence-based responses. For workload controllers, init containers, probes, and OOMKilled, use the detailed [Kubernetes workload lifecycle guide](../../read.html?path=guides/04-kubernetes.md&anchor=workload-controllers-init-containers-sidecars-probes-and-oomkilled).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
 
@@ -20,7 +20,7 @@ flowchart LR
     F --> T[Name trade-off and evidence]
 ```
 
-Use this as a speaking aid, not as a replacement for the historical source text. For a fuller answer framework, see [answer frameworks](../../read.html?path=preparation/02-answer-frameworks.md).
+Use this as a speaking aid, not as a replacement for the historical source text. For a fuller answer framework, see [answer frameworks](../../read.html?path=guides/02-answer-frameworks.md).
 
 
 ## Original PDF page 30

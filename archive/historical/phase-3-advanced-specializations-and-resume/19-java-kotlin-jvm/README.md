@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 773-802. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [focused JVM guide](../../read.html?path=preparation/specializations/jvm-operations.md) to structure a JVM diagnosis around evidence, limits, and recovery.
+**Study companion:** Use the [focused JVM guide](../../read.html?path=guides/specializations/jvm-operations.md) to structure a JVM diagnosis around evidence, limits, and recovery.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
 
@@ -29,7 +29,7 @@ flowchart TD
     HYP --> VERIFY[Validate with a bounded load or safe change]
 ```
 
-Container memory is larger than Java heap alone. Correlate heap after collection, RSS, native memory, GC pauses, CPU throttling, and pool waits before calling an issue a leak. See the [focused JVM guide](../../read.html?path=preparation/specializations/jvm-operations.md).
+Container memory is larger than Java heap alone. Correlate heap after collection, RSS, native memory, GC pauses, CPU throttling, and pool waits before calling an issue a leak. See the [focused JVM guide](../../read.html?path=guides/specializations/jvm-operations.md).
 
 
 ## Original PDF page 773

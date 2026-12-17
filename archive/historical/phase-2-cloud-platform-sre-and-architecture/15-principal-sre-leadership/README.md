@@ -2,21 +2,21 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 655-704. Original numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [capacity and leadership guide](../../read.html?path=preparation/09-capacity-leadership.md) and [answer frameworks](../../read.html?path=preparation/02-answer-frameworks.md) to connect decisions to measurable outcomes.
+**Study companion:** Use the [capacity and leadership guide](../../read.html?path=guides/09-capacity-leadership.md) and [answer frameworks](../../read.html?path=guides/02-answer-frameworks.md) to connect decisions to measurable outcomes.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### Centralized observability — supplied PDF page 3
 
-![Centralized observability, extracted from supplied PDF physical page 3](../../source-materials/visuals/centralized-observability-p03.jpg)
+![Centralized observability, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/centralized-observability-p03.jpg)
 
 **Review:** Follow metrics, logs, and traces into storage and alerting; check retention, cardinality, access control, and telemetry failure behavior.
 
 ### Multi-region disaster recovery — supplied PDF page 3
 
-![Multi-region disaster recovery, extracted from supplied PDF physical page 3](../../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
+![Multi-region disaster recovery, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
 
 **Review:** Identify write ownership, replication lag, failover authority, split-brain prevention, and tested recovery objectives.
 

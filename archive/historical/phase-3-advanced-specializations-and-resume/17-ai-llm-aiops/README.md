@@ -2,23 +2,23 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 714-744. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** This file preserves the original combined AI/LLM/AIOps source batch. For clearer topic separation, start at the [AI engineering map](../../read.html?path=preparation/ai/README.md), then choose its AI/ML, MLOps, LLM inference, RAG, vector database, or agent/AIOps guide.
+**Study companion:** This file preserves the original combined AI/LLM/AIOps source batch. For clearer topic separation, start at the [AI engineering map](../../read.html?path=guides/ai/README.md), then choose its AI/ML, MLOps, LLM inference, RAG, vector database, or agent/AIOps guide.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
-> For GPU and CPU-family placement, Autopilot `Balanced`/`Scale-Out` ComputeClasses, architecture compatibility, and pending-node diagnosis, see the [Kubernetes scheduling and compute guide](../../read.html?path=preparation/platform/kubernetes-scheduling-compute.md&anchor=2-gke-autopilot-hardware-requests).
+> For GPU and CPU-family placement, Autopilot `Balanced`/`Scale-Out` ComputeClasses, architecture compatibility, and pending-node diagnosis, see the [Kubernetes scheduling and compute guide](../../read.html?path=guides/platform/kubernetes-scheduling-compute.md&anchor=2-gke-autopilot-hardware-requests).
 
 ### LLM inference pipeline — supplied PDF page 15
 
-![LLM inference pipeline, extracted from supplied PDF physical page 15](../../source-materials/visuals/llm-inference-pipeline-p15.jpg)
+![LLM inference pipeline, extracted from supplied PDF physical page 15](../../resources/source-materials/visuals/llm-inference-pipeline-p15.jpg)
 
 **Review:** Follow validation, routing, GPU scheduling, inference, and streamed response; include model and token limits.
 
 ### AI-powered SRE architecture — supplied PDF page 82
 
-![AI-powered SRE architecture, extracted from supplied PDF physical page 82](../../source-materials/visuals/aiops-architecture-p82.jpg)
+![AI-powered SRE architecture, extracted from supplied PDF physical page 82](../../resources/source-materials/visuals/aiops-architecture-p82.jpg)
 
 **Review:** Mark agent/tool permissions, evidence sources, approval gates, and audit trail before any remediation.
 

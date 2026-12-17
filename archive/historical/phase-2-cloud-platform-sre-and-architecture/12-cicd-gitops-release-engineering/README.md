@@ -2,15 +2,15 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 519-565. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [CI/CD and GitOps guide](../../read.html?path=preparation/06-cicd-gitops.md) to rehearse progressive delivery, guardrails, and rollback choices.
+**Study companion:** Use the [CI/CD and GitOps guide](../../read.html?path=guides/06-cicd-gitops.md) to rehearse progressive delivery, guardrails, and rollback choices.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### CI/CD and GitOps — supplied PDF page 3
 
-![CI/CD and GitOps, extracted from supplied PDF physical page 3](../../source-materials/visuals/cicd-gitops-p03.jpg)
+![CI/CD and GitOps, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/cicd-gitops-p03.jpg)
 
 **Review:** Trace commit-to-artifact-to-deployment promotion; verify provenance, approval, rollback, and reconciliation ownership.
 

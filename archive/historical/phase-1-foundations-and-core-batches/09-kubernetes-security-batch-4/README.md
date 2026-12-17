@@ -2,21 +2,21 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 375-428. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [networking and security guide](../../read.html?path=preparation/05-networking-security.md) to turn the source prompts into identity, boundary, and evidence-based answers.
+**Study companion:** Use the [networking and security guide](../../read.html?path=guides/05-networking-security.md) to turn the source prompts into identity, boundary, and evidence-based answers.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### KMS envelope encryption — supplied PDF page 40
 
-![KMS envelope encryption, extracted from supplied PDF physical page 40](../../source-materials/visuals/kms-envelope-encryption-p40.jpg)
+![KMS envelope encryption, extracted from supplied PDF physical page 40](../../resources/source-materials/visuals/kms-envelope-encryption-p40.jpg)
 
 **Review:** Distinguish data keys from key-encryption keys; check authorization, rotation, and recovery of encrypted data.
 
 ### Secret-management architecture — supplied PDF page 82
 
-![Secret-management architecture, extracted from supplied PDF physical page 82](../../source-materials/visuals/secret-management-p82.jpg)
+![Secret-management architecture, extracted from supplied PDF physical page 82](../../resources/source-materials/visuals/secret-management-p82.jpg)
 
 **Review:** Follow secret ownership from external store to workload; verify least privilege, refresh, and revocation.
 

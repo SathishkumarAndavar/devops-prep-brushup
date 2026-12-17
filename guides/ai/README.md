@@ -24,7 +24,7 @@ flowchart LR
 | **Vector databases** | Embedding indexes, ANN recall/latency, metadata filters, tenancy, index rebuilds, and consistency | [Vector database design](05-vector-databases/README.md) |
 | **Agents and AIOps** | Tool calling, state, workflow vs agent, incident assistants, approvals, least privilege, and audit | [Agent architecture and AIOps](06-agents-aiops/README.md) |
 
-The historical [AI/LLM/AIOps question bank](../../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains together because it preserves the supplied source. Use these guides to study each discipline separately, then use the source bank for broad recall.
+The historical [AI/LLM/AIOps question bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains together because it preserves the supplied source. Use these guides to study each discipline separately, then use the source bank for broad recall.
 
 ## Interview traversal
 

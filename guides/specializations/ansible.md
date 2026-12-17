@@ -22,7 +22,7 @@ flowchart LR
 
 Check mode is not a universal prediction of every module's behavior. Keep credentials in a secret manager, limit privilege escalation, and define how disconnected hosts receive trusted packages and how partial rollout is resumed safely.
 
-Reference: [Ansible/private cloud bank](../../read.html?path=phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md).
+Reference: [Ansible/private cloud bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md).
 
 ## Ansible collections, variables, and task-to-task data flow
 

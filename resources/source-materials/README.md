@@ -8,6 +8,6 @@ The existing topic extracts and [source inventory](../read.html?path=SOURCE_INVE
 
 ## Readable visual companions
 
-The diagrams embedded in the PDF are extracted to [visuals](../read.html?path=source-materials/visuals/README.md) so they can be opened without paging through the full document. Topic folders link to diagrams where the subject matches. Images are source illustrations, not verified architecture specifications; use the companion notes to review their assumptions and important design questions.
+The diagrams embedded in the PDF are extracted to [visuals](../read.html?path=resources/source-materials/visuals/README.md) so they can be opened without paging through the full document. Topic folders link to diagrams where the subject matches. Images are source illustrations, not verified architecture specifications; use the companion notes to review their assumptions and important design questions.
 
-For a clean, supplemental set of editable flows, see [production request path, sequence, and incident flow](../read.html?path=diagrams/production-request-path.md).
+For a clean, supplemental set of editable flows, see [production request path, sequence, and incident flow](../read.html?path=resources/diagrams/production-request-path.md).

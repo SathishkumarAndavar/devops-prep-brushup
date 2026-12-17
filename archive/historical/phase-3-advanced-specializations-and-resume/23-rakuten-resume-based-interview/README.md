@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 885-906. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [mock interview plan](../../read.html?path=preparation/11-mock-interview.md) and clearly label reconstructed [resume practice](../../read.html?path=supplemental-practice/17-resume-based-interview/README.md).
+**Study companion:** Use the [mock interview plan](../../read.html?path=guides/11-mock-interview.md) and clearly label reconstructed [resume practice](../../read.html?path=archive/supplemental-practice/17-resume-based-interview/README.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 No directly matched diagram is embedded for this topic in the supplied PDF. Use the visual index to browse adjacent topics; do not treat a general architecture picture as topic-specific evidence.
 
@@ -22,7 +22,7 @@ flowchart LR
     PROOF --> FOLLOWUP[What you learned and what you would change]
 ```
 
-Keep team outcomes separate from your contribution and be prepared to explain how every metric was measured. The [supplemental resume practice set](../../read.html?path=supplemental-practice/17-resume-based-interview/README.md) adds reconstructed follow-up questions without changing this source extract.
+Keep team outcomes separate from your contribution and be prepared to explain how every metric was measured. The [supplemental resume practice set](../../read.html?path=archive/supplemental-practice/17-resume-based-interview/README.md) adds reconstructed follow-up questions without changing this source extract.
 
 
 ## Original PDF page 885

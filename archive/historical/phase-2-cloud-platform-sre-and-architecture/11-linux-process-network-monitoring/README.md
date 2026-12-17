@@ -2,27 +2,27 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 479-518. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [observability/SRE guide](../../read.html?path=preparation/07-observability-sre.md) and [hands-on diagnosis drills](../../read.html?path=preparation/12-labs-and-runbooks.md) to practice evidence ordering.
+**Study companion:** Use the [observability/SRE guide](../../read.html?path=guides/07-observability-sre.md) and [hands-on diagnosis drills](../../read.html?path=guides/12-labs-and-runbooks.md) to practice evidence ordering.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### DNS and TLS request flow — supplied PDF page 9
 
-![DNS and TLS request flow, extracted from supplied PDF physical page 9](../../source-materials/visuals/dns-tls-request-flow-p09.jpg)
+![DNS and TLS request flow, extracted from supplied PDF physical page 9](../../resources/source-materials/visuals/dns-tls-request-flow-p09.jpg)
 
 **Review:** Follow cache lookup, recursive resolution, TCP establishment, TLS negotiation, and the HTTPS request.
 
 ### Observability dashboard architecture — supplied PDF page 13
 
-![Observability dashboard architecture, extracted from supplied PDF physical page 13](../../source-materials/visuals/observability-dashboard-p13.jpg)
+![Observability dashboard architecture, extracted from supplied PDF physical page 13](../../resources/source-materials/visuals/observability-dashboard-p13.jpg)
 
 **Review:** Trace collection, storage, query, and dashboard paths; check signal ownership and retention.
 
 ### TLS handshake sequence — supplied PDF page 46
 
-![TLS handshake sequence, extracted from supplied PDF physical page 46](../../source-materials/visuals/tls-handshake-sequence-p46.jpg)
+![TLS handshake sequence, extracted from supplied PDF physical page 46](../../resources/source-materials/visuals/tls-handshake-sequence-p46.jpg)
 
 **Review:** Review certificate validation, negotiated keys, trust roots, and when application data can safely flow.
 

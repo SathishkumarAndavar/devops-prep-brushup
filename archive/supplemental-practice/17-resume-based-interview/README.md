@@ -4,8 +4,8 @@ This folder contains a reconstructed 28-question practice set. Use the questions
 
 ## Practice sets
 
-1. [Questions Q1–Q14](../../read.html?path=supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md): introduction, role fit, platform migration, SLOs, incidents, traffic growth, disaster recovery, Kubernetes platforms, and GitOps.
-2. [Questions Q15–Q28](../../read.html?path=supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md): service mesh, configuration drift, release engineering, databases, AI, cost, leadership, and first-90-day planning.
+1. [Questions Q1–Q14](../../read.html?path=archive/supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md): introduction, role fit, platform migration, SLOs, incidents, traffic growth, disaster recovery, Kubernetes platforms, and GitOps.
+2. [Questions Q15–Q28](../../read.html?path=archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md): service mesh, configuration drift, release engineering, databases, AI, cost, leadership, and first-90-day planning.
 
 ## A clear answer sequence
 
@@ -47,35 +47,35 @@ These diagrams are whiteboard references from the supplied PDF, not evidence tha
 
 ### Multi-region design — Q12
 
-![Source diagram of multi-region routing, primary and secondary regions, and replicated data](../../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
+![Source diagram of multi-region routing, primary and secondary regions, and replicated data](../../resources/source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
 
 Use it to explain routing health, write ownership, replication lag, failover criteria, recovery objectives, and failback testing.
 
 ### Kubernetes platform — Q5, Q13, and Q15
 
-![Source diagram of a Kubernetes production platform with control plane, worker nodes, ingress, and workloads](../../source-materials/visuals/kubernetes-production-architecture-p81.jpg)
+![Source diagram of a Kubernetes production platform with control plane, worker nodes, ingress, and workloads](../../resources/source-materials/visuals/kubernetes-production-architecture-p81.jpg)
 
 Use it to explain cluster boundaries, workload placement, platform ownership, rollout safety, and operational signals.
 
 ### Reliability and observability — Q6 through Q8
 
-![Source diagram of centralized telemetry flowing through an OpenTelemetry collector into metrics, logs, traces, dashboards, and alerts](../../source-materials/visuals/centralized-observability-p03.jpg)
+![Source diagram of centralized telemetry flowing through an OpenTelemetry collector into metrics, logs, traces, dashboards, and alerts](../../resources/source-materials/visuals/centralized-observability-p03.jpg)
 
 Use it to connect SLIs to user journeys, explain alerting and incident response, and distinguish service objectives from a contractual SLA.
 
 ### CI/CD and GitOps — Q14 and Q17
 
-![Source diagram of CI building an image and GitOps delivery to Kubernetes environments](../../source-materials/visuals/cicd-gitops-p03.jpg)
+![Source diagram of CI building an image and GitOps delivery to Kubernetes environments](../../resources/source-materials/visuals/cicd-gitops-p03.jpg)
 
 Use it to explain immutable artifacts, environment promotion, approval gates, rollback, and reconciliation. The source illustration has a spelling error in its title; “Continuous” is the correct spelling.
 
 ### LLM and AIOps — Q20
 
-![Source diagram of an AI-assisted Kubernetes incident response architecture](../../source-materials/visuals/aiops-architecture-p82.jpg)
+![Source diagram of an AI-assisted Kubernetes incident response architecture](../../resources/source-materials/visuals/aiops-architecture-p82.jpg)
 
 Use it to discuss bounded tool permissions, human approval for risky actions, evidence quality, audit logs, and how to measure whether AI improves incident outcomes.
 
-The complete [source visual index](../../read.html?path=source-materials/visuals/README.md) includes page references and design review prompts. The [production request path, sequence, and incident flow](../../read.html?path=diagrams/production-request-path.md) provides an editable supplemental walkthrough.
+The complete [source visual index](../../read.html?path=resources/source-materials/visuals/README.md) includes page references and design review prompts. The [production request path, sequence, and incident flow](../../read.html?path=resources/diagrams/production-request-path.md) provides an editable supplemental walkthrough.
 
 <details>
 <summary>Quick self-check: how do you make a resume metric credible under follow-up?</summary>

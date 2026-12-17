@@ -8,12 +8,12 @@ The supplied interview plan prioritizes system design, Kubernetes, cloud network
 
 | Time | Focus | Deliverable |
 |---:|---|---|
-| 90 min | [System design](../read.html?path=preparation/03-system-design.md) | Draw one high-availability commerce platform; defend bottlenecks and failure behavior |
-| 75 min | [Kubernetes](../read.html?path=preparation/04-kubernetes.md) | Explain `kubectl apply` to a ready endpoint and diagnose one failed rollout |
-| 60 min | [Networking and security](../read.html?path=preparation/05-networking-security.md) | Trace DNS, TLS, load balancing, ingress, service, and Pod |
-| 45 min | [SRE and observability](../read.html?path=preparation/07-observability-sre.md) | Define one SLI/SLO; walk an incident from detection to verification |
-| 35 min | Choose a [specialist route](../read.html?path=preparation/10-specializations.md) or an [AI engineering track](../read.html?path=preparation/ai/README.md) | Practice one focused topic that matches the role; use the route map to avoid mixing unrelated domains |
-| 35 min | [Leadership and resume](../read.html?path=preparation/09-capacity-leadership.md) | Prepare two evidence-backed leadership stories and review metrics |
+| 90 min | [System design](../read.html?path=guides/03-system-design.md) | Draw one high-availability commerce platform; defend bottlenecks and failure behavior |
+| 75 min | [Kubernetes](../read.html?path=guides/04-kubernetes.md) | Explain `kubectl apply` to a ready endpoint and diagnose one failed rollout |
+| 60 min | [Networking and security](../read.html?path=guides/05-networking-security.md) | Trace DNS, TLS, load balancing, ingress, service, and Pod |
+| 45 min | [SRE and observability](../read.html?path=guides/07-observability-sre.md) | Define one SLI/SLO; walk an incident from detection to verification |
+| 35 min | Choose a [specialist route](../read.html?path=guides/10-specializations.md) or an [AI engineering track](../read.html?path=guides/ai/README.md) | Practice one focused topic that matches the role; use the route map to avoid mixing unrelated domains |
+| 35 min | [Leadership and resume](../read.html?path=guides/09-capacity-leadership.md) | Prepare two evidence-backed leadership stories and review metrics |
 | 20 min | Final retrieval | Draw the architecture and list the first five signals you would inspect |
 
 ## Four-hour compressed plan

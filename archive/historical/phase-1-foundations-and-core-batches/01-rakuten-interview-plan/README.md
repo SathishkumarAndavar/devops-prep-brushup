@@ -2,21 +2,21 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 1-29. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [curated study plan](../../read.html?path=preparation/01-study-plan.md) to pace review, then rehearse with the [mock interview plan](../../read.html?path=preparation/11-mock-interview.md).
+**Study companion:** Use the [curated study plan](../../read.html?path=guides/01-study-plan.md) to pace review, then rehearse with the [mock interview plan](../../read.html?path=guides/11-mock-interview.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### E-commerce request architecture — supplied PDF page 3
 
-![E-commerce request architecture, extracted from supplied PDF physical page 3](../../source-materials/visuals/ecommerce-request-architecture-p03.jpg)
+![E-commerce request architecture, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/ecommerce-request-architecture-p03.jpg)
 
 **Review:** Trace the synchronous request path separately from queued background work; identify payment idempotency and data ownership.
 
 ### Multi-cluster Kubernetes — supplied PDF page 3
 
-![Multi-cluster Kubernetes, extracted from supplied PDF physical page 3](../../source-materials/visuals/multicluster-kubernetes-p03.jpg)
+![Multi-cluster Kubernetes, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/multicluster-kubernetes-p03.jpg)
 
 **Review:** Mark cluster trust boundaries, global routing ownership, cross-cluster identity, and behavior when the global control plane is unavailable.
 

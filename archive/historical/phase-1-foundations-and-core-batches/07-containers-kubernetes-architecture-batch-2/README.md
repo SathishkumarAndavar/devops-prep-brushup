@@ -2,27 +2,27 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 278-325. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [Kubernetes request-to-ready guide](../../read.html?path=preparation/04-kubernetes.md), then practice the [node selection and cloud hardware follow-ups](../../read.html?path=preparation/13-node-selection-storage-cache.md).
+**Study companion:** Use the [Kubernetes request-to-ready guide](../../read.html?path=guides/04-kubernetes.md), then practice the [node selection and cloud hardware follow-ups](../../read.html?path=guides/13-node-selection-storage-cache.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=diagrams/README.md), and the [node selection and GKE/EKS hardware guide](../../read.html?path=preparation/13-node-selection-storage-cache.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md), and the [node selection and GKE/EKS hardware guide](../../read.html?path=guides/13-node-selection-storage-cache.md).
 
 ### Kubernetes control plane — supplied PDF page 5
 
-![Kubernetes control plane, extracted from supplied PDF physical page 5](../../source-materials/visuals/kubernetes-control-plane-p05.jpg)
+![Kubernetes control plane, extracted from supplied PDF physical page 5](../../resources/source-materials/visuals/kubernetes-control-plane-p05.jpg)
 
 **Review:** Separate API persistence, scheduling, reconciliation, node management, and runtime responsibilities.
 
 ### Kubernetes Pod lifecycle — supplied PDF page 32
 
-![Kubernetes Pod lifecycle, extracted from supplied PDF physical page 32](../../source-materials/visuals/kubernetes-pod-lifecycle-p32.jpg)
+![Kubernetes Pod lifecycle, extracted from supplied PDF physical page 32](../../resources/source-materials/visuals/kubernetes-pod-lifecycle-p32.jpg)
 
 **Review:** Follow manifest admission, scheduling, sandbox and container startup, readiness, and graceful termination.
 
 ### Kubernetes production architecture — supplied PDF page 81
 
-![Kubernetes production architecture, extracted from supplied PDF physical page 81](../../source-materials/visuals/kubernetes-production-architecture-p81.jpg)
+![Kubernetes production architecture, extracted from supplied PDF physical page 81](../../resources/source-materials/visuals/kubernetes-production-architecture-p81.jpg)
 
 **Review:** Identify cluster boundaries, ingress, workload placement, and how delivery tooling reaches environments.
 

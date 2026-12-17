@@ -2,21 +2,21 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 803-830. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [focused service-mesh guide](../../read.html?path=preparation/specializations/service-mesh.md) to discuss mesh ownership, failure modes, and operational trade-offs.
+**Study companion:** Use the [focused service-mesh guide](../../read.html?path=guides/specializations/service-mesh.md) to discuss mesh ownership, failure modes, and operational trade-offs.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### Istio service mesh — supplied PDF page 8
 
-![Istio service mesh, extracted from supplied PDF physical page 8](../../source-materials/visuals/istio-service-mesh-p08.jpg)
+![Istio service mesh, extracted from supplied PDF physical page 8](../../resources/source-materials/visuals/istio-service-mesh-p08.jpg)
 
 **Review:** Separate control-plane configuration from data-plane traffic; review certificate rotation, telemetry, and failure behavior.
 
 ### Multi-cluster Kubernetes — supplied PDF page 3
 
-![Multi-cluster Kubernetes, extracted from supplied PDF physical page 3](../../source-materials/visuals/multicluster-kubernetes-p03.jpg)
+![Multi-cluster Kubernetes, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/multicluster-kubernetes-p03.jpg)
 
 **Review:** Mark cluster trust boundaries, global routing ownership, cross-cluster identity, and behavior when the global control plane is unavailable.
 

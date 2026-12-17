@@ -159,7 +159,7 @@ flowchart LR
 | Write-behind | Durable queue accepts the change and writes to DB asynchronously | Fast acknowledgement with a durability window, lag, replay, and ordering risk |
 | CDC/outbox | Commit DB plus outbox record; consumer invalidates or refreshes Redis | Supports multiple writers; event lag, duplicates, and ordering must be handled |
 
-For read-after-write guarantees, return the committed value or bypass Redis for that request. A TTL bounds stale duration but does not make the cache strongly consistent. See [resume practice Q18](../read.html?path=supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md&anchor=q18-how-do-you-choose-between-mysqlpostgresql-redis-cassandra-and-mongodb) for write sequences, cache stampedes, and the stale-resurrection race.
+For read-after-write guarantees, return the committed value or bypass Redis for that request. A TTL bounds stale duration but does not make the cache strongly consistent. See [resume practice Q18](../read.html?path=archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md&anchor=q18-how-do-you-choose-between-mysqlpostgresql-redis-cassandra-and-mongodb) for write sequences, cache stampedes, and the stale-resurrection race.
 
 ## Disaster recovery decision flow
 
@@ -199,7 +199,7 @@ Choose recovery behavior by data class:
 | Corruption or deletion | Is there an isolated recovery point? How do you identify a clean restore point? |
 | Queue backlog | What is oldest-message age? Can consumers catch up without overloading dependencies? |
 
-Related: [database and DR questions](../read.html?path=phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md), [multi-region source diagram](../source-materials/visuals/multiregion-disaster-recovery-p03.jpg), [capacity and leadership study](../read.html?path=supplemental-practice/16-capacity-reliability-leadership/README.md), and the detailed [Redis/database consistency Q&A](../read.html?path=supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md&anchor=q18-how-do-you-choose-between-mysqlpostgresql-redis-cassandra-and-mongodb).
+Related: [database and DR questions](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md), [multi-region source diagram](../resources/source-materials/visuals/multiregion-disaster-recovery-p03.jpg), [capacity and leadership study](../read.html?path=archive/supplemental-practice/16-capacity-reliability-leadership/README.md), and the detailed [Redis/database consistency Q&A](../read.html?path=archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md&anchor=q18-how-do-you-choose-between-mysqlpostgresql-redis-cassandra-and-mongodb).
 
 ## Quick self-check
 

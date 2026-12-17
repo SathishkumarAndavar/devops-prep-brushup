@@ -3451,7 +3451,7 @@ https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/92
      commands and track your progress through Git history.
      Proposed repository
      Repository name: rakuten-principal-sre-preparation
-     rakuten-principal-sre-preparation/
+     rakuten-principal-sre-guides/
      │
      ├── README.md
      ├── 00-interview-strategy/
@@ -3481,7 +3481,7 @@ https://chatgpt.com/share/6b213dd7-0318-83ec-84e3-23b7b35d6ec[REDACTED PHONE]/92
      │       └── mock-interview.md
      │
      ├── system-design/
-     ├── architecture-diagrams/
+     ├── architecture-resources/diagrams/
      ├── hands-on-labs/
      ├── troubleshooting/
      └── progress-tracker.md

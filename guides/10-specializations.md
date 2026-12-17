@@ -6,12 +6,12 @@ Depth matters most in the core topics. Treat each specialist domain as its own r
 
 | Domain | Focus | Study guide | Related source bank |
 |---|---|---|---|
-| Service mesh | Istio/Envoy ownership, identity, traffic policy, retries, and telemetry | [Focused guide](specializations/service-mesh.md) | [Istio/Envoy batch](../read.html?path=phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md) |
-| Cassandra | Partitioning, replication, consistency, repair, and hot partitions | [Focused guide](specializations/cassandra.md) | [Cassandra batch](../read.html?path=phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md) |
-| Java/Kotlin/JVM | Heap/native memory, GC, thread pools, and container limits | [Focused guide](specializations/jvm-operations.md) | [JVM batch](../read.html?path=phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md) |
-| Ansible | Configuration management, collections, variable flow, and idempotency | [Focused guide](specializations/ansible.md) | [Ansible batch](../read.html?path=phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md) |
-| AI systems | AI/ML, MLOps, LLM inference, RAG, vector databases, and agents | [AI engineering map](ai/README.md) | [AI/LLM/AIOps batch](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) |
-| Cloud platforms and IaC | Provider boundaries, networking, Terraform, and VPNs | [Cloud guide](../read.html?path=preparation/14-cloud-platforms-and-networking.md) | [Terraform/AWS/GCP batch](../read.html?path=phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md) |
+| Service mesh | Istio/Envoy ownership, identity, traffic policy, retries, and telemetry | [Focused guide](specializations/service-mesh.md) | [Istio/Envoy batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md) |
+| Cassandra | Partitioning, replication, consistency, repair, and hot partitions | [Focused guide](specializations/cassandra.md) | [Cassandra batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md) |
+| Java/Kotlin/JVM | Heap/native memory, GC, thread pools, and container limits | [Focused guide](specializations/jvm-operations.md) | [JVM batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md) |
+| Ansible | Configuration management, collections, variable flow, and idempotency | [Focused guide](specializations/ansible.md) | [Ansible batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md) |
+| AI systems | AI/ML, MLOps, LLM inference, RAG, vector databases, and agents | [AI engineering map](ai/README.md) | [AI/LLM/AIOps batch](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) |
+| Cloud platforms and IaC | Provider boundaries, networking, Terraform, and VPNs | [Cloud guide](../read.html?path=guides/14-cloud-platforms-and-networking.md) | [Terraform/AWS/GCP batch](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md) |
 
 Use the topic guides for focused study. The cross-specialty scenarios below deliberately combine domains.
 
@@ -30,15 +30,15 @@ Use the specialist domain to test depth, not as a substitute for requirements. N
 
 ## AI, ML, LLM systems, and agents
 
-These disciplines have separate lifecycles and design questions, so they now have a dedicated [AI engineering study map](ai/README.md): AI/ML foundations, MLOps, LLM inference, RAG, vector databases, and agents/AIOps. The historical [AI/LLM/AIOps source bank](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains available for original prompts.
+These disciplines have separate lifecycles and design questions, so they now have a dedicated [AI engineering study map](ai/README.md): AI/ML foundations, MLOps, LLM inference, RAG, vector databases, and agents/AIOps. The historical [AI/LLM/AIOps source bank](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains available for original prompts.
 
 ## Cloud providers and IaC
 
 Translate the design into provider-neutral concepts first: identity, network boundaries, routing, managed Kubernetes, load balancing, DNS, encryption, and quotas. Then name the AWS/GCP/Azure service only when it changes the design. For Terraform, explain state ownership, locking, module boundaries, plan review, drift, secret separation, and safe resource replacement.
 
-Reference: [Terraform/AWS/GCP bank](../read.html?path=phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [source visual index](../read.html?path=source-materials/visuals/README.md).
+Reference: [Terraform/AWS/GCP bank](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md), [source visual index](../read.html?path=resources/source-materials/visuals/README.md).
 
-For provider-specific network diagrams and an AWS/GCP/Azure service comparison, use the [cloud platform and networking guide](../read.html?path=preparation/14-cloud-platforms-and-networking.md).
+For provider-specific network diagrams and an AWS/GCP/Azure service comparison, use the [cloud platform and networking guide](../read.html?path=guides/14-cloud-platforms-and-networking.md).
 
 ## Cross-specialty architecture interviewer questions
 

@@ -83,7 +83,7 @@ The exercise is only meaningful when the SLI boundary, time window, and exclusio
 
 ## Drill 5: Capacity and queue behavior
 
-For a consumer group, write down arrival rate, processing rate per replica, partition count, oldest-message age, and downstream request budget. Estimate replicas, then explain why scaling beyond useful partitions or dependency capacity might make the incident worse. Use the [capacity Q171–Q180 set](../read.html?path=supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md) for a worked discussion.
+For a consumer group, write down arrival rate, processing rate per replica, partition count, oldest-message age, and downstream request budget. Estimate replicas, then explain why scaling beyond useful partitions or dependency capacity might make the incident worse. Use the [capacity Q171–Q180 set](../read.html?path=archive/supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md) for a worked discussion.
 
 ## Incident runbook template
 
@@ -103,7 +103,7 @@ Resolution time:
 Follow-up action, owner, due date:
 ```
 
-Use the runbook to communicate facts and next actions. Keep hypotheses clearly labelled until evidence supports them. For a full incident flow, see [observability and SRE](../read.html?path=preparation/07-observability-sre.md) and the [production incident diagram](../read.html?path=diagrams/production-request-path.md).
+Use the runbook to communicate facts and next actions. Keep hypotheses clearly labelled until evidence supports them. For a full incident flow, see [observability and SRE](../read.html?path=guides/07-observability-sre.md) and the [production incident diagram](../read.html?path=resources/diagrams/production-request-path.md).
 
 ## Evidence ladder
 

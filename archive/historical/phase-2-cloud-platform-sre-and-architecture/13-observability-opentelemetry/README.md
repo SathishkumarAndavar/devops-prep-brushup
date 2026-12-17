@@ -2,21 +2,21 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 566-609. Original numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Start with the [observability and SRE guide](../../read.html?path=preparation/07-observability-sre.md), including its [detailed Prometheus scrape, query, and alert diagram](../../read.html?path=preparation/07-observability-sre.md&anchor=prometheus-scrape-query-and-alert-path), then test the response path with the [runbook drills](../../read.html?path=preparation/12-labs-and-runbooks.md).
+**Study companion:** Start with the [observability and SRE guide](../../read.html?path=guides/07-observability-sre.md), including its [detailed Prometheus scrape, query, and alert diagram](../../read.html?path=guides/07-observability-sre.md&anchor=prometheus-scrape-query-and-alert-path), then test the response path with the [runbook drills](../../read.html?path=guides/12-labs-and-runbooks.md).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=diagrams/README.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).
 
 ### Centralized observability — supplied PDF page 3
 
-![Centralized observability, extracted from supplied PDF physical page 3](../../source-materials/visuals/centralized-observability-p03.jpg)
+![Centralized observability, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/centralized-observability-p03.jpg)
 
 **Review:** Follow metrics, logs, and traces into storage and alerting; check retention, cardinality, access control, and telemetry failure behavior.
 
 ### Observability dashboard architecture — supplied PDF page 13
 
-![Observability dashboard architecture, extracted from supplied PDF physical page 13](../../source-materials/visuals/observability-dashboard-p13.jpg)
+![Observability dashboard architecture, extracted from supplied PDF physical page 13](../../resources/source-materials/visuals/observability-dashboard-p13.jpg)
 
 **Review:** Trace collection, storage, query, and dashboard paths; check signal ownership and retention.
 

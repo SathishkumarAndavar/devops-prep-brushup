@@ -81,34 +81,34 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     ]
     for marker, guide, anchor in ai_guides:
         if marker in path:
-            return f"preparation/{guide}", anchor
+            return f"guides/{guide}", anchor
     # Keep the combined historical question bank, but send each AI question to
     # the focused guide that explains it. Use question text here so the broad
     # "AI/ML" section heading does not make every entry look like one topic.
     if any(term in question_text for term in ("vector database", "vector db", "nearest neighbor", "ann index")):
-        return "preparation/ai/05-vector-databases/README.md", "vector-database-query-and-index-path"
+        return "guides/ai/05-vector-databases/README.md", "vector-database-query-and-index-path"
     if any(term in question_text for term in ("rag", "retrieval-augmented", "retrieval augmented")):
-        return "preparation/ai/04-rag/README.md", "rag-ingestion-to-answer-path"
+        return "guides/ai/04-rag/README.md", "rag-ingestion-to-answer-path"
     if any(term in question_text for term in ("agent", "aiops", "incident remediation", "tool calling")):
-        return "preparation/ai/06-agents-aiops/README.md", "agent-execution-boundary"
+        return "guides/ai/06-agents-aiops/README.md", "agent-execution-boundary"
     if any(term in question_text for term in ("llm", "transformer", "embedding", "quantization", "vllm", "kv cache", "ttft", "inference", "model serving", "gpu workload")):
-        return "preparation/ai/03-llm-inference/README.md", "llm-architecture-and-inference"
+        return "guides/ai/03-llm-inference/README.md", "llm-architecture-and-inference"
     if any(term in question_text for term in ("mlops", "model registry", "model drift", "training pipeline", "model lifecycle")):
-        return "preparation/ai/02-mlops/README.md", "mlops-lifecycle-and-model-governance"
+        return "guides/ai/02-mlops/README.md", "mlops-lifecycle-and-model-governance"
     if any(term in question_text for term in ("artificial intelligence", "machine learning", "supervised learning", "unsupervised learning", "deep learning", "classification", "model evaluation")):
-        return "preparation/ai/01-foundations/README.md", "ai-vs-ml-vs-deep-learning"
+        return "guides/ai/01-foundations/README.md", "ai-vs-ml-vs-deep-learning"
     if "17-ai-llm-aiops" in path:
-        return "preparation/ai/README.md", "choose-the-guide"
+        return "guides/ai/README.md", "choose-the-guide"
     if "14-cloud-platforms-and-networking.md" in path:
         if "terraform" in haystack:
-            return "preparation/14-cloud-platforms-and-networking.md", "terraform-expressions-interpolation-and-collection-patterns"
+            return "guides/14-cloud-platforms-and-networking.md", "terraform-expressions-interpolation-and-collection-patterns"
         if "vpn" in haystack:
-            return "preparation/14-cloud-platforms-and-networking.md", "vpn-types-topology-protocol-routing-and-high-availability"
+            return "guides/14-cloud-platforms-and-networking.md", "vpn-types-topology-protocol-routing-and-high-availability"
     if "10-specializations.md" in path and "ansible" in haystack:
         if "idempotency" in haystack or "idempotent" in haystack:
-            return "preparation/specializations/ansible.md", "ansible-idempotency-and-safe-repeatability"
+            return "guides/specializations/ansible.md", "ansible-idempotency-and-safe-repeatability"
         if "collection" in haystack or "variable" in haystack:
-            return "preparation/specializations/ansible.md", "ansible-collections-variables-and-task-to-task-data-flow"
+            return "guides/specializations/ansible.md", "ansible-collections-variables-and-task-to-task-data-flow"
     if "15-open-source-platform-ecosystem" in path:
         section_routes = [
             ("system and platform architecture", "interview-questions-system-and-platform-architecture"),
@@ -119,71 +119,71 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         ]
         for marker, anchor in section_routes:
             if marker in section.lower():
-                return "preparation/15-open-source-platform-ecosystem.md", anchor
-        return "preparation/15-open-source-platform-ecosystem.md", "open-source-platform-map"
+                return "guides/15-open-source-platform-ecosystem.md", anchor
+        return "guides/15-open-source-platform-ecosystem.md", "open-source-platform-map"
     if "mysql" in haystack and ("postgres" in haystack or "postgresql" in haystack):
-        return "preparation/08-data-dr.md", "mysql-vs-postgresql-interviewer-comparison"
+        return "guides/08-data-dr.md", "mysql-vs-postgresql-interviewer-comparison"
     choices = [
-        (("interviewer-led live troubleshooting",), "preparation/12-labs-and-runbooks.md", "common-drill-path"),
-        (("canary deployment", "canary release", "blue-green deployment", "blue-green release", "rolling update", "deployment rollout strategy", "progressive deployment"), "preparation/04-kubernetes.md", "kubernetes-deployment-strategies-rollout-traffic-and-rollback"),
-        (("statefulset", "daemonset", "cronjob", "job", "init container", "native sidecar", "sidecar", "readiness probe", "liveness probe", "startup probe", "oomkilled", "oom killed"), "preparation/04-kubernetes.md", "workload-controllers-init-containers-sidecars-probes-and-oomkilled"),
-        (("password", "salt", "argon2", "bcrypt", "pbkdf2"), "preparation/05-networking-security.md", "password-storage-salts-and-slow-password-hashes"),
-        (("symmetric", "asymmetric", "cipher suite"), "preparation/05-networking-security.md", "symmetric-vs-asymmetric-encryption-concise-answer"),
-        (("tls", "cipher suite", "certificate"), "preparation/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
-        (("dns record", "mx record", "cname", "aaaa", "ptr record"), "preparation/05-networking-security.md", "dns-record-types-what-each-one-answers"),
-        (("load balancer", "round robin", "least connection", "load balancing"), "preparation/05-networking-security.md", "load-balancer-algorithms-and-when-to-use-them"),
-        (("gke", "autopilot", "computeclass"), "preparation/platform/kubernetes-scheduling-compute.md", "2-gke-autopilot-hardware-requests"),
-        (("gcs bucket", "cloud storage", "object storage bucket"), "preparation/platform/cloud-object-storage.md", "5-gcs-bucket-options-choose-by-access-location-and-recovery"),
-        (("graviton",), "preparation/platform/kubernetes-scheduling-compute.md", "graviton-why-it-can-cost-less-and-how-to-prove-the-savings"),
-        (("aws instance type", "karpenter"), "preparation/platform/kubernetes-scheduling-compute.md", "3-aws-eks-how-to-pass-the-instance-type"),
-        (("pdb", "priorityclass", "priority class", "disruption budget"), "preparation/platform/kubernetes-scheduling-compute.md", "4-pdb-vs-priorityclass-protect-service-during-disruption"),
-        (("node selector", "node selection", "node affinity", "taints and tolerations"), "preparation/platform/kubernetes-scheduling-compute.md", "1-how-kubernetes-places-a-pod"),
-        (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "preparation/platform/cache-consistency.md", "6-redis-and-database-synchronization-patterns"),
-        (("cassandra", "partition key", "wide-column"), "preparation/specializations/cassandra.md", "cassandra-and-distributed-databases"),
-        (("jvm", "garbage collection", "kotlin", "java heap"), "preparation/specializations/jvm-operations.md", "javakotlinjvm-operations"),
-        (("istio", "envoy", "service mesh", "mtls"), "preparation/specializations/service-mesh.md", "service-mesh-istio-and-envoy"),
-        (("ansible", "hybrid cloud", "configuration management"), "preparation/specializations/ansible.md", "ansible-and-privatehybrid-cloud"),
-        (("aiops", "llm", "inference", "model serving", "gpu scheduling"), "preparation/ai/README.md", "choose-the-guide"),
-        (("aws vs gcp", "gcp vs azure", "aws vs azure", "cloud provider comparison", "provider comparison"), "preparation/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
-        (("vpc", "vnet", "subnet", "cloud nat", "transit gateway", "expressroute", "interconnect", "direct connect", "private endpoint"), "preparation/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
-        (("terraform", "aws", "gcp", "azure", "cloud platform", "cloud networking"), "preparation/14-cloud-platforms-and-networking.md", "6-high-value-cloud-interview-questions"),
-        (("linux", "process", "filesystem", "memory pressure"), "preparation/12-labs-and-runbooks.md", "drill-1-linux-process-and-resource-triage"),
-        (("kubernetes", "k8s", "pod", "container", "cluster", "scheduler", "deployment"), "preparation/04-kubernetes.md", "architecture-map"),
-        (("security", "iam", "workload identity", "secret"), "preparation/05-networking-security.md", "security-control-map"),
-        (("cicd", "ci/cd", "gitops", "deployment", "release", "canary"), "preparation/06-cicd-gitops.md", "delivery-flow"),
-        (("observability", "opentelemetry", "telemetry", "metrics", "tracing", "slo", "sli"), "preparation/07-observability-sre.md", "telemetry-architecture"),
-        (("database", "replica", "replication", "backup", "restore", "rto", "rpo", "shard", "consistency"), "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
-        (("capacity", "autoscal", "overload", "queue", "throughput", "saturation"), "preparation/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
-        (("leadership", "incident", "principal", "resume", "project story", "conflict"), "preparation/11-mock-interview.md", "core-prompts"),
-        (("system design", "architecture", "availability", "checkout", "e-commerce", "ecommerce"), "preparation/03-system-design.md", "2-reference-architecture"),
+        (("interviewer-led live troubleshooting",), "guides/12-labs-and-runbooks.md", "common-drill-path"),
+        (("canary deployment", "canary release", "blue-green deployment", "blue-green release", "rolling update", "deployment rollout strategy", "progressive deployment"), "guides/04-kubernetes.md", "kubernetes-deployment-strategies-rollout-traffic-and-rollback"),
+        (("statefulset", "daemonset", "cronjob", "job", "init container", "native sidecar", "sidecar", "readiness probe", "liveness probe", "startup probe", "oomkilled", "oom killed"), "guides/04-kubernetes.md", "workload-controllers-init-containers-sidecars-probes-and-oomkilled"),
+        (("password", "salt", "argon2", "bcrypt", "pbkdf2"), "guides/05-networking-security.md", "password-storage-salts-and-slow-password-hashes"),
+        (("symmetric", "asymmetric", "cipher suite"), "guides/05-networking-security.md", "symmetric-vs-asymmetric-encryption-concise-answer"),
+        (("tls", "cipher suite", "certificate"), "guides/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
+        (("dns record", "mx record", "cname", "aaaa", "ptr record"), "guides/05-networking-security.md", "dns-record-types-what-each-one-answers"),
+        (("load balancer", "round robin", "least connection", "load balancing"), "guides/05-networking-security.md", "load-balancer-algorithms-and-when-to-use-them"),
+        (("gke", "autopilot", "computeclass"), "guides/platform/kubernetes-scheduling-compute.md", "2-gke-autopilot-hardware-requests"),
+        (("gcs bucket", "cloud storage", "object storage bucket"), "guides/platform/cloud-object-storage.md", "5-gcs-bucket-options-choose-by-access-location-and-recovery"),
+        (("graviton",), "guides/platform/kubernetes-scheduling-compute.md", "graviton-why-it-can-cost-less-and-how-to-prove-the-savings"),
+        (("aws instance type", "karpenter"), "guides/platform/kubernetes-scheduling-compute.md", "3-aws-eks-how-to-pass-the-instance-type"),
+        (("pdb", "priorityclass", "priority class", "disruption budget"), "guides/platform/kubernetes-scheduling-compute.md", "4-pdb-vs-priorityclass-protect-service-during-disruption"),
+        (("node selector", "node selection", "node affinity", "taints and tolerations"), "guides/platform/kubernetes-scheduling-compute.md", "1-how-kubernetes-places-a-pod"),
+        (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "guides/platform/cache-consistency.md", "6-redis-and-database-synchronization-patterns"),
+        (("cassandra", "partition key", "wide-column"), "guides/specializations/cassandra.md", "cassandra-and-distributed-databases"),
+        (("jvm", "garbage collection", "kotlin", "java heap"), "guides/specializations/jvm-operations.md", "javakotlinjvm-operations"),
+        (("istio", "envoy", "service mesh", "mtls"), "guides/specializations/service-mesh.md", "service-mesh-istio-and-envoy"),
+        (("ansible", "hybrid cloud", "configuration management"), "guides/specializations/ansible.md", "ansible-and-privatehybrid-cloud"),
+        (("aiops", "llm", "inference", "model serving", "gpu scheduling"), "guides/ai/README.md", "choose-the-guide"),
+        (("aws vs gcp", "gcp vs azure", "aws vs azure", "cloud provider comparison", "provider comparison"), "guides/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
+        (("vpc", "vnet", "subnet", "cloud nat", "transit gateway", "expressroute", "interconnect", "direct connect", "private endpoint"), "guides/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
+        (("terraform", "aws", "gcp", "azure", "cloud platform", "cloud networking"), "guides/14-cloud-platforms-and-networking.md", "6-high-value-cloud-interview-questions"),
+        (("linux", "process", "filesystem", "memory pressure"), "guides/12-labs-and-runbooks.md", "drill-1-linux-process-and-resource-triage"),
+        (("kubernetes", "k8s", "pod", "container", "cluster", "scheduler", "deployment"), "guides/04-kubernetes.md", "architecture-map"),
+        (("security", "iam", "workload identity", "secret"), "guides/05-networking-security.md", "security-control-map"),
+        (("cicd", "ci/cd", "gitops", "deployment", "release", "canary"), "guides/06-cicd-gitops.md", "delivery-flow"),
+        (("observability", "opentelemetry", "telemetry", "metrics", "tracing", "slo", "sli"), "guides/07-observability-sre.md", "telemetry-architecture"),
+        (("database", "replica", "replication", "backup", "restore", "rto", "rpo", "shard", "consistency"), "guides/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
+        (("capacity", "autoscal", "overload", "queue", "throughput", "saturation"), "guides/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
+        (("leadership", "incident", "principal", "resume", "project story", "conflict"), "guides/11-mock-interview.md", "core-prompts"),
+        (("system design", "architecture", "availability", "checkout", "e-commerce", "ecommerce"), "guides/03-system-design.md", "2-reference-architecture"),
     ]
     for keywords, guide, anchor in choices:
         if any(keyword in haystack for keyword in keywords):
             return guide, anchor
     path_guides = [
-        ("06-system-design", "preparation/03-system-design.md", "2-reference-architecture"),
-        ("07-containers-kubernetes", "preparation/04-kubernetes.md", "architecture-map"),
-        ("08-kubernetes-operations", "preparation/04-kubernetes.md", "rollout-diagnosis"),
-        ("09-kubernetes-security", "preparation/05-networking-security.md", "security-control-map"),
-        ("10-terraform-aws-gcp", "preparation/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
-        ("11-linux-process-network", "preparation/12-labs-and-runbooks.md", "common-drill-path"),
-        ("12-cicd-gitops", "preparation/06-cicd-gitops.md", "delivery-flow"),
-        ("13-observability", "preparation/07-observability-sre.md", "telemetry-architecture"),
-        ("14-databases", "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
-        ("15-open-source-platform-ecosystem", "preparation/15-open-source-platform-ecosystem.md", "open-source-platform-map"),
-        ("15-principal-sre", "preparation/09-capacity-leadership.md", "incident-leadership"),
-        ("17-ai-llm", "preparation/ai/README.md", "choose-the-guide"),
-        ("18-cassandra", "preparation/specializations/cassandra.md", "cassandra-and-distributed-databases"),
-        ("19-java-kotlin", "preparation/specializations/jvm-operations.md", "javakotlinjvm-operations"),
-        ("20-istio-envoy", "preparation/specializations/service-mesh.md", "service-mesh-istio-and-envoy"),
-        ("21-ansible", "preparation/specializations/ansible.md", "ansible-and-privatehybrid-cloud"),
-        ("22-capacity-reliability", "preparation/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
-        ("23-rakuten-resume", "preparation/11-mock-interview.md", "core-prompts"),
+        ("06-system-design", "guides/03-system-design.md", "2-reference-architecture"),
+        ("07-containers-kubernetes", "guides/04-kubernetes.md", "architecture-map"),
+        ("08-kubernetes-operations", "guides/04-kubernetes.md", "rollout-diagnosis"),
+        ("09-kubernetes-security", "guides/05-networking-security.md", "security-control-map"),
+        ("10-terraform-aws-gcp", "guides/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
+        ("11-linux-process-network", "guides/12-labs-and-runbooks.md", "common-drill-path"),
+        ("12-cicd-gitops", "guides/06-cicd-gitops.md", "delivery-flow"),
+        ("13-observability", "guides/07-observability-sre.md", "telemetry-architecture"),
+        ("14-databases", "guides/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
+        ("15-open-source-platform-ecosystem", "guides/15-open-source-platform-ecosystem.md", "open-source-platform-map"),
+        ("15-principal-sre", "guides/09-capacity-leadership.md", "incident-leadership"),
+        ("17-ai-llm", "guides/ai/README.md", "choose-the-guide"),
+        ("18-cassandra", "guides/specializations/cassandra.md", "cassandra-and-distributed-databases"),
+        ("19-java-kotlin", "guides/specializations/jvm-operations.md", "javakotlinjvm-operations"),
+        ("20-istio-envoy", "guides/specializations/service-mesh.md", "service-mesh-istio-and-envoy"),
+        ("21-ansible", "guides/specializations/ansible.md", "ansible-and-privatehybrid-cloud"),
+        ("22-capacity-reliability", "guides/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
+        ("23-rakuten-resume", "guides/11-mock-interview.md", "core-prompts"),
     ]
     for marker, guide, anchor in path_guides:
         if marker in path:
             return guide, anchor
-    return "preparation/README.md", "curriculum-map"
+    return "guides/README.md", "curriculum-map"
 
 
 def question_entries(path: Path, page_title: str, section: str, lines: list[str], first_line: int) -> list[dict[str, object]]:
@@ -305,11 +305,11 @@ def document_entries(path: Path) -> list[dict[str, str]]:
                 "section": f"{section}{suffix}",
                 "path": relative,
                 "url": url,
-                "guide_url": (GITHUB + url if relative.startswith("preparation/") else GITHUB + quote(relevant_guide(relative, section, "")[0], safe="/-._~") + "#" + quote(relevant_guide(relative, section, "")[1], safe="-_~")),
+                "guide_url": (GITHUB + url if relative.startswith("guides/") else GITHUB + quote(relevant_guide(relative, section, "")[0], safe="/-._~") + "#" + quote(relevant_guide(relative, section, "")[1], safe="-_~")),
                 "source_url": GITHUB + quote(relative, safe="/-._~") + ("#" + quote(anchor, safe="-_~") if anchor else ""),
                 "content": chunk,
             })
-        if not relative.startswith("source-archive/"):
+        if not relative.startswith("archive/source-records/"):
             entries.extend(question_entries(path, page_title, section, section_lines, first_line))
     return entries
 

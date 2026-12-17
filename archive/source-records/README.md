@@ -4,7 +4,7 @@ The complete uploaded **Interview Preparation Plan.pdf** (922 pages) was read an
 
 ## Topic folders
 
-See [Phase 1](../read.html?path=phase-1-foundations-and-core-batches/README.md), [Phase 2](../read.html?path=phase-2-cloud-platform-sre-and-architecture/README.md), and [Phase 3](../read.html?path=phase-3-advanced-specializations-and-resume/README.md).
+See [Phase 1](../read.html?path=archive/historical/phase-1-foundations-and-core-batches/README.md), [Phase 2](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/README.md), and [Phase 3](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/README.md).
 
 ## Original source PDF page map
 

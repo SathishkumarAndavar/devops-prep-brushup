@@ -2,21 +2,21 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 429-478. Original numbering, answers, code, commands and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Pair these prompts with the [networking and security guide](../../read.html?path=preparation/05-networking-security.md) and its request-path troubleshooting flow.
+**Study companion:** Pair these prompts with the [networking and security guide](../../read.html?path=guides/05-networking-security.md) and its request-path troubleshooting flow.
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../read.html?path=preparation/13-node-selection-storage-cache.md).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md), and the [node selection, cloud storage, and cache guide](../../read.html?path=guides/13-node-selection-storage-cache.md).
 
 ### GCP networking — supplied PDF page 82
 
-![GCP networking, extracted from supplied PDF physical page 82](../../source-materials/visuals/gcp-networking-p82.jpg)
+![GCP networking, extracted from supplied PDF physical page 82](../../resources/source-materials/visuals/gcp-networking-p82.jpg)
 
 **Review:** Identify project and VPC boundaries, routes, private access, and cluster connectivity.
 
 ### Multi-region disaster recovery — supplied PDF page 3
 
-![Multi-region disaster recovery, extracted from supplied PDF physical page 3](../../source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
+![Multi-region disaster recovery, extracted from supplied PDF physical page 3](../../resources/source-materials/visuals/multiregion-disaster-recovery-p03.jpg)
 
 **Review:** Identify write ownership, replication lag, failover authority, split-brain prevention, and tested recovery objectives.
 

@@ -2,13 +2,13 @@
 
 The historical **Interview Preparation Plan.pdf** edition described by this inventory contains 922 pages. Its extracted text has been split into page-faithful topic files under the three phase folders. Each topic file retains the original PDF page headings, original question numbering, answers and order.
 
-**Edition note:** the PDF supplied later and stored under [source-materials](read.html?path=source-materials/README.md) is a separate 775-page edition. Its physical page numbers are not interchangeable with the 922-page references below. The [visual index](read.html?path=source-materials/visuals/README.md) identifies which supplied-PDF pages contain extracted diagrams.
+**Edition note:** the PDF supplied later and stored under [source-materials](read.html?path=resources/source-materials/README.md) is a separate 775-page edition. Its physical page numbers are not interchangeable with the 922-page references below. The [visual index](read.html?path=resources/source-materials/visuals/README.md) identifies which supplied-PDF pages contain extracted diagrams.
 
 ## Topic-first question library
 
 The generated [question library](read.html?path=question-library/README.md) extracts original question-and-answer records into canonical topic/subtopic files and creates source-order symlink aliases. The current inventory is more than 1,700 source records; the count includes overlapping editions and repeated numbering, and is not a deduplicated count of unique prompts. The phase and supplemental source files below remain the provenance archive and are not rewritten by the generator.
 
-Preview extraction and topic counts with `python3 scripts/build_question_library.py --dry-run`. To regenerate the library and aliases, run `python3 scripts/build_question_library.py`, then rebuild the dashboard index with `python3 scripts/build_search_index.py`.
+Preview extraction and topic counts with `python3 tools/scripts/build_question_library.py --dry-run`. To regenerate the library and aliases, run `python3 tools/scripts/build_question_library.py`, then rebuild the dashboard index with `python3 tools/scripts/build_search_index.py`.
 
 ## Phase 1 — Foundations and core interview batches
 

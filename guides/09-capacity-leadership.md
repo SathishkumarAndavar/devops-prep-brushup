@@ -96,7 +96,7 @@ sequenceDiagram
 
 The incident lead owns coordination and decisions; the technical lead owns investigation and execution. One person can hold multiple roles in a small incident, but separate communications from hands-on changes when the incident grows. Keep hypotheses and confirmed facts visibly distinct.
 
-Related: [capacity Q161–Q200](../read.html?path=supplemental-practice/16-capacity-reliability-leadership/README.md), [Principal SRE bank](../read.html?path=phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [answer framework](../read.html?path=preparation/02-answer-frameworks.md).
+Related: [capacity Q161–Q200](../read.html?path=archive/supplemental-practice/16-capacity-reliability-leadership/README.md), [Principal SRE bank](../read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md), [answer framework](../read.html?path=guides/02-answer-frameworks.md).
 
 ## Principal-level capacity and incident questions
 
