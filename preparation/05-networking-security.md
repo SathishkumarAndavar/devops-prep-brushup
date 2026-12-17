@@ -1,5 +1,25 @@
 # Networking and security: follow the packet and the identity
 
+## Topic map
+
+- **Network request path**
+  - [Request path](#request-path)
+  - [DNS, TCP, and TLS sequence](#dns-tcp-and-tls-explanation)
+  - [DNS records and load-balancer algorithms](#dns-record-types-what-each-one-answers)
+  - [Cloud network design questions](#cloud-network-design-questions)
+- **Cryptography and transport security**
+  - [TLS 1.2 and TLS 1.3 handshakes](#tls-12-vs-tls-13-complete-handshake-walkthrough)
+  - [Symmetric vs. asymmetric encryption](#symmetric-vs-asymmetric-encryption-concise-answer)
+  - [TLS termination and trust boundaries](#tls-termination-and-trust-boundaries)
+- **Identity and security controls**
+  - [Password storage](#password-storage-salts-and-slow-password-hashes)
+  - [Identity and authorization](#identity-and-authorization)
+  - [Security review checklist](#security-review-checklist)
+- **Operations and interview practice**
+  - [Troubleshooting order](#troubleshooting-order)
+  - [Senior networking and security questions](#senior-networking-and-security-interviewer-questions)
+  - [Quick self-check](#quick-self-check)
+
 ## Request path
 
 ```mermaid

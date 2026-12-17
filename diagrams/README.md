@@ -20,7 +20,7 @@ Every preparation guide contains at least one Mermaid diagram. The guides includ
 | Kubernetes | Control plane, Pod lifecycle, rollout diagnosis, probes, and disruption policy | [Kubernetes](../read.html?path=preparation/04-kubernetes.md) |
 | Networking and security | DNS/TCP/TLS, TLS 1.2/1.3 messages, balancing, identity, and trust boundaries | [Networking and security](../read.html?path=preparation/05-networking-security.md) |
 | CI/CD and GitOps | Immutable artifact promotion, rollout gates, and rollback | [CI/CD and GitOps](../read.html?path=preparation/06-cicd-gitops.md) |
-| Observability and SRE | Telemetry path, incident flow, and SLO-to-action loop | [Observability and SRE](../read.html?path=preparation/07-observability-sre.md) |
+| Observability and SRE | Telemetry path, Prometheus scrape/query/alerting, incident flow, and SLO-to-action loop | [Observability and SRE](../read.html?path=preparation/07-observability-sre.md) |
 | Data and disaster recovery | Replication/failover, Redis synchronization, and recovery decisions | [Data and DR](../read.html?path=preparation/08-data-dr.md) |
 | Capacity and leadership | Workload-to-node scale-out path, lag, and incident roles | [Capacity and leadership](../read.html?path=preparation/09-capacity-leadership.md) |
 | Specialist topics | Mesh request path, Cassandra write path, JVM memory, Ansible rollout, and variable flow/idempotency | [Specialist route map](../read.html?path=preparation/10-specializations.md) |

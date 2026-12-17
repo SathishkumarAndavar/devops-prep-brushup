@@ -22,6 +22,30 @@ flowchart LR
 
 Metrics answer “how often/how many,” logs give event detail, and traces connect work across a request path. Correlate them with consistent service, environment, region, and trace identifiers. Keep labels bounded; high-cardinality identifiers can make metric storage expensive or unusable.
 
+### Prometheus scrape, query, and alert path
+
+```mermaid
+flowchart LR
+    SD[Service discovery] -->|target list| PROM[Prometheus per cluster]
+    APP[Instrumented app metrics] -->|scrape| PROM
+    EXP[Node and application exporters] -->|scrape| PROM
+    PROM --> TSDB[(Local TSDB and WAL)]
+    TSDB --> QUERY[PromQL query engine]
+    PROM --> RULES[Recording and alerting rules]
+    RULES -->|firing alerts| AM[Alertmanager]
+    AM -->|group, deduplicate, route| ONCALL[On-call / ticket / chat]
+    GRAF[Grafana] -->|PromQL queries| QUERY
+    PROM -->|remote write or compatible shipping| LONG[(Long-term metrics store)]
+    OTEL[OpenTelemetry Collector] --> LOGS[(Log backend)]
+    OTEL --> TRACES[(Trace backend)]
+    GRAF -->|query| LONG
+    GRAF -->|query| LOGS
+    GRAF -->|query| TRACES
+    APP -. trace context and exemplars .-> TRACES
+```
+
+Prometheus discovers targets, scrapes their metrics, and stores time series in its local TSDB. PromQL powers dashboards and recording rules; alerting rules send firing alerts to Alertmanager, which groups, deduplicates, silences, and routes notifications. Grafana queries data sources rather than acting as the metrics database. For many clusters, keep collection close to workloads and use a supported remote-write or query/federation architecture; avoid relying on one central scraper for every target. OpenTelemetry collectors commonly route logs and traces to their own backends, where trace context and exemplars help connect signals.
+
 ## SLI, SLO, SLA, and error budget
 
 - **SLI:** measured service behavior, such as eligible successful requests divided by all eligible requests, or requests within a latency threshold.

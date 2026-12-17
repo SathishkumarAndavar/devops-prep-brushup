@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 566-609. Original numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Start with the [observability and SRE guide](../../read.html?path=preparation/07-observability-sre.md), then test the response path with the [runbook drills](../../read.html?path=preparation/12-labs-and-runbooks.md).
+**Study companion:** Start with the [observability and SRE guide](../../read.html?path=preparation/07-observability-sre.md), including its [detailed Prometheus scrape, query, and alert diagram](../../read.html?path=preparation/07-observability-sre.md&anchor=prometheus-scrape-query-and-alert-path), then test the response path with the [runbook drills](../../read.html?path=preparation/12-labs-and-runbooks.md).
 
 ## Visual companion
 
