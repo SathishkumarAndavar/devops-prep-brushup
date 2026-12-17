@@ -9,7 +9,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / "search-index.json"
 GITHUB = "https://github.com/SathishkumarAndavar/devops-prep-brushup/blob/main/"
 MAX_CHARS = 4200
@@ -23,14 +23,6 @@ QUESTION_STARTERS = (
     "tell me ", "a ", "an ", "your ", "assume ", "given ", "consider ",
     "suppose ", "you have ", "you are ", "a service ", "a system ", "write ",
 )
-ARCHIVE_ROOTS = {
-    "phase-1-foundations-and-core-batches",
-    "phase-2-cloud-platform-sre-and-architecture",
-    "phase-3-advanced-specializations-and-resume",
-    "supplemental-practice",
-}
-
-
 def heading_slug(value: str) -> str:
     value = re.sub(r"<[^>]+>", "", value)
     value = re.sub(r"[`*_]", "", value).lower()
@@ -317,9 +309,7 @@ def document_entries(path: Path) -> list[dict[str, str]]:
 def should_index(path: Path) -> bool:
     relative = path.relative_to(ROOT).as_posix()
     parts = relative.split("/")
-    if len(parts) > 2 and parts[0] in ARCHIVE_ROOTS:
-        return False
-    if parts[0] == "source-archive" and len(parts) > 1:
+    if parts[0] == "archive":
         return False
     if parts[:2] == ["question-library", "by-source"]:
         return False

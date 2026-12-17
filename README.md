@@ -1,6 +1,6 @@
 # DevOps and SRE interview preparation
 
-This repository is organized for preparation first and source lookup second. The searchable dashboard gives you topic routes, while the curated curriculum supplies study order, explanations, diagrams, practice drills, and mock interview prompts. Full-text search covers the Markdown guides and question banks; use your PDF viewer to search the supplied PDF. Historical source material remains available as reference material.
+This repository is organized for preparation first and source lookup second. The searchable dashboard gives you topic routes, while the curated guides supply study order, explanations, diagrams, practice drills, and mock interview prompts. Full-text search covers the guides and topic-first question library; use your PDF viewer to search the supplied PDF. Historical source material remains available in the archive.
 
 ## Start here
 
@@ -57,7 +57,7 @@ The supplied [Interview Preparation Plan PDF](resources/source-materials/Intervi
 - No inferred answers or replacement diagrams are presented as original source.
 - Contact details are redacted in the public Markdown extracts.
 - New material must be clearly labelled **Supplemental** or **Reconstructed**.
-- The seven source-archive parts remain available as a page-ordered audit trail.
+- The seven [archived source-record parts](read.html?path=archive/source-records/README.md) remain available as a page-ordered audit trail.
 
 ## Folder map
 
@@ -71,15 +71,18 @@ The supplied [Interview Preparation Plan PDF](resources/source-materials/Intervi
 | `archive/historical/phase-1-foundations-and-core-batches/`, `archive/historical/phase-2-cloud-platform-sre-and-architecture/`, `archive/historical/phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
 | `archive/supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
 | `tools/practice/` | Offline interactive scenario drill and practice instructions |
+| `tools/scripts/` | Question-library and search-index generators |
+| `resources/` | Diagrams and supplied source material |
 | `resources/diagrams/` | Editable supplemental architecture and incident-flow diagrams |
 | `resources/source-materials/` | Supplied PDF and extracted visual references |
 | `archive/source-records/` | Page-ordered source extracts and audit trail |
+| `archive/SOURCE_INVENTORY.md` | Historical source edition and completeness audit |
 
 ## Repository references
 
 - [Phase map and source coverage](read.html?path=archive/source-records/README.md)
 - [Progress tracker](read.html?path=PROGRESS.md)
-- [Source inventory](read.html?path=SOURCE_INVENTORY.md)
+- [Source inventory](read.html?path=archive/SOURCE_INVENTORY.md)
 - [Architecture and flow diagrams](read.html?path=resources/diagrams/README.md)
 - [Preparation curriculum](read.html?path=guides/README.md)
 - [Topic-first question library](read.html?path=question-library/README.md)

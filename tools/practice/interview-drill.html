@@ -109,7 +109,7 @@
 </head>
 <body>
   <main>
-    <a class="home-link" href="../index.html">← Return to the topic dashboard</a>
+    <a class="home-link" href="../../index.html">← Return to the topic dashboard</a>
     <header>
       <p class="eyebrow">Offline interview practice</p>
       <h1>Practice the reasoning, not the script.</h1>
@@ -153,7 +153,7 @@
       </div>
       <h2 class="prompt" id="question-title"></h2>
       <p class="scenario" id="scenario"></p>
-      <a class="study-link" id="study-guide-link" href="../guides/README.md">Open the detailed study guide →</a>
+      <a class="study-link" id="study-guide-link" href="../../guides/README.md">Open the detailed study guide →</a>
 
       <div class="answer-tools" aria-label="Answer timer and cues">
         <span class="timer" id="timer" role="timer" aria-label="Two minutes remaining">02:00</span>
@@ -240,32 +240,32 @@
     ];
 
     const topics = [
-      { name: "System design", focus: "Requirements, request paths, failure domains, and trade-offs.", guide: "../guides/03-system-design.md", bank: "../archive/historical/phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md" },
-      { name: "Linux", focus: "Processes, memory, networking, storage, and host troubleshooting.", guide: "../guides/12-labs-and-runbooks.md", bank: "../archive/historical/phase-1-foundations-and-core-batches/05-linux-troubleshooting/README.md" },
-      { name: "Networking", focus: "DNS, TLS, load balancing, routing, and request flow.", guide: "../guides/05-networking-security.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md" },
-      { name: "Kubernetes", focus: "Control-plane lifecycle, rollout, workload health, and cluster operations.", guide: "../guides/04-kubernetes.md", bank: "../archive/historical/phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md" },
-      { name: "Kubernetes scheduling and compute", focus: "Pod placement, GKE/EKS capacity choices, architecture compatibility, and disruption policy.", guide: "../guides/platform/kubernetes-scheduling-compute.md", bank: "../archive/historical/phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md" },
-      { name: "Security", focus: "Identity, supply chain, permissions, and containment.", guide: "../guides/05-networking-security.md", bank: "../archive/historical/phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md" },
-      { name: "Cloud platforms", focus: "AWS, Google Cloud, and Azure service boundaries, networking, and Terraform.", guide: "../guides/14-cloud-platforms-and-networking.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md" },
-      { name: "Cloud object storage", focus: "GCS locations, storage classes, protection, recovery, and workload identity.", guide: "../guides/platform/cloud-object-storage.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
-      { name: "CI/CD and GitOps", focus: "Reproducible delivery, reconciliation, rollout, and rollback.", guide: "../guides/06-cicd-gitops.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md" },
-      { name: "Observability", focus: "Metrics, traces, logs, cardinality, and useful signals.", guide: "../guides/07-observability-sre.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md" },
-      { name: "Databases", focus: "Data models, replication, backup, recovery, and query patterns.", guide: "../guides/08-data-dr.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
-      { name: "Cache consistency", focus: "Redis/database authority, invalidation, stale reads, and recovery.", guide: "../guides/platform/cache-consistency.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
-      { name: "Data and disaster recovery", focus: "Backup, restore, replication, failover, RTO, and RPO.", guide: "../guides/08-data-dr.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
-      { name: "SRE and capacity", focus: "Sizing, overload, autoscaling, SLOs, and resilience.", guide: "../guides/09-capacity-leadership.md", bank: "../archive/supplemental-practice/16-capacity-reliability-leadership/README.md" },
-      { name: "AI/ML foundations", focus: "Model selection, error costs, data leakage, evaluation metrics, baselines, and drift.", guide: "../guides/ai/01-foundations/README.md", bank: "../archive/historical/phase-1-foundations-and-core-batches/04-expanded-500-question-bank/README.md" },
-      { name: "MLOps", focus: "Reproducible training, lineage, registries, evaluation gates, promotion, monitoring, and rollback.", guide: "../guides/ai/02-mlops/README.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
-      { name: "LLM systems", focus: "Inference queues, prefill/decode, token budgets, batching, KV cache, GPU capacity, and serving SLOs.", guide: "../guides/ai/03-llm-inference/README.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
-      { name: "RAG", focus: "Ingestion, chunking, retrieval, ranking, ACLs, citations, freshness, and evaluation.", guide: "../guides/ai/04-rag/README.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
-      { name: "Vector databases", focus: "Embeddings, ANN, recall/latency trade-offs, metadata filters, hybrid search, and index operations.", guide: "../guides/ai/05-vector-databases/README.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
-      { name: "Agents and AIOps", focus: "Tool boundaries, incident assistants, approvals, evaluation, and audit.", guide: "../guides/ai/06-agents-aiops/README.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
-      { name: "Cassandra", focus: "Partitioning, consistency, hot keys, and distributed operations.", guide: "../guides/specializations/cassandra.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md" },
-      { name: "JVM", focus: "Heap, garbage collection, native memory, and latency.", guide: "../guides/specializations/jvm-operations.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md" },
-      { name: "Service mesh", focus: "Retries, timeouts, traffic policy, and failure amplification.", guide: "../guides/specializations/service-mesh.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md" },
-      { name: "Automation and hybrid cloud", focus: "Ansible, idempotence, secrets, and mixed environments.", guide: "../guides/specializations/ansible.md", bank: "../archive/historical/phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md" },
-      { name: "Leadership", focus: "Incident command, platform adoption, and technical influence.", guide: "../guides/09-capacity-leadership.md", bank: "../archive/historical/phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md" },
-      { name: "Resume and project stories", focus: "Evidence, impact, technical decisions, and personal contribution.", guide: "../guides/11-mock-interview.md", bank: "../archive/supplemental-practice/17-resume-based-interview/README.md" }
+      { name: "System design", focus: "Requirements, request paths, failure domains, and trade-offs.", guide: "../../guides/03-system-design.md", bank: "../../archive/historical/phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md" },
+      { name: "Linux", focus: "Processes, memory, networking, storage, and host troubleshooting.", guide: "../../guides/12-labs-and-runbooks.md", bank: "../../archive/historical/phase-1-foundations-and-core-batches/05-linux-troubleshooting/README.md" },
+      { name: "Networking", focus: "DNS, TLS, load balancing, routing, and request flow.", guide: "../../guides/05-networking-security.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md" },
+      { name: "Kubernetes", focus: "Control-plane lifecycle, rollout, workload health, and cluster operations.", guide: "../../guides/04-kubernetes.md", bank: "../../archive/historical/phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md" },
+      { name: "Kubernetes scheduling and compute", focus: "Pod placement, GKE/EKS capacity choices, architecture compatibility, and disruption policy.", guide: "../../guides/platform/kubernetes-scheduling-compute.md", bank: "../../archive/historical/phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md" },
+      { name: "Security", focus: "Identity, supply chain, permissions, and containment.", guide: "../../guides/05-networking-security.md", bank: "../../archive/historical/phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md" },
+      { name: "Cloud platforms", focus: "AWS, Google Cloud, and Azure service boundaries, networking, and Terraform.", guide: "../../guides/14-cloud-platforms-and-networking.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md" },
+      { name: "Cloud object storage", focus: "GCS locations, storage classes, protection, recovery, and workload identity.", guide: "../../guides/platform/cloud-object-storage.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
+      { name: "CI/CD and GitOps", focus: "Reproducible delivery, reconciliation, rollout, and rollback.", guide: "../../guides/06-cicd-gitops.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md" },
+      { name: "Observability", focus: "Metrics, traces, logs, cardinality, and useful signals.", guide: "../../guides/07-observability-sre.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md" },
+      { name: "Databases", focus: "Data models, replication, backup, recovery, and query patterns.", guide: "../../guides/08-data-dr.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
+      { name: "Cache consistency", focus: "Redis/database authority, invalidation, stale reads, and recovery.", guide: "../../guides/platform/cache-consistency.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
+      { name: "Data and disaster recovery", focus: "Backup, restore, replication, failover, RTO, and RPO.", guide: "../../guides/08-data-dr.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md" },
+      { name: "SRE and capacity", focus: "Sizing, overload, autoscaling, SLOs, and resilience.", guide: "../../guides/09-capacity-leadership.md", bank: "../../archive/supplemental-practice/16-capacity-reliability-leadership/README.md" },
+      { name: "AI/ML foundations", focus: "Model selection, error costs, data leakage, evaluation metrics, baselines, and drift.", guide: "../../guides/ai/01-foundations/README.md", bank: "../../archive/historical/phase-1-foundations-and-core-batches/04-expanded-500-question-bank/README.md" },
+      { name: "MLOps", focus: "Reproducible training, lineage, registries, evaluation gates, promotion, monitoring, and rollback.", guide: "../../guides/ai/02-mlops/README.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
+      { name: "LLM systems", focus: "Inference queues, prefill/decode, token budgets, batching, KV cache, GPU capacity, and serving SLOs.", guide: "../../guides/ai/03-llm-inference/README.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
+      { name: "RAG", focus: "Ingestion, chunking, retrieval, ranking, ACLs, citations, freshness, and evaluation.", guide: "../../guides/ai/04-rag/README.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
+      { name: "Vector databases", focus: "Embeddings, ANN, recall/latency trade-offs, metadata filters, hybrid search, and index operations.", guide: "../../guides/ai/05-vector-databases/README.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
+      { name: "Agents and AIOps", focus: "Tool boundaries, incident assistants, approvals, evaluation, and audit.", guide: "../../guides/ai/06-agents-aiops/README.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md" },
+      { name: "Cassandra", focus: "Partitioning, consistency, hot keys, and distributed operations.", guide: "../../guides/specializations/cassandra.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md" },
+      { name: "JVM", focus: "Heap, garbage collection, native memory, and latency.", guide: "../../guides/specializations/jvm-operations.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md" },
+      { name: "Service mesh", focus: "Retries, timeouts, traffic policy, and failure amplification.", guide: "../../guides/specializations/service-mesh.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md" },
+      { name: "Automation and hybrid cloud", focus: "Ansible, idempotence, secrets, and mixed environments.", guide: "../../guides/specializations/ansible.md", bank: "../../archive/historical/phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md" },
+      { name: "Leadership", focus: "Incident command, platform adoption, and technical influence.", guide: "../../guides/09-capacity-leadership.md", bank: "../../archive/historical/phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md" },
+      { name: "Resume and project stories", focus: "Evidence, impact, technical decisions, and personal contribution.", guide: "../../guides/11-mock-interview.md", bank: "../../archive/supplemental-practice/17-resume-based-interview/README.md" }
     ];
 
     const guidedOrder = ["system-design", "linux-oom", "dns-failover", "tls-handshake", "lb-websocket", "pdb-priority", "autopilot-pending", "supply-chain", "gcs-access", "gcs-bucket", "aws-node-types", "graviton", "gitops-drift", "otel-cardinality", "db-choice", "redis-race", "replica-lag", "dr-restore", "capacity-math", "autoscale-overload", "ai-foundations", "mlops-release", "llm-serving", "rag-quality", "vector-search", "aiops-false-positive", "cassandra-hot-partition", "jvm-gc", "mesh-retries", "ansible-hybrid", "incident-lead", "leadership-platform", "resume-impact"];
@@ -306,8 +306,8 @@
 
     function markdownReaderUrl(relativePath) {
       const target = new URL(relativePath, location.href);
-      const siteRoot = new URL("../", location.href).pathname;
-      const reader = new URL("../read.html", location.href);
+      const siteRoot = new URL("../../", location.href).pathname;
+      const reader = new URL("../../read.html", location.href);
       reader.searchParams.set("path", decodeURIComponent(target.pathname.slice(siteRoot.length)));
       if (target.hash) reader.searchParams.set("anchor", decodeURIComponent(target.hash.slice(1)));
       return reader.href;
@@ -407,7 +407,7 @@
       category.textContent = question.topic;
       const topicInfo = topics.find((item) => item.name === question.topic);
       const studyGuide = document.getElementById("study-guide-link");
-      studyGuide.href = markdownReaderUrl(topicInfo ? topicInfo.guide : "../guides/README.md");
+      studyGuide.href = markdownReaderUrl(topicInfo ? topicInfo.guide : "../../guides/README.md");
       studyGuide.textContent = `Open ${question.topic} study guide →`;
       level.textContent = `${question.level} · 2 minutes`;
       const pool = activePool();

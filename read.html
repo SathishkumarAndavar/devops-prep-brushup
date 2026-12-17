@@ -42,7 +42,15 @@
         const raw = link.getAttribute("href");
         if (!raw || raw.startsWith("#") || /^(https?:|mailto:|tel:|javascript:)/i.test(raw)) return;
         const resolved = new URL(raw, new URL(path, location.href));
-        if (resolved.origin !== location.origin || !resolved.pathname.toLowerCase().endsWith(".md")) return;
+        if (resolved.origin !== location.origin) return;
+        if (resolved.pathname.toLowerCase().endsWith("/read.html")) {
+          const reader = new URL("read.html", location.href);
+          reader.search = resolved.search;
+          reader.hash = resolved.hash;
+          link.href = reader.href;
+          return;
+        }
+        if (!resolved.pathname.toLowerCase().endsWith(".md")) return;
         const base = new URL("read.html", location.href);
         const targetPath = new URL(raw.split("#")[0], new URL(path, location.href)).pathname;
         const siteRoot = new URL(".", location.href).pathname;
