@@ -288,26 +288,27 @@ def document_entries(path: Path) -> list[dict[str, str]]:
         sections = [("Document", "", lines, 1)]
 
     entries: list[dict[str, object]] = []
-    is_canonical_question = relative.startswith("question-library/topics/")
+    if relative.startswith("question-library/topics/"):
+        return question_entries(path, page_title, "Canonical question", lines, 1)
+
     for section, anchor, section_lines, first_line in sections:
         content = plain_text("\n".join(section_lines))
         chunks = split_text(content)
-        if not is_canonical_question:
-            for index, chunk in enumerate(chunks, start=1):
-                suffix = f" · part {index}" if len(chunks) > 1 else ""
-                url = quote(relative, safe="/-._~")
-                if anchor:
-                    url += "#" + quote(anchor, safe="-_~")
-                entries.append({
-                    "kind": "section",
-                    "title": page_title,
-                    "section": f"{section}{suffix}",
-                    "path": relative,
-                    "url": url,
-                    "guide_url": (GITHUB + url if relative.startswith("preparation/") else GITHUB + quote(relevant_guide(relative, section, "")[0], safe="/-._~") + "#" + quote(relevant_guide(relative, section, "")[1], safe="-_~")),
-                    "source_url": GITHUB + quote(relative, safe="/-._~") + ("#" + quote(anchor, safe="-_~") if anchor else ""),
-                    "content": chunk,
-                })
+        for index, chunk in enumerate(chunks, start=1):
+            suffix = f" · part {index}" if len(chunks) > 1 else ""
+            url = quote(relative, safe="/-._~")
+            if anchor:
+                url += "#" + quote(anchor, safe="-_~")
+            entries.append({
+                "kind": "section",
+                "title": page_title,
+                "section": f"{section}{suffix}",
+                "path": relative,
+                "url": url,
+                "guide_url": (GITHUB + url if relative.startswith("preparation/") else GITHUB + quote(relevant_guide(relative, section, "")[0], safe="/-._~") + "#" + quote(relevant_guide(relative, section, "")[1], safe="-_~")),
+                "source_url": GITHUB + quote(relative, safe="/-._~") + ("#" + quote(anchor, safe="-_~") if anchor else ""),
+                "content": chunk,
+            })
         if not relative.startswith("source-archive/"):
             entries.extend(question_entries(path, page_title, section, section_lines, first_line))
     return entries

@@ -4,6 +4,8 @@ This repository is organized for preparation first and source lookup second. The
 
 ## Start here
 
+For topic-first question practice, start with the [question library](read.html?path=question-library/README.md). It organizes more than 1,700 original-source question records by domain and subtopic; repeated numbering and overlapping source collections are preserved rather than presented as unique questions.
+
 1. Choose a time budget in the [study plan](read.html?path=preparation/01-study-plan.md).
 2. Review the [answer frameworks](read.html?path=preparation/02-answer-frameworks.md).
 3. Work through the [system design guide](read.html?path=preparation/03-system-design.md) and [Kubernetes guide](read.html?path=preparation/04-kubernetes.md).
@@ -62,6 +64,7 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 | Folder | Purpose |
 |---|---|
 | `preparation/` | Curated study map, study plans, core guides, drills, and mock interview plan |
+| `question-library/` | Generated topic/subtopic question files, source-order symlink aliases, and indexes |
 | `preparation/ai/` | Separate AI/ML, MLOps, LLM serving, RAG, vector database, and agents/AIOps learning paths |
 | `preparation/platform/` | Focused guides for Kubernetes scheduling/compute, cloud object storage, and cache consistency |
 | `preparation/specializations/` | Separate service mesh, Cassandra, JVM, and Ansible deep dives |
@@ -79,6 +82,7 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 - [Source inventory](read.html?path=SOURCE_INVENTORY.md)
 - [Architecture and flow diagrams](read.html?path=diagrams/README.md)
 - [Preparation curriculum](read.html?path=preparation/README.md)
+- [Topic-first question library](read.html?path=question-library/README.md)
 
 ## Disclaimer
 

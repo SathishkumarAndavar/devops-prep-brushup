@@ -4,6 +4,10 @@ This is the curated route through the repository for a Lead or Principal DevOps/
 
 Each guide includes senior interviewer scenarios with answer cues, followed by a short **Quick self-check**. Answer aloud, draw the relevant flow where useful, explain trade-offs, and name the evidence or assumption that would change your design. The dashboard search opens these prompts in a focused walkthrough alongside the matching guide and diagrams.
 
+## Topic-first question library
+
+Use the [question library](../read.html?path=question-library/README.md) to browse the original question-and-answer records by DevOps, cloud, CI/CD, IaC, Kubernetes, AI, observability, data, security, and other subtopics. Its source-order aliases retain provenance; overlapping batches and repeated numbering are intentionally not deduplicated.
+
 ## Start here
 
 1. [Choose a study plan](../read.html?path=preparation/01-study-plan.md) for the time you have.

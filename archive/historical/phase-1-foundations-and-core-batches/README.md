@@ -2,6 +2,8 @@
 
 Original pages 1–428. Every topic is kept in a separate folder; no question sets are merged.
 
+For cross-topic study, use the [topic-first question library](../read.html?path=question-library/README.md). This phase remains unchanged as the historical source archive.
+
 ## Visual study aids
 
 Topic pages include a **Visual companion** section where the supplied PDF has a relevant diagram. Browse the [source visual index](../read.html?path=source-materials/visuals/README.md) for Kubernetes, networking, security, and system-design images. The [editable request path, sequence, and incident flow](../read.html?path=diagrams/production-request-path.md) provides a consistent end-to-end walkthrough. Supplied-PDF physical page numbers refer to its 775-page edition; the ranges below refer to the separate historical 922-page edition.

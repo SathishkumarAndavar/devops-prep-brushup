@@ -2,6 +2,8 @@
 
 Original pages 429–704. Batch numbering and topic boundaries are preserved.
 
+For cross-topic study, use the [topic-first question library](../read.html?path=question-library/README.md). This phase remains unchanged as the historical source archive.
+
 ## Visual study aids
 
 Topic pages include a **Visual companion** section where the supplied PDF has a relevant diagram. Browse the [source visual index](../read.html?path=source-materials/visuals/README.md) for cloud networking, DNS/TLS, CI/CD, observability, and disaster-recovery images. The [editable request path, sequence, and incident flow](../read.html?path=diagrams/production-request-path.md) connects service behavior with incident triage. Supplied-PDF physical page numbers refer to its 775-page edition; the ranges below refer to the separate historical 922-page edition.

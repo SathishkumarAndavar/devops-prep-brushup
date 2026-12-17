@@ -7,7 +7,6 @@ import argparse
 import json
 import os
 import re
-import sys
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -193,14 +192,14 @@ def strong_match(text: str, terms: tuple[str, ...]) -> bool:
     return any(term in text for term in terms)
 
 
-def classify(question: Question, excerpt: str) -> tuple[str, str]:
-    text = f"{question.text} {question.section} {excerpt[:900]}".lower()
+def classify(question: Question) -> tuple[str, str]:
+    text = f"{question.text} {question.section}".lower()
     source = question.source.lower()
     security_terms = ("security", "rbac", "iam", "secret", "encrypt", "vulnerability", "supply chain", "pod security")
-    k8s_terms = ("kubernetes", "k8s", "pod ", "pods ", "cluster", "kubelet", "kubectl", "deployment", "statefulset", "daemonset")
+    k8s_terms = ("kubernetes", "k8s", "pod ", "pods ", "kubelet", "kubectl", "statefulset", "daemonset", "cni", "helm")
     network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking")
     obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "error budget")
-    data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo")
+    data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid")
 
     if "18-cassandra" in source or "cassandra" in text:
         return "data", "cassandra"
@@ -218,13 +217,13 @@ def classify(question: Question, excerpt: str) -> tuple[str, str]:
     ai_source = "17-ai-llm-aiops" in source
     ai_terms = ("aiops", "machine learning", "deep learning", "llm", "rag", "vector database", "embedding", "agent", "model registry", "inference")
     if ai_source or strong_match(text, ai_terms):
-        if strong_match(text, ("vector database", "vector db", "ann index", "nearest neighbor")):
+        if strong_match(text, ("vector database", "vector db", "vector similarity", "ann index", "nearest neighbor", "embedding")):
             return "ai", "vector-databases"
         if strong_match(text, ("retrieval-augmented", "retrieval augmented", "rag", "chunking", "reranking")):
             return "ai", "rag"
-        if strong_match(text, ("agent", "tool calling", "aiops", "incident assistant", "remediation approval")):
+        if strong_match(text, ("agent", "tool calling", "aiops", "incident assistant", "remediation approval", "incident root cause analysis", "ai-powered troubleshooting", "automated incident remediation", "correlate logs", "mcp")):
             return "ai", "agents-aiops"
-        if strong_match(text, ("mlops", "model registry", "training pipeline", "model drift", "model lifecycle")):
+        if strong_match(text, ("mlops", "model registry", "training pipeline", "model drift", "model lifecycle", "pretraining", "fine-tuning", "model training", "model deployment", "model evaluation")):
             return "ai", "mlops"
         if strong_match(text, ("llm", "transformer", "token", "kv cache", "quantization", "gpu inference", "model serving")):
             return "ai", "llm-inference"
@@ -240,7 +239,8 @@ def classify(question: Question, excerpt: str) -> tuple[str, str]:
     if strong_match(text, ("azure", "aks", "vnet", "azure resource manager", "blob storage")):
         return "cloud", "azure"
 
-    if strong_match(text, k8s_terms):
+    k8s_source = any(marker in source for marker in ("07-containers-kubernetes", "08-kubernetes", "09-kubernetes"))
+    if strong_match(text, k8s_terms) or (k8s_source and "deployment" in text):
         if strong_match(text, security_terms):
             return "kubernetes", "security"
         if strong_match(text, ("network", "cni", "coredns", "ingress", "service", "dns", "networkpolicy")):
@@ -248,6 +248,11 @@ def classify(question: Question, excerpt: str) -> tuple[str, str]:
         if strong_match(text, ("scheduler", "scheduling", "pending", "node selector", "affinity", "taint", "toleration", "autoscal")):
             return "kubernetes", "operations-scheduling"
         return "kubernetes", "architecture"
+
+    if strong_match(text, ("software supply chain", "supply-chain", "sbom", "image signing", "cosign", "provenance", "artifact trust")):
+        return "security", "supply-chain"
+    if strong_match(text, security_terms):
+        return "security", "identity-secrets"
 
     if strong_match(text, obs_terms) or "13-observability" in source:
         if strong_match(text, ("prometheus", "promql", "alertmanager", "grafana", "exporter")):
@@ -265,15 +270,17 @@ def classify(question: Question, excerpt: str) -> tuple[str, str]:
             return "data", "disaster-recovery"
         return "data", "databases"
 
-    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "shell")):
+    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call")):
         return "devops", "linux"
     if strong_match(text, network_terms):
         if strong_match(text, ("aws", "gcp", "google cloud", "azure", "vpc", "vnet", "terraform")):
             return "cloud", "networking"
         return "devops", "networking"
-    if strong_match(text, ("capacity", "autoscal", "overload", "throughput", "saturation", "performance engineering")):
+    if strong_match(text, ("capacity", "autoscal", "overload", "throughput", "saturation", "performance engineering", "traffic spike", "traffic surge", "10x traffic", "peak load", "load spike")):
         return "leadership", "capacity"
-    if strong_match(text, ("incident", "postmortem", "leadership", "principal engineer", "stakeholder", "resume", "career story")):
+    if strong_match(text, ("highly available", "scalable distributed system", "system design", "architecture design", "multi-region application", "design a distributed")):
+        return "devops", "system-design"
+    if strong_match(text, ("incident", "postmortem", "leadership", "principal engineer", "stakeholder", "resume", "career story", "cascading failure", "reliability over feature")):
         return ("leadership", "resume-stories") if strong_match(text, ("resume", "project story", "achievement")) else ("leadership", "incident-leadership")
     if "22-capacity" in source:
         return "leadership", "capacity"
@@ -377,16 +384,17 @@ def render_question_file(question: Question, excerpt: str, category: str, subtop
     category_label = CATEGORIES[category]["label"]
     subtopic_label, guide_path = CATEGORIES[category]["subtopics"][subtopic]
     destination = topic_question_path(question, category, subtopic)
-    source_url = read_url(destination.parent, "question.html", f"path={quote(question.source, safe='/')}&line={question.line}")
+    source_url = read_url(destination.parent, "read.html", f"path={quote(question.source, safe='/')}")
     guide_url = read_url(destination.parent, "read.html", f"path={quote(guide_path, safe='/')}")
     source_name = source_title(question.source)
     return (
         f"{GENERATED_MARKER}\n"
-        f"# Q{question.number} · {question.text}\n\n"
+        f"# Interview question record\n\n"
+        f"Q{question.number}. {question.text}\n\n"
         f"**Topic:** {category_label} → {subtopic_label}  \n"
         f"**Source set:** {source_name}  \n"
         f"**Record ID:** `{question.record_id}`  \n"
-        f"**Original source:** [Open the original question at line {question.line}]({source_url})  \n"
+        f"**Original source:** [Open the original source set (question starts at line {question.line})]({source_url})  \n"
         f"**Study guide:** [Open the related guide]({guide_url})\n\n"
         "---\n\n"
         "## Original question and answer\n\n"
@@ -494,20 +502,21 @@ def build(dry_run: bool) -> int:
         raise RuntimeError("No source questions were found; refusing to generate an empty library.")
 
     records_by_source: dict[str, list[Question]] = defaultdict(list)
+    for question in questions:
+        records_by_source[question.source].append(question)
+    for rows in records_by_source.values():
+        rows.sort(key=lambda item: item.line)
+
     placements: dict[str, tuple[str, str]] = {}
     counts: Counter[tuple[str, str]] = Counter()
     source_counts: Counter[str] = Counter()
     for question in questions:
-        records_by_source[question.source].append(question)
-        excerpt = source_excerpt(question, records_by_source_placeholder := {question.source: questions_for_source(questions, question.source)})
-        category, subtopic = classify(question, excerpt)
+        category, subtopic = classify(question)
         if category not in CATEGORIES or subtopic not in CATEGORIES[category]["subtopics"]:
             raise RuntimeError(f"Unknown category for {question.record_id}: {category}/{subtopic}")
         placements[question.record_id] = (category, subtopic)
         counts[(category, subtopic)] += 1
         source_counts[question.source] += 1
-    for rows in records_by_source.values():
-        rows.sort(key=lambda item: item.line)
 
     if dry_run:
         print(f"Found {len(questions):,} source question records across {len(source_counts)} source files.")
@@ -518,6 +527,9 @@ def build(dry_run: bool) -> int:
                 for subtopic, (label, _) in meta["subtopics"].items():
                     if counts[(category, subtopic)]:
                         print(f"  {label}: {counts[(category, subtopic)]}")
+        print("Source files:")
+        for source, count in sorted(source_counts.items()):
+            print(f"  {source}: {count}")
         return len(questions)
 
     for question in questions:
@@ -532,6 +544,7 @@ def build(dry_run: bool) -> int:
         ensure_generated_file(ROOT / relative, content)
 
     manifest = {
+        "generated_by": "scripts/build_question_library.py",
         "record_count": len(questions),
         "symlink_count": len(questions),
         "by_category": {
@@ -546,15 +559,15 @@ def build(dry_run: bool) -> int:
         "by_source": dict(sorted(source_counts.items())),
     }
     manifest_path = OUTPUT / "manifest.json"
+    if manifest_path.exists():
+        existing_manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        if existing_manifest.get("generated_by") != "scripts/build_question_library.py":
+            raise RuntimeError(f"Refusing to overwrite a non-generated file: {manifest_path.relative_to(ROOT)}")
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Generated {len(questions):,} canonical question files and {len(questions):,} source aliases.")
     print(f"Wrote {len(render_indexes(questions, placements))} topic/source indexes and {manifest_path.relative_to(ROOT)}.")
     return len(questions)
-
-
-def questions_for_source(questions: list[Question], source: str) -> list[Question]:
-    return sorted((item for item in questions if item.source == source), key=lambda item: item.line)
 
 
 def main() -> None:
