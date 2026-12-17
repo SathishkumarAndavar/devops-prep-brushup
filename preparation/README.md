@@ -16,7 +16,8 @@ Each guide includes senior interviewer scenarios with answer cues, followed by a
 8. Use the [node selection, cloud storage, and cache guide](../read.html?path=preparation/13-node-selection-storage-cache.md) for GKE Autopilot hardware fallbacks, AWS EKS instance types, GCS buckets, Redis/database consistency, and PDB vs. PriorityClass.
 9. Use the [AWS, Google Cloud, and Azure comparison](../read.html?path=preparation/14-cloud-platforms-and-networking.md) for network paths, Terraform interpolation/state/collection questions, and VPN types and failover.
 10. Use the [open-source platform ecosystem guide](../read.html?path=preparation/15-open-source-platform-ecosystem.md) to connect infrastructure, Kubernetes networking, GitOps, policy, software supply-chain security, and observability projects.
-11. Use the [interactive interview drill](../read.html?path=practice-tools/README.md) to practice scenarios aloud, reveal follow-up cues, and track self-scores locally.
+11. Study [AI/ML, MLOps, LLM inference, RAG, vector databases, and agents](../read.html?path=preparation/ai/README.md) as separate systems with separate evaluation and failure modes.
+12. Use the [interactive interview drill](../read.html?path=practice-tools/README.md) to practice scenarios aloud, reveal follow-up cues, and track self-scores locally.
 
 ## Curriculum map
 
@@ -39,9 +40,10 @@ flowchart LR
 | 4 | Delivery | Reproducible builds, artifact safety, GitOps reconciliation, progressive release, and rollback | [CI/CD and GitOps](../read.html?path=phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md) |
 | 5 | SRE and observability | SLIs/SLOs, error budgets, telemetry, alert quality, incident command, and learning | [Observability](../read.html?path=phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md), [Principal SRE](../read.html?path=phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md) |
 | 6 | Data and resilience | Consistency, replication, queues, backup/restore, failover, and RTO/RPO | [Data and DR](../read.html?path=phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md) |
-| 7 | Specialist depth | Service mesh, Cassandra, JVM, automation, AI systems, capacity, and resume evidence | [Phase 3](../read.html?path=phase-3-advanced-specializations-and-resume/README.md), [resume practice](../read.html?path=supplemental-practice/17-resume-based-interview/README.md) |
+| 7 | Specialist depth | Service mesh, Cassandra, JVM, automation, capacity, and resume evidence | [Phase 3](../read.html?path=phase-3-advanced-specializations-and-resume/README.md), [resume practice](../read.html?path=supplemental-practice/17-resume-based-interview/README.md) |
 | 8 | Platform follow-ups | Node placement, cloud storage, cache consistency, disruption budgets, and scheduling priority | [Practical follow-up guide](../read.html?path=preparation/13-node-selection-storage-cache.md) |
 | 9 | Open-source platform engineering | Infrastructure control, CNI/networking, GitOps, policy, artifact trust, telemetry, and platform ownership | [Open-source ecosystem guide](../read.html?path=preparation/15-open-source-platform-ecosystem.md) |
+| 10 | AI systems | AI/ML foundations, MLOps lifecycle, LLM inference, RAG retrieval, vector indexes, and agent safety | [AI engineering map](../read.html?path=preparation/ai/README.md), [historical AI question bank](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) |
 
 ## Source and authorship
 

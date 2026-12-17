@@ -246,31 +246,9 @@ Use `ansible.builtin.command`/`shell` only when a suitable module is unavailable
 
 References: [Ansible playbooks: desired state and idempotency](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html), [Ansible module introduction](https://docs.ansible.com/projects/ansible/latest/module_plugin_guide/modules_intro.html), and [command module behavior](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/command_module.html).
 
-## AI, LLMs, and AIOps
+## AI, ML, LLM systems, and agents
 
-For inference, cover model serving, GPU scheduling, batching, queueing, token limits, latency, cost, model rollout, and fallback. For operational agents, define allowed tools, least privilege, evidence links, human approval for risky actions, audit logs, and a measurable success criterion. Keep deterministic controls around any model-generated action.
-
-```mermaid
-flowchart LR
-    USER[User or alert event] --> AUTH[Identity, input validation, and rate limit]
-    AUTH --> RETRIEVE[Retrieve approved context / runbook]
-    RETRIEVE --> REDACT[Redact secrets and minimize sensitive context]
-    REDACT --> QUEUE[Bounded queue and deadline]
-    QUEUE --> MODEL[Model service: batch, GPU/CPU, token budget]
-    MODEL --> EVAL[Validate output against schema and policy]
-    EVAL --> DECIDE{Action risk}
-    DECIDE -->|Read-only / low risk| SUGGEST[Evidence-linked recommendation]
-    DECIDE -->|Production change / destructive| HUMAN[Human approval + scoped tool]
-    HUMAN --> EXEC[Audited, reversible execution]
-    SUGGEST --> OBS[Measure quality, latency, cost, and unsafe suggestions]
-    EXEC --> OBS
-    MODEL -->|Timeout / unavailable| FALLBACK[Fallback to deterministic runbook or normal on-call]
-    EVAL -->|Invalid or unsafe output| FALLBACK
-```
-
-Separate model inference from action execution. Establish evaluation data, quality thresholds, timeout behavior, fallback, data-retention rules, and a kill switch before giving an agent tools. Treat generated explanations as untrusted until checked against live evidence.
-
-Reference: [AI/LLM/AIOps bank](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md), [LLM inference diagram](../source-materials/visuals/llm-inference-pipeline-p15.jpg), [AIOps diagram](../source-materials/visuals/aiops-architecture-p82.jpg).
+These disciplines have separate lifecycles and design questions, so they now have a dedicated [AI engineering study map](ai/README.md): AI/ML foundations, MLOps, LLM inference, RAG, vector databases, and agents/AIOps. The historical [AI/LLM/AIOps source bank](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains available for original prompts.
 
 ## Cloud providers and IaC
 

@@ -7,7 +7,7 @@ Original pages 705–922. Advanced batch numbering is intentionally independent 
 Topic pages include a **Visual companion** section where the supplied PDF has a relevant diagram. Browse the [source visual index](../read.html?path=source-materials/visuals/README.md) for LLM/AIOps and service-mesh visuals. The [editable request path, sequence, and incident flow](../read.html?path=diagrams/production-request-path.md) is a supplemental reference. Supplied-PDF physical page numbers refer to its 775-page edition; the ranges below refer to the separate historical 922-page edition.
 
 16. [Batch coverage/progress notes](../read.html?path=phase-3-advanced-specializations-and-resume/16-batch-coverage-progress/README.md)
-17. [AI/LLM-driven SRE and AIOps — Batch 11](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md)
+17. [AI/LLM-driven SRE and AIOps — Batch 11 source bank](../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md). For topic-separated study, use the [AI/ML, MLOps, LLM, RAG, vector database, and agent map](../read.html?path=preparation/ai/README.md).
 18. [Cassandra/distributed databases — Batch 12](../read.html?path=phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md)
 19. [Java/Kotlin/JVM — Batch 13](../read.html?path=phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md)
 20. [Istio/Envoy/service mesh — Batch 14](../read.html?path=phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md)

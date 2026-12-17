@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 714-744. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [specialist-topic guide](../../read.html?path=preparation/10-specializations.md) to explain inference constraints and safe AIOps operating boundaries.
+**Study companion:** This file preserves the original combined AI/LLM/AIOps source batch. For clearer topic separation, start at the [AI engineering map](../../read.html?path=preparation/ai/README.md), then choose its AI/ML, MLOps, LLM inference, RAG, vector database, or agent/AIOps guide.
 
 ## Visual companion
 

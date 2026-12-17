@@ -64,6 +64,35 @@ def split_text(value: str) -> list[str]:
 def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     """Map a question/source section to its curated explanation and diagram."""
     haystack = f"{path} {section} {question}".lower()
+    question_text = question.lower()
+    ai_guides = [
+        ("01-ai-ml-foundations.md", "ai/01-ai-ml-foundations.md", "ai-vs-ml-vs-deep-learning"),
+        ("02-mlops-model-lifecycle.md", "ai/02-mlops-model-lifecycle.md", "mlops-lifecycle-and-model-governance"),
+        ("03-llm-systems-and-inference.md", "ai/03-llm-systems-and-inference.md", "llm-architecture-and-inference"),
+        ("04-rag-systems.md", "ai/04-rag-systems.md", "rag-ingestion-to-answer-path"),
+        ("05-vector-databases.md", "ai/05-vector-databases.md", "vector-database-query-and-index-path"),
+        ("06-agents-aiops.md", "ai/06-agents-aiops.md", "agent-execution-boundary"),
+    ]
+    for marker, guide, anchor in ai_guides:
+        if marker in path:
+            return f"preparation/{guide}", anchor
+    # Keep the combined historical question bank, but send each AI question to
+    # the focused guide that explains it. Use question text here so the broad
+    # "AI/ML" section heading does not make every entry look like one topic.
+    if any(term in question_text for term in ("vector database", "vector db", "nearest neighbor", "ann index")):
+        return "preparation/ai/05-vector-databases.md", "vector-database-query-and-index-path"
+    if any(term in question_text for term in ("rag", "retrieval-augmented", "retrieval augmented")):
+        return "preparation/ai/04-rag-systems.md", "rag-ingestion-to-answer-path"
+    if any(term in question_text for term in ("agent", "aiops", "incident remediation", "tool calling")):
+        return "preparation/ai/06-agents-aiops.md", "agent-execution-boundary"
+    if any(term in question_text for term in ("llm", "transformer", "embedding", "quantization", "vllm", "kv cache", "ttft", "inference", "model serving", "gpu workload")):
+        return "preparation/ai/03-llm-systems-and-inference.md", "llm-architecture-and-inference"
+    if any(term in question_text for term in ("mlops", "model registry", "model drift", "training pipeline", "model lifecycle")):
+        return "preparation/ai/02-mlops-model-lifecycle.md", "mlops-lifecycle-and-model-governance"
+    if any(term in question_text for term in ("artificial intelligence", "machine learning", "supervised learning", "unsupervised learning", "deep learning", "classification", "model evaluation")):
+        return "preparation/ai/01-ai-ml-foundations.md", "ai-vs-ml-vs-deep-learning"
+    if "17-ai-llm-aiops" in path:
+        return "preparation/ai/README.md", "choose-the-guide"
     if "14-cloud-platforms-and-networking.md" in path:
         if "terraform" in haystack:
             return "preparation/14-cloud-platforms-and-networking.md", "terraform-expressions-interpolation-and-collection-patterns"
@@ -108,7 +137,7 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         (("jvm", "garbage collection", "kotlin", "java heap"), "preparation/10-specializations.md", "javakotlinjvm-operations"),
         (("istio", "envoy", "service mesh", "mtls"), "preparation/10-specializations.md", "service-mesh-istio-and-envoy"),
         (("ansible", "hybrid cloud", "configuration management"), "preparation/10-specializations.md", "ansible-and-privatehybrid-cloud"),
-        (("aiops", "llm", "inference", "model serving", "gpu scheduling"), "preparation/10-specializations.md", "ai-llms-and-aiops"),
+        (("aiops", "llm", "inference", "model serving", "gpu scheduling"), "preparation/ai/README.md", "choose-the-guide"),
         (("aws vs gcp", "gcp vs azure", "aws vs azure", "cloud provider comparison", "provider comparison"), "preparation/14-cloud-platforms-and-networking.md", "provider-comparison"),
         (("vpc", "vnet", "subnet", "cloud nat", "transit gateway", "expressroute", "interconnect", "direct connect", "private endpoint"), "preparation/14-cloud-platforms-and-networking.md", "provider-comparison"),
         (("terraform", "aws", "gcp", "azure", "cloud platform", "cloud networking"), "preparation/14-cloud-platforms-and-networking.md", "cloud-questions"),
@@ -137,7 +166,7 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         ("14-databases", "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
         ("15-open-source-platform-ecosystem", "preparation/15-open-source-platform-ecosystem.md", "open-source-platform-map"),
         ("15-principal-sre", "preparation/09-capacity-leadership.md", "incident-leadership"),
-        ("17-ai-llm", "preparation/10-specializations.md", "ai-llms-and-aiops"),
+        ("17-ai-llm", "preparation/ai/README.md", "choose-the-guide"),
         ("18-cassandra", "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
         ("19-java-kotlin", "preparation/10-specializations.md", "javakotlinjvm-operations"),
         ("20-istio-envoy", "preparation/10-specializations.md", "service-mesh-istio-and-envoy"),

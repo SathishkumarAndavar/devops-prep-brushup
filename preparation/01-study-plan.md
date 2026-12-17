@@ -12,7 +12,7 @@ The supplied interview plan prioritizes system design, Kubernetes, cloud network
 | 75 min | [Kubernetes](../read.html?path=preparation/04-kubernetes.md) | Explain `kubectl apply` to a ready endpoint and diagnose one failed rollout |
 | 60 min | [Networking and security](../read.html?path=preparation/05-networking-security.md) | Trace DNS, TLS, load balancing, ingress, service, and Pod |
 | 45 min | [SRE and observability](../read.html?path=preparation/07-observability-sre.md) | Define one SLI/SLO; walk an incident from detection to verification |
-| 35 min | [Specialist topics](../read.html?path=preparation/10-specializations.md) | Practice one answer each for AI/LLM, service mesh, and data systems |
+| 35 min | [Specialist topics](../read.html?path=preparation/10-specializations.md) and [AI engineering map](../read.html?path=preparation/ai/README.md) | Practice one answer each for a chosen AI/ML, MLOps, LLM/RAG, vector, or agent topic plus service mesh/data systems |
 | 35 min | [Leadership and resume](../read.html?path=preparation/09-capacity-leadership.md) | Prepare two evidence-backed leadership stories and review metrics |
 | 20 min | Final retrieval | Draw the architecture and list the first five signals you would inspect |
 
