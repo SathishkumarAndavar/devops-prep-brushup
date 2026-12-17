@@ -1,0 +1,97 @@
+{
+  "generated_by": "tools/scripts/build_question_library.py",
+  "record_count": 1707,
+  "symlink_count": 1707,
+  "by_category": {
+    "devops": {
+      "fundamentals": 290,
+      "linux": 111,
+      "networking": 84,
+      "system-design": 62
+    },
+    "cloud": {
+      "aws": 51,
+      "gcp": 26,
+      "azure": 1,
+      "networking": 14
+    },
+    "cicd": {
+      "jenkins-groovy": 12,
+      "gitops-release": 35
+    },
+    "iac": {
+      "terraform": 53,
+      "ansible": 21
+    },
+    "kubernetes": {
+      "architecture": 145,
+      "operations-scheduling": 20,
+      "networking": 35,
+      "security": 41
+    },
+    "ai": {
+      "foundations": 15,
+      "mlops": 2,
+      "llm-inference": 22,
+      "rag": 18,
+      "vector-databases": 6,
+      "agents-aiops": 15
+    },
+    "observability": {
+      "prometheus": 21,
+      "otel-logging-tracing": 17,
+      "slos-alerting": 45
+    },
+    "data": {
+      "databases": 68,
+      "cassandra": 55,
+      "redis-cache": 18,
+      "messaging": 13,
+      "disaster-recovery": 11
+    },
+    "security": {
+      "identity-secrets": 32,
+      "supply-chain": 6
+    },
+    "platform": {
+      "service-mesh": 51,
+      "jvm": 41
+    },
+    "leadership": {
+      "capacity": 54,
+      "incident-leadership": 33,
+      "resume-stories": 16
+    },
+    "interview": {
+      "answer-frameworks": 147
+    }
+  },
+  "by_source": {
+    "archive/historical/phase-1-foundations-and-core-batches/01-rakuten-interview-plan/README.md": 69,
+    "archive/historical/phase-1-foundations-and-core-batches/02-original-question-guide/README.md": 237,
+    "archive/historical/phase-1-foundations-and-core-batches/04-expanded-500-question-bank/README.md": 500,
+    "archive/historical/phase-1-foundations-and-core-batches/06-system-design-batch-1/README.md": 123,
+    "archive/historical/phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md": 56,
+    "archive/historical/phase-1-foundations-and-core-batches/08-kubernetes-operations-networking-batch-3/README.md": 53,
+    "archive/historical/phase-1-foundations-and-core-batches/09-kubernetes-security-batch-4/README.md": 54,
+    "archive/historical/phase-2-cloud-platform-sre-and-architecture/10-terraform-aws-gcp-networking/README.md": 55,
+    "archive/historical/phase-2-cloud-platform-sre-and-architecture/11-linux-process-network-monitoring/README.md": 56,
+    "archive/historical/phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md": 37,
+    "archive/historical/phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md": 54,
+    "archive/historical/phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md": 54,
+    "archive/historical/phase-2-cloud-platform-sre-and-architecture/15-principal-sre-leadership/README.md": 37,
+    "archive/historical/phase-3-advanced-specializations-and-resume/16-batch-coverage-progress/README.md": 5,
+    "archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md": 42,
+    "archive/historical/phase-3-advanced-specializations-and-resume/18-cassandra-distributed-databases/README.md": 44,
+    "archive/historical/phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md": 41,
+    "archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md": 29,
+    "archive/historical/phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md": 21,
+    "archive/historical/phase-3-advanced-specializations-and-resume/22-capacity-reliability-principal-leadership/README.md": 43,
+    "archive/historical/phase-3-advanced-specializations-and-resume/23-rakuten-resume-based-interview/README.md": 29,
+    "archive/supplemental-practice/16-capacity-reliability-leadership/01-capacity-engineering-q161-q170.md": 10,
+    "archive/supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md": 10,
+    "archive/supplemental-practice/16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md": 20,
+    "archive/supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md": 14,
+    "archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md": 14
+  }
+}

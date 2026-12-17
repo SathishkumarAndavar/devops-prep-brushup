@@ -1,0 +1,1 @@
+../../topics/security/identity-secrets/archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q256-l01289.md

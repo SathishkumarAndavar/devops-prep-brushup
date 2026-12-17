@@ -1,0 +1,1 @@
+../../topics/kubernetes/architecture/archive-historical-phase-3-advanced-specializations-and-resume-23-rakuten-resume-based-interview-q013-l00455.md

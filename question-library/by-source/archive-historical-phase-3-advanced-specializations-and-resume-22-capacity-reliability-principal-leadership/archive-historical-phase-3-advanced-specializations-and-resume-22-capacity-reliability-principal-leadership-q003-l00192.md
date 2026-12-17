@@ -1,0 +1,1 @@
+../../topics/kubernetes/architecture/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q003-l00192.md

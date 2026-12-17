@@ -1,0 +1,1 @@
+../../topics/data/cassandra/archive-historical-phase-3-advanced-specializations-and-resume-18-cassandra-distributed-databases-q061-l00579.md

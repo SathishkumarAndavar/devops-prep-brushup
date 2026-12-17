@@ -1,0 +1,1 @@
+../../topics/cloud/gcp/archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q272-l01780.md

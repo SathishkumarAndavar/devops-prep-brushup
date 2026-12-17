@@ -1,0 +1,1 @@
+../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q003-l01101.md
