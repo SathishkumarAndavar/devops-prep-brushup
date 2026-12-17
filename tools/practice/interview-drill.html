@@ -105,6 +105,75 @@
       .scores button { flex: 1 1 44px; }
     }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    body { background: radial-gradient(ellipse at 75% -220px, color-mix(in srgb, var(--accent) 12%, transparent), transparent 68%), var(--bg); }
+    main { width: min(1040px, 100% - 36px); padding-top: 28px; }
+    .home-link { margin-bottom: 30px; color: var(--muted); text-decoration: none; }
+    .home-link:hover { color: var(--accent); }
+    .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .42fr); align-items: end; gap: 34px; margin-bottom: 26px; }
+    .hero-copy { max-width: 720px; }
+    .hero-copy .eyebrow { margin-bottom: 12px; }
+    h1 { font-size: clamp(2.4rem, 5.2vw, 4rem); }
+    .intro { max-width: 680px; font-size: 1.08rem; }
+    .hero-aside { padding: 18px; border: 1px solid var(--line); border-radius: 16px; background: linear-gradient(145deg, var(--surface-raised), var(--surface)); }
+    .hero-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .hero-stats strong { display: block; color: var(--accent); font-size: 1.7rem; line-height: 1.1; }
+    .hero-stats span { display: block; margin-top: 5px; color: var(--muted); font-size: .82rem; }
+    .library-link { display: inline-flex; margin-top: 15px; font-weight: 800; }
+    .hero-aside .privacy { margin-top: 5px; font-size: .76rem; }
+    .toolbar { display: grid; grid-template-columns: minmax(180px, .8fr) minmax(220px, 1fr); align-items: end; gap: 14px; margin: 0 0 16px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+    .toolbar-heading { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .toolbar-heading p { color: var(--muted); font-size: .88rem; }
+    label { font-size: .86rem; }
+    select, button { min-height: 46px; border-radius: 11px; }
+    select { width: 100%; }
+    button { transition: transform .16s ease, border-color .16s ease; }
+    button:hover { transform: translateY(-1px); }
+    .card { position: relative; overflow: hidden; padding: clamp(22px, 4vw, 38px); border-radius: 21px; background: linear-gradient(155deg, var(--surface), color-mix(in srgb, var(--surface-raised) 55%, var(--surface))); box-shadow: 0 22px 65px #00000020; }
+    .card::before { position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), transparent 80%); content: ""; }
+    .question-meta { margin-bottom: 24px; font-size: .84rem; }
+    #level, #path-position { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; }
+    .prompt { max-width: 860px; margin: 0; font-size: clamp(1.55rem, 3.5vw, 2.3rem); line-height: 1.24; letter-spacing: -.025em; }
+    .scenario { max-width: 780px; margin-top: 16px; font-size: 1.06rem; }
+    .study-link { margin-top: 18px; }
+    .answer-tools { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+    .timer { font-size: 1.45rem; }
+    .sample-answer, .cue-box { padding: 20px; border: 1px solid var(--line); border-radius: 14px; }
+    .sample-answer { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+    .answer-flow { border-radius: 10px; }
+    .score-area { margin-top: 28px; padding-top: 22px; }
+    .score-area > p:not(.saved-note) { max-width: 720px; margin-top: 7px; font-size: .92rem; }
+    .scores { margin-top: 14px; }
+    .score-button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
+    .progress-panel { margin-top: 18px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); }
+    .progress-row { align-items: center; margin: 0; }
+    .progress-row button { min-height: 38px; padding: 6px 10px; font-size: .82rem; }
+    .progress-track { height: 8px; margin-top: 12px; }
+    .progress-fill { background: linear-gradient(90deg, var(--accent), #9ee4a7); }
+    .bottom-row { margin-top: 13px; }
+    .topic-browser { margin: 20px 0 0; border-radius: 15px; }
+    .topic-browser summary { padding: 17px 20px; }
+    .browser-content { padding: 0 20px 20px; }
+    .browser-tools { justify-content: space-between; }
+    .browser-tools input { border-radius: 11px; background: var(--surface-raised); }
+    .topic-card { border-radius: 13px; }
+    .page-note { margin-top: 16px; }
+    @media (max-width: 720px) {
+      main { width: min(100% - 28px, 1040px); padding-top: 20px; }
+      .hero { grid-template-columns: 1fr; gap: 18px; }
+      .hero-aside { max-width: none; }
+      .toolbar { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+    }
+    @media (max-width: 480px) {
+      .home-link { margin-bottom: 23px; }
+      .toolbar-heading { display: block; }
+      .toolbar-heading p { margin-top: 4px; }
+      .progress-panel { padding: 15px; }
+      .progress-row button { flex: 1 1 100%; }
+      .bottom-row button { flex: 1 1 40%; }
+      .bottom-row .privacy { flex: 1 1 100%; order: 2; }
+      .answer-tools button { flex: 1 1 40%; }
+      .scores button { flex: 1 1 42%; }
+    }
   </style>
 </head>
 <body>
@@ -317,7 +386,9 @@
       }
       const requestedTopic = new URLSearchParams(window.location.search).get("topic");
       if (requestedTopic === "all" || topics.some((item) => item.name === requestedTopic)) topic.value = requestedTopic;
-      document.getElementById("browser-summary").textContent = `Browse all ${topics.length} topics and ${questions.length} question prompts`;
+      document.getElementById("topic-total").textContent = topics.length;
+      document.getElementById("prompt-total").textContent = questions.length;
+      document.getElementById("browser-summary").textContent = `Explore ${topics.length} tracks · ${questions.length} curated scenarios`;
     }
 
     function markdownReaderUrl(relativePath) {
@@ -362,7 +433,7 @@
         guide.textContent = "Study guide";
         const bank = document.createElement("a");
         bank.href = markdownReaderUrl(item.bank);
-        bank.textContent = "Source questions";
+        bank.textContent = "Historical bank";
         links.append(filter, guide, bank);
         card.append(heading, description, links);
         return card;
@@ -532,7 +603,7 @@
     mode.addEventListener("change", () => {
       history = [];
       document.getElementById("next-question").textContent = mode.value === "guided" ? "Next step" : "Give me a scenario";
-      document.getElementById("path-label").textContent = mode.value === "guided" ? "Guided path · foundations to leadership" : "Free practice · choose any scenario";
+      document.getElementById("path-label").textContent = mode.value === "guided" ? "Guided sequence · foundations to leadership" : "Free practice · choose any scenario";
       renderQuestion(activePool()[0]);
     });
     cueToggle.addEventListener("click", () => {
@@ -577,7 +648,7 @@
       announcer.textContent = "Saved practice progress cleared.";
     });
 
-    document.getElementById("path-label").textContent = "Guided path · foundations to leadership";
+    document.getElementById("path-label").textContent = "Guided sequence · foundations to leadership";
     renderQuestion(activePool()[0]);
     updateProgress();
   </script>
