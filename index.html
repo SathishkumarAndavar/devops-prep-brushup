@@ -153,6 +153,12 @@
     .ai-footnote { margin:17px 0 0; color:var(--muted); font-size:.79rem; }
     .domain-filters { margin:0 0 16px; }
     #topics { scroll-margin-top:24px; }
+    .shell { display:flex; flex-direction:column; }
+    #topics { order:5; }
+    #ai-studio { order:6; }
+    #practice { order:7; }
+    .shell > footer { order:8; }
+    #ai-studio { padding:clamp(20px,3vw,34px); }
     .topic-card { transition:border-color .18s ease,transform .18s ease; }
     .topic-card:hover { border-color:color-mix(in srgb,var(--mint) 50%,var(--line)); }
     .topic-card[hidden] { display:none; }
@@ -168,7 +174,7 @@
   <div class="shell">
     <nav class="topbar" aria-label="Main navigation">
       <a class="brand" href="#top">DEVOPS / SRE PREP</a>
-      <div class="nav"><a href="#quick-search">Search</a><a href="#question-map">Question map</a><a href="#topics">Browse guides</a><a href="#ai-studio">AI systems</a><a href="#practice">Practice</a><a href="guides/README.md">Study path</a><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch color theme">Theme</button></div>
+      <div class="nav"><a href="#topics">Browse domains</a><a href="#question-map">Question library</a><a href="#quick-search">Search</a><a href="#practice">Practice</a><a href="#ai-studio">AI specialization</a><a href="guides/README.md">Study path</a><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch color theme">Theme</button></div>
     </nav>
 
     <header class="hero" id="top">
@@ -184,8 +190,8 @@
         </div>
       </div>
       <div class="stats" aria-label="Repository coverage">
-        <div class="stat"><strong>23</strong><span>practice routes</span></div>
-        <div class="stat"><strong>33</strong><span>scenario prompts</span></div>
+        <div class="stat"><strong>26</strong><span>practice tracks</span></div>
+        <div class="stat"><strong>33</strong><span>curated scenarios</span></div>
         <div class="stat"><strong>6</strong><span>separate AI tracks</span></div>
       </div>
     </header>
@@ -261,7 +267,7 @@
 
     <section id="topics" aria-labelledby="topics-heading">
       <div class="section-heading">
-        <div><p class="eyebrow">Explore by domain</p><h2 id="topics-heading">Topic dashboard</h2><p>Open any area to see its subtopics and choose whether to learn, browse source questions, or practice.</p></div>
+        <div><p class="eyebrow">Your full study map</p><h2 id="topics-heading">Browse every domain</h2><p>Start with any area. Open a card to see its subtopics, study guides, source questions, and practice routes.</p></div>
       </div>
       <div class="domain-filters" role="group" aria-label="Filter topic domains">
         <button type="button" class="filter-chip selected" data-domain-filter="all" aria-pressed="true">All domains</button><button type="button" class="filter-chip" data-domain-filter="core" aria-pressed="false">Core</button><button type="button" class="filter-chip" data-domain-filter="cloud" aria-pressed="false">Cloud</button><button type="button" class="filter-chip" data-domain-filter="platform" aria-pressed="false">Platform</button><button type="button" class="filter-chip" data-domain-filter="delivery" aria-pressed="false">Delivery</button><button type="button" class="filter-chip" data-domain-filter="sre" aria-pressed="false">SRE</button><button type="button" class="filter-chip" data-domain-filter="data" aria-pressed="false">Data</button><button type="button" class="filter-chip" data-domain-filter="specialist" aria-pressed="false">Specialist</button><button type="button" class="filter-chip" data-domain-filter="source" aria-pressed="false">Source library</button>
@@ -364,7 +370,7 @@
     <section id="practice" aria-labelledby="practice-heading">
       <div class="section-heading"><div><p class="eyebrow">Turn reading into recall</p><h2 id="practice-heading">Practice &amp; progress</h2><p>After a guide, answer without notes, expose the gaps, then return to the linked source bank.</p></div></div>
       <div class="quick-start">
-        <article class="quick-card"><h3>Interactive interview drill</h3><p>33 practical scenarios across 23 focused routes, including dedicated AI/ML, MLOps, LLM, RAG, vector database, and agent tracks. Guided mode follows a study sequence; the browser can filter by topic.</p><a class="button primary" href="tools/practice/interview-drill.html">Open all drill topics</a></article>
+        <article class="quick-card"><h3>Interactive interview drill</h3><p>33 curated scenarios across 26 focused tracks, including separate AI/ML, MLOps, LLM, RAG, vector database, and agent tracks. Use the full question library for source-bank breadth.</p><a class="button primary" href="tools/practice/interview-drill.html">Open the interview drill</a></article>
         <article class="quick-card"><h3>How to use each topic</h3><ul><li>Read the focused guide and redraw its flow from memory.</li><li>Open the original source bank and answer a few questions aloud.</li><li>Use the matching drill prompts to expose weak explanations.</li><li>Revisit low-score areas and record evidence from a real project.</li></ul></article>
       </div>
     </section>
