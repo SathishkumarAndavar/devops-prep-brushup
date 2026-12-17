@@ -4,7 +4,7 @@
 
 Open [interview-drill.html](interview-drill.html) in a browser for a fast retrieval-practice round. The **Guided path** moves from foundations and operations through platform topics, specialist areas, and leadership. Use **Previous scenario** to revisit a prompt, or switch to **Free practice · shuffle** when you want variety. A topic filter narrows either flow and starts at the first matching scenario.
 
-Open **Browse all topics and question prompts** to see the question map at a glance. Search titles and scenarios, select any prompt to preview it, or open its study guide and original question folder. The current drill contains 28 supplemental scenarios across 18 topic areas; the linked question folders contain the larger source banks. Topic cards on the root dashboard can open the drill with that topic preselected.
+Open **Browse all topics and question prompts** to see the question map at a glance. Search titles and scenarios, select any prompt to preview it, or open its study guide and original question folder. The drill contains 33 supplemental scenarios across 23 topic areas. AI/ML foundations, MLOps, LLM systems, RAG, vector databases, and agents/AIOps each have a separate topic filter and scenario. Topic cards on the root dashboard open the drill with that topic preselected.
 
 For each prompt, answer aloud before starting the two-minute timer. **Reveal sample answer** opens a worked response where one is provided; **Reveal interviewer cues** shows the review checklist for other scenarios. The study-guide link opens the fuller topic explanation. Compare your response, score yourself from 1–4, then continue. The guided path loops after its final scenario; saved scores mark completed scenarios across both modes.
 

@@ -262,7 +262,7 @@ flowchart LR
 
 Describe identity as a chain of **principal + authentication + authorization + resource scope + audit trail**. A service account name is not enough: explain audience, token lifetime, issuer trust, role binding, namespace scope, network reachability, and revoke/rotate behavior.
 
-For a Pod calling cloud APIs, use workload identity instead of a static cloud key in a Secret: GKE Workload Identity Federation for GKE, or EKS Pod Identity/IRSA. See the [platform guide's bucket access flow](../read.html?path=preparation/13-node-selection-storage-cache.md&anchor=give-workloads-bucket-access-without-static-keys) for the identity-to-IAM-to-bucket sequence.
+For a Pod calling cloud APIs, use workload identity instead of a static cloud key in a Secret: GKE Workload Identity Federation for GKE, or EKS Pod Identity/IRSA. See the [cloud storage guide's bucket access flow](../read.html?path=preparation/platform/cloud-object-storage.md&anchor=give-workloads-bucket-access-without-static-keys) for the identity-to-IAM-to-bucket sequence.
 
 For a security interview, cover both **authentication** and **authorization**:
 

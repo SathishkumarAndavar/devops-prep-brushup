@@ -17,12 +17,12 @@ flowchart LR
 
 | Topic | Study when the interview asks about | Guide |
 |---|---|---|
-| **AI/ML foundations** | AI vs ML vs deep learning, training vs inference, metrics, leakage, bias, and choosing a baseline | [AI and ML foundations](01-ai-ml-foundations.md) |
-| **MLOps** | Data and experiment lineage, reproducible training, registries, model promotion, deployment, drift, and rollback | [MLOps model lifecycle](02-mlops-model-lifecycle.md) |
-| **LLM systems** | Tokens, context windows, prefill/decode, GPU serving, batching, KV cache, throughput, latency, and cost | [LLM serving and inference](03-llm-systems-and-inference.md) |
-| **RAG** | Ingestion, chunking, embedding, retrieval, reranking, citations, evaluation, and freshness | [RAG application design](04-rag-systems.md) |
-| **Vector databases** | Embedding indexes, ANN recall/latency, metadata filters, tenancy, index rebuilds, and consistency | [Vector database design](05-vector-databases.md) |
-| **Agents and AIOps** | Tool calling, state, workflow vs agent, incident assistants, approvals, least privilege, and audit | [Agent architecture and AIOps](06-agents-aiops.md) |
+| **AI/ML foundations** | AI vs ML vs deep learning, training vs inference, metrics, leakage, bias, and choosing a baseline | [AI and ML foundations](01-foundations/README.md) |
+| **MLOps** | Data and experiment lineage, reproducible training, registries, model promotion, deployment, drift, and rollback | [MLOps model lifecycle](02-mlops/README.md) |
+| **LLM systems** | Tokens, context windows, prefill/decode, GPU serving, batching, KV cache, throughput, latency, and cost | [LLM serving and inference](03-llm-inference/README.md) |
+| **RAG** | Ingestion, chunking, embedding, retrieval, reranking, citations, evaluation, and freshness | [RAG application design](04-rag/README.md) |
+| **Vector databases** | Embedding indexes, ANN recall/latency, metadata filters, tenancy, index rebuilds, and consistency | [Vector database design](05-vector-databases/README.md) |
+| **Agents and AIOps** | Tool calling, state, workflow vs agent, incident assistants, approvals, least privilege, and audit | [Agent architecture and AIOps](06-agents-aiops/README.md) |
 
 The historical [AI/LLM/AIOps question bank](../../read.html?path=phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) remains together because it preserves the supplied source. Use these guides to study each discipline separately, then use the source bank for broad recall.
 

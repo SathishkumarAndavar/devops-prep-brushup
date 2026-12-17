@@ -1,5 +1,7 @@
 # Vector databases: design and operations
 
+[← AI systems map](../README.md) · [Previous: RAG](../04-rag/README.md) · **Track 05 of 06** · [Next: agents & AIOps →](../06-agents-aiops/README.md)
+
 A vector database stores or indexes embedding vectors and supports approximate nearest-neighbor (ANN) lookup, often alongside metadata filters and keyword search. It is one possible retrieval component, not a complete RAG system and not automatically the system of record for source documents.
 
 ## Vector database query and index path

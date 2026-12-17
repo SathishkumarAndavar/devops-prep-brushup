@@ -1,5 +1,7 @@
 # Agents and AIOps: controlled tool use
 
+[← AI systems map](../README.md) · [Previous: vector databases](../05-vector-databases/README.md) · **Track 06 of 06**
+
 An agent is an application pattern in which a model selects or sequences tools toward a goal. It is not automatically more reliable than a fixed workflow. Use a deterministic workflow when the steps and branches are known; introduce model-driven tool selection only when flexibility provides measured value.
 
 ## Agent execution boundary

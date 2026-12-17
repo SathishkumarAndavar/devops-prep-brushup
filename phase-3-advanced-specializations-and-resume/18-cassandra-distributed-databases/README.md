@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 745-772. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Pair the source prompts with the [specialist-topic guide](../../read.html?path=preparation/10-specializations.md) and [data/DR guide](../../read.html?path=preparation/08-data-dr.md).
+**Study companion:** Pair the source prompts with the [focused Cassandra guide](../../read.html?path=preparation/specializations/cassandra.md) and [data/DR guide](../../read.html?path=preparation/08-data-dr.md).
 
 ## Visual companion
 

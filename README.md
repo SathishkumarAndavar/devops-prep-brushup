@@ -10,8 +10,9 @@ This repository is organized for preparation first and source lookup second. The
 4. Use the [Cloud platform and networking dashboard](read.html?path=preparation/14-cloud-platforms-and-networking.md) to compare AWS, Google Cloud, and Azure, then study [DNS, TLS, security, and load balancing](read.html?path=preparation/05-networking-security.md).
 5. Continue with [CI/CD/GitOps](read.html?path=preparation/06-cicd-gitops.md), [observability/SRE](read.html?path=preparation/07-observability-sre.md), and [data/DR](read.html?path=preparation/08-data-dr.md).
 6. Review [capacity and leadership](read.html?path=preparation/09-capacity-leadership.md), [specialist topics](read.html?path=preparation/10-specializations.md), and the [mock interview](read.html?path=preparation/11-mock-interview.md).
-7. Practice with [hands-on drills and runbooks](read.html?path=preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
-8. Run the [interactive interview drill](read.html?path=practice-tools/README.md) for timed scenario practice and local self-review.
+7. Follow the dedicated [AI systems study map](read.html?path=preparation/ai/README.md): AI/ML foundations, MLOps, LLM inference, RAG, vector databases, and agents/AIOps have separate guides and drill routes.
+8. Practice with [hands-on drills and runbooks](read.html?path=preparation/12-labs-and-runbooks.md), then use the question banks linked from each guide.
+9. Run the [interactive interview drill](read.html?path=practice-tools/README.md) for timed scenario practice and local self-review.
 
 See the [curriculum map](read.html?path=preparation/README.md) for the full route.
 
@@ -60,7 +61,10 @@ The supplied [Interview Preparation Plan PDF](source-materials/Interview%20Prepa
 
 | Folder | Purpose |
 |---|---|
-| `preparation/` | Curated study path, explanations, drills, and mock interview plan |
+| `preparation/` | Curated study map, study plans, core guides, drills, and mock interview plan |
+| `preparation/ai/` | Separate AI/ML, MLOps, LLM serving, RAG, vector database, and agents/AIOps learning paths |
+| `preparation/platform/` | Focused guides for Kubernetes scheduling/compute, cloud object storage, and cache consistency |
+| `preparation/specializations/` | Separate service mesh, Cassandra, JVM, and Ansible deep dives |
 | `phase-1-foundations-and-core-batches/`, `phase-2-cloud-platform-sre-and-architecture/`, `phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
 | `supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
 | `practice-tools/` | Offline interactive scenario drill and practice instructions |

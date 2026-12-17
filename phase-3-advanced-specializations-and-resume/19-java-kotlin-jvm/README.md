@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 773-802. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [specialist-topic guide](../../read.html?path=preparation/10-specializations.md) to structure a JVM diagnosis around evidence, limits, and recovery.
+**Study companion:** Use the [focused JVM guide](../../read.html?path=preparation/specializations/jvm-operations.md) to structure a JVM diagnosis around evidence, limits, and recovery.
 
 ## Visual companion
 
@@ -29,7 +29,7 @@ flowchart TD
     HYP --> VERIFY[Validate with a bounded load or safe change]
 ```
 
-Container memory is larger than Java heap alone. Correlate heap after collection, RSS, native memory, GC pauses, CPU throttling, and pool waits before calling an issue a leak. See the [specialist review map](../../read.html?path=preparation/10-specializations.md).
+Container memory is larger than Java heap alone. Correlate heap after collection, RSS, native memory, GC pauses, CPU throttling, and pool waits before calling an issue a leak. See the [focused JVM guide](../../read.html?path=preparation/specializations/jvm-operations.md).
 
 
 ## Original PDF page 773

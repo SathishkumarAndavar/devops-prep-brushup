@@ -1,5 +1,7 @@
 # Retrieval-augmented generation (RAG)
 
+[← AI systems map](../README.md) · [Previous: LLM inference](../03-llm-inference/README.md) · **Track 04 of 06** · [Next: vector databases →](../05-vector-databases/README.md)
+
 RAG retrieves external, usually current or private, information and supplies selected evidence to a generative model. It helps ground responses in an owned corpus; it does **not** guarantee truth, authorization, or correct use of that evidence.
 
 ## RAG ingestion to answer path
@@ -38,7 +40,7 @@ flowchart LR
 - Good passages are retrieved but response is wrong: distinguish retrieval failure from model synthesis; expose citations and inspect prompt/context truncation.
 - Prompt injection inside documents changes model behavior: treat retrieved text as untrusted input, constrain tools and outputs independently, and do not rely on a system prompt as the only security boundary.
 
-For ANN index choices, vector lifecycle, filters, and operations, use the separate [vector database guide](05-vector-databases.md). For tool-using systems, use the separate [agent safety guide](06-agents-aiops.md).
+For ANN index choices, vector lifecycle, filters, and operations, use the separate [vector database guide](../05-vector-databases/README.md). For tool-using systems, use the separate [agent safety guide](../06-agents-aiops/README.md).
 
 ## Interview questions
 

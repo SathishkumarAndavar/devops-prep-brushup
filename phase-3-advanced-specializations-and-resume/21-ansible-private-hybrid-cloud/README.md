@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 831-852. Original question numbering, answers, examples, code and order are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [specialist-topic guide](../../read.html?path=preparation/10-specializations.md) to rehearse idempotence, staged rollout, and partial-failure recovery.
+**Study companion:** Use the [focused Ansible guide](../../read.html?path=preparation/specializations/ansible.md) to rehearse idempotence, staged rollout, and partial-failure recovery.
 
 ## Visual companion
 

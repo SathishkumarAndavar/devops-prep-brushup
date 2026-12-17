@@ -1,5 +1,7 @@
 # MLOps: model lifecycle and production operations
 
+[← AI systems map](../README.md) · [Previous: foundations](../01-foundations/README.md) · **Track 02 of 06** · [Next: LLM inference →](../03-llm-inference/README.md)
+
 MLOps applies software delivery, data governance, reproducibility, and operations to the ML lifecycle. It connects data and code changes to a model artifact that can be evaluated, promoted, observed, and rolled back. A pipeline is not reproducible merely because its training script is in Git.
 
 ## MLOps lifecycle and model governance

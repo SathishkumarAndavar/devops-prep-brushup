@@ -66,12 +66,12 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     haystack = f"{path} {section} {question}".lower()
     question_text = question.lower()
     ai_guides = [
-        ("01-ai-ml-foundations.md", "ai/01-ai-ml-foundations.md", "ai-vs-ml-vs-deep-learning"),
-        ("02-mlops-model-lifecycle.md", "ai/02-mlops-model-lifecycle.md", "mlops-lifecycle-and-model-governance"),
-        ("03-llm-systems-and-inference.md", "ai/03-llm-systems-and-inference.md", "llm-architecture-and-inference"),
-        ("04-rag-systems.md", "ai/04-rag-systems.md", "rag-ingestion-to-answer-path"),
-        ("05-vector-databases.md", "ai/05-vector-databases.md", "vector-database-query-and-index-path"),
-        ("06-agents-aiops.md", "ai/06-agents-aiops.md", "agent-execution-boundary"),
+        ("ai/01-foundations/", "ai/01-foundations/README.md", "ai-vs-ml-vs-deep-learning"),
+        ("ai/02-mlops/", "ai/02-mlops/README.md", "mlops-lifecycle-and-model-governance"),
+        ("ai/03-llm-inference/", "ai/03-llm-inference/README.md", "llm-architecture-and-inference"),
+        ("ai/04-rag/", "ai/04-rag/README.md", "rag-ingestion-to-answer-path"),
+        ("ai/05-vector-databases/", "ai/05-vector-databases/README.md", "vector-database-query-and-index-path"),
+        ("ai/06-agents-aiops/", "ai/06-agents-aiops/README.md", "agent-execution-boundary"),
     ]
     for marker, guide, anchor in ai_guides:
         if marker in path:
@@ -80,17 +80,17 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     # the focused guide that explains it. Use question text here so the broad
     # "AI/ML" section heading does not make every entry look like one topic.
     if any(term in question_text for term in ("vector database", "vector db", "nearest neighbor", "ann index")):
-        return "preparation/ai/05-vector-databases.md", "vector-database-query-and-index-path"
+        return "preparation/ai/05-vector-databases/README.md", "vector-database-query-and-index-path"
     if any(term in question_text for term in ("rag", "retrieval-augmented", "retrieval augmented")):
-        return "preparation/ai/04-rag-systems.md", "rag-ingestion-to-answer-path"
+        return "preparation/ai/04-rag/README.md", "rag-ingestion-to-answer-path"
     if any(term in question_text for term in ("agent", "aiops", "incident remediation", "tool calling")):
-        return "preparation/ai/06-agents-aiops.md", "agent-execution-boundary"
+        return "preparation/ai/06-agents-aiops/README.md", "agent-execution-boundary"
     if any(term in question_text for term in ("llm", "transformer", "embedding", "quantization", "vllm", "kv cache", "ttft", "inference", "model serving", "gpu workload")):
-        return "preparation/ai/03-llm-systems-and-inference.md", "llm-architecture-and-inference"
+        return "preparation/ai/03-llm-inference/README.md", "llm-architecture-and-inference"
     if any(term in question_text for term in ("mlops", "model registry", "model drift", "training pipeline", "model lifecycle")):
-        return "preparation/ai/02-mlops-model-lifecycle.md", "mlops-lifecycle-and-model-governance"
+        return "preparation/ai/02-mlops/README.md", "mlops-lifecycle-and-model-governance"
     if any(term in question_text for term in ("artificial intelligence", "machine learning", "supervised learning", "unsupervised learning", "deep learning", "classification", "model evaluation")):
-        return "preparation/ai/01-ai-ml-foundations.md", "ai-vs-ml-vs-deep-learning"
+        return "preparation/ai/01-foundations/README.md", "ai-vs-ml-vs-deep-learning"
     if "17-ai-llm-aiops" in path:
         return "preparation/ai/README.md", "choose-the-guide"
     if "14-cloud-platforms-and-networking.md" in path:
@@ -100,9 +100,9 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
             return "preparation/14-cloud-platforms-and-networking.md", "vpn-types-topology-protocol-routing-and-high-availability"
     if "10-specializations.md" in path and "ansible" in haystack:
         if "idempotency" in haystack or "idempotent" in haystack:
-            return "preparation/10-specializations.md", "ansible-idempotency-and-safe-repeatability"
+            return "preparation/specializations/ansible.md", "ansible-idempotency-and-safe-repeatability"
         if "collection" in haystack or "variable" in haystack:
-            return "preparation/10-specializations.md", "ansible-collections-variables-and-task-to-task-data-flow"
+            return "preparation/specializations/ansible.md", "ansible-collections-variables-and-task-to-task-data-flow"
     if "15-open-source-platform-ecosystem" in path:
         section_routes = [
             ("system and platform architecture", "interview-questions-system-and-platform-architecture"),
@@ -126,21 +126,21 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         (("tls", "cipher suite", "certificate"), "preparation/05-networking-security.md", "tls-12-vs-tls-13-complete-handshake-walkthrough"),
         (("dns record", "mx record", "cname", "aaaa", "ptr record"), "preparation/05-networking-security.md", "dns-record-types-what-each-one-answers"),
         (("load balancer", "round robin", "least connection", "load balancing"), "preparation/05-networking-security.md", "load-balancer-algorithms-and-when-to-use-them"),
-        (("gke", "autopilot", "computeclass"), "preparation/13-node-selection-storage-cache.md", "capacity-stockouts-pending-behavior-and-fallback-choices"),
-        (("gcs bucket", "cloud storage", "object storage bucket"), "preparation/13-node-selection-storage-cache.md", "5-gcs-bucket-options-choose-by-access-location-and-recovery"),
-        (("graviton",), "preparation/13-node-selection-storage-cache.md", "graviton-why-it-can-cost-less-and-how-to-prove-the-savings"),
-        (("aws instance type", "karpenter"), "preparation/13-node-selection-storage-cache.md", "3-aws-eks-how-to-pass-the-instance-type"),
-        (("pdb", "priorityclass", "priority class", "disruption budget"), "preparation/04-kubernetes.md", "pdb-vs-priorityclass-disruption-budget-is-not-scheduling-priority"),
-        (("node selector", "node selection", "node affinity", "taints and tolerations"), "preparation/13-node-selection-storage-cache.md", "1-how-kubernetes-places-a-pod"),
-        (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "preparation/13-node-selection-storage-cache.md", "6-redis-and-database-synchronization-patterns"),
-        (("cassandra", "partition key", "wide-column"), "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
-        (("jvm", "garbage collection", "kotlin", "java heap"), "preparation/10-specializations.md", "javakotlinjvm-operations"),
-        (("istio", "envoy", "service mesh", "mtls"), "preparation/10-specializations.md", "service-mesh-istio-and-envoy"),
-        (("ansible", "hybrid cloud", "configuration management"), "preparation/10-specializations.md", "ansible-and-privatehybrid-cloud"),
+        (("gke", "autopilot", "computeclass"), "preparation/platform/kubernetes-scheduling-compute.md", "2-gke-autopilot-hardware-requests"),
+        (("gcs bucket", "cloud storage", "object storage bucket"), "preparation/platform/cloud-object-storage.md", "5-gcs-bucket-options-choose-by-access-location-and-recovery"),
+        (("graviton",), "preparation/platform/kubernetes-scheduling-compute.md", "graviton-why-it-can-cost-less-and-how-to-prove-the-savings"),
+        (("aws instance type", "karpenter"), "preparation/platform/kubernetes-scheduling-compute.md", "3-aws-eks-how-to-pass-the-instance-type"),
+        (("pdb", "priorityclass", "priority class", "disruption budget"), "preparation/platform/kubernetes-scheduling-compute.md", "4-pdb-vs-priorityclass-protect-service-during-disruption"),
+        (("node selector", "node selection", "node affinity", "taints and tolerations"), "preparation/platform/kubernetes-scheduling-compute.md", "1-how-kubernetes-places-a-pod"),
+        (("redis", "cache-aside", "write-through", "write-behind", "cache invalidation"), "preparation/platform/cache-consistency.md", "6-redis-and-database-synchronization-patterns"),
+        (("cassandra", "partition key", "wide-column"), "preparation/specializations/cassandra.md", "cassandra-and-distributed-databases"),
+        (("jvm", "garbage collection", "kotlin", "java heap"), "preparation/specializations/jvm-operations.md", "javakotlinjvm-operations"),
+        (("istio", "envoy", "service mesh", "mtls"), "preparation/specializations/service-mesh.md", "service-mesh-istio-and-envoy"),
+        (("ansible", "hybrid cloud", "configuration management"), "preparation/specializations/ansible.md", "ansible-and-privatehybrid-cloud"),
         (("aiops", "llm", "inference", "model serving", "gpu scheduling"), "preparation/ai/README.md", "choose-the-guide"),
-        (("aws vs gcp", "gcp vs azure", "aws vs azure", "cloud provider comparison", "provider comparison"), "preparation/14-cloud-platforms-and-networking.md", "provider-comparison"),
-        (("vpc", "vnet", "subnet", "cloud nat", "transit gateway", "expressroute", "interconnect", "direct connect", "private endpoint"), "preparation/14-cloud-platforms-and-networking.md", "provider-comparison"),
-        (("terraform", "aws", "gcp", "azure", "cloud platform", "cloud networking"), "preparation/14-cloud-platforms-and-networking.md", "cloud-questions"),
+        (("aws vs gcp", "gcp vs azure", "aws vs azure", "cloud provider comparison", "provider comparison"), "preparation/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
+        (("vpc", "vnet", "subnet", "cloud nat", "transit gateway", "expressroute", "interconnect", "direct connect", "private endpoint"), "preparation/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
+        (("terraform", "aws", "gcp", "azure", "cloud platform", "cloud networking"), "preparation/14-cloud-platforms-and-networking.md", "6-high-value-cloud-interview-questions"),
         (("linux", "process", "filesystem", "memory pressure"), "preparation/12-labs-and-runbooks.md", "drill-1-linux-process-and-resource-triage"),
         (("kubernetes", "k8s", "pod", "container", "cluster", "scheduler", "deployment"), "preparation/04-kubernetes.md", "architecture-map"),
         (("security", "iam", "workload identity", "secret"), "preparation/05-networking-security.md", "security-control-map"),
@@ -149,17 +149,17 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         (("database", "replica", "replication", "backup", "restore", "rto", "rpo", "shard", "consistency"), "preparation/08-data-dr.md", "database-types-use-cases-and-first-order-sizing-formulas"),
         (("capacity", "autoscal", "overload", "queue", "throughput", "saturation"), "preparation/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
         (("leadership", "incident", "principal", "resume", "project story", "conflict"), "preparation/11-mock-interview.md", "core-prompts"),
-        (("system design", "architecture", "availability", "checkout", "e-commerce", "ecommerce"), "preparation/03-system-design.md", "reference-architecture"),
+        (("system design", "architecture", "availability", "checkout", "e-commerce", "ecommerce"), "preparation/03-system-design.md", "2-reference-architecture"),
     ]
     for keywords, guide, anchor in choices:
         if any(keyword in haystack for keyword in keywords):
             return guide, anchor
     path_guides = [
-        ("06-system-design", "preparation/03-system-design.md", "reference-architecture"),
+        ("06-system-design", "preparation/03-system-design.md", "2-reference-architecture"),
         ("07-containers-kubernetes", "preparation/04-kubernetes.md", "architecture-map"),
         ("08-kubernetes-operations", "preparation/04-kubernetes.md", "rollout-diagnosis"),
         ("09-kubernetes-security", "preparation/05-networking-security.md", "security-control-map"),
-        ("10-terraform-aws-gcp", "preparation/14-cloud-platforms-and-networking.md", "provider-comparison"),
+        ("10-terraform-aws-gcp", "preparation/14-cloud-platforms-and-networking.md", "4-aws-vs-gcp-google-cloud-vs-azure-compare-the-network-model"),
         ("11-linux-process-network", "preparation/12-labs-and-runbooks.md", "common-drill-path"),
         ("12-cicd-gitops", "preparation/06-cicd-gitops.md", "delivery-flow"),
         ("13-observability", "preparation/07-observability-sre.md", "telemetry-architecture"),
@@ -167,10 +167,10 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         ("15-open-source-platform-ecosystem", "preparation/15-open-source-platform-ecosystem.md", "open-source-platform-map"),
         ("15-principal-sre", "preparation/09-capacity-leadership.md", "incident-leadership"),
         ("17-ai-llm", "preparation/ai/README.md", "choose-the-guide"),
-        ("18-cassandra", "preparation/10-specializations.md", "cassandra-and-distributed-databases"),
-        ("19-java-kotlin", "preparation/10-specializations.md", "javakotlinjvm-operations"),
-        ("20-istio-envoy", "preparation/10-specializations.md", "service-mesh-istio-and-envoy"),
-        ("21-ansible", "preparation/10-specializations.md", "ansible-and-privatehybrid-cloud"),
+        ("18-cassandra", "preparation/specializations/cassandra.md", "cassandra-and-distributed-databases"),
+        ("19-java-kotlin", "preparation/specializations/jvm-operations.md", "javakotlinjvm-operations"),
+        ("20-istio-envoy", "preparation/specializations/service-mesh.md", "service-mesh-istio-and-envoy"),
+        ("21-ansible", "preparation/specializations/ansible.md", "ansible-and-privatehybrid-cloud"),
         ("22-capacity-reliability", "preparation/09-capacity-leadership.md", "from-estimate-to-tested-capacity"),
         ("23-rakuten-resume", "preparation/11-mock-interview.md", "core-prompts"),
     ]

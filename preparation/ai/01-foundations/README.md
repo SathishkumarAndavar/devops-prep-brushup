@@ -1,5 +1,7 @@
 # AI and machine-learning foundations
 
+[← AI systems map](../README.md) · **Track 01 of 06** · [Next: MLOps →](../02-mlops/README.md)
+
 ## AI vs. ML vs. deep learning
 
 **Artificial intelligence** is the broad goal of systems performing tasks associated with perception, reasoning, prediction, or generation. **Machine learning** is a family of methods that infer a function or policy from data. **Deep learning** uses multi-layer neural networks and is one approach within ML. Not every automation needs ML: deterministic rules are often cheaper, easier to explain, and safer when the rules are known.

@@ -366,7 +366,7 @@ preemptionPolicy: PreemptLowerPriority
 description: "For approved customer-critical workloads."
 ```
 
-Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparingly and govern who can assign them; neither is an availability guarantee. See the deeper [PDB vs. PriorityClass explanation and eviction flow](../read.html?path=preparation/13-node-selection-storage-cache.md&anchor=4-pdb-vs-priorityclass-protect-service-during-disruption).
+Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparingly and govern who can assign them; neither is an availability guarantee. See the deeper [PDB vs. PriorityClass explanation and eviction flow](../read.html?path=preparation/platform/kubernetes-scheduling-compute.md&anchor=4-pdb-vs-priorityclass-protect-service-during-disruption).
 
 ## Operational details interviewers probe
 

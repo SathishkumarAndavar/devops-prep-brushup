@@ -2,11 +2,11 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 610-654. Original numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [data and DR guide](../../read.html?path=preparation/08-data-dr.md), then compare the detailed [Redis/database consistency patterns](../../read.html?path=preparation/13-node-selection-storage-cache.md&anchor=6-redis-and-database-synchronization-patterns).
+**Study companion:** Use the [data and DR guide](../../read.html?path=preparation/08-data-dr.md), then compare the focused [Redis/database consistency guide](../../read.html?path=preparation/platform/cache-consistency.md&anchor=6-redis-and-database-synchronization-patterns).
 
 ## Visual companion
 
-> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=diagrams/README.md), and the [Redis/database synchronization guide](../../read.html?path=preparation/13-node-selection-storage-cache.md&anchor=6-redis-and-database-synchronization-patterns).
+> These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=source-materials/visuals/README.md), the [editable supplemental flows](../../read.html?path=diagrams/README.md), and the [Redis/database synchronization guide](../../read.html?path=preparation/platform/cache-consistency.md&anchor=6-redis-and-database-synchronization-patterns).
 
 ### Multi-region disaster recovery — supplied PDF page 3
 

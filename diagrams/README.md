@@ -23,11 +23,11 @@ Every preparation guide contains at least one Mermaid diagram. The guides includ
 | Observability and SRE | Telemetry path, incident flow, and SLO-to-action loop | [Observability and SRE](../read.html?path=preparation/07-observability-sre.md) |
 | Data and disaster recovery | Replication/failover, Redis synchronization, and recovery decisions | [Data and DR](../read.html?path=preparation/08-data-dr.md) |
 | Capacity and leadership | Workload-to-node scale-out path, lag, and incident roles | [Capacity and leadership](../read.html?path=preparation/09-capacity-leadership.md) |
-| Specialist engineering | Mesh request path, Cassandra write path, JVM memory, Ansible rollout, and variable flow/idempotency | [Specializations](../read.html?path=preparation/10-specializations.md) |
+| Specialist topics | Mesh request path, Cassandra write path, JVM memory, Ansible rollout, and variable flow/idempotency | [Specialist route map](../read.html?path=preparation/10-specializations.md) |
 | AI engineering | ML lifecycle, LLM inference sequence, RAG retrieval, vector query/index, and agent tool boundary | [AI engineering map](../read.html?path=preparation/ai/README.md) |
 | Mock interview | Timed interview journey, failure injection, and review loop | [Mock interview](../read.html?path=preparation/11-mock-interview.md) |
 | Hands-on labs | Evidence-led path across host, Kubernetes, network, and SLO symptoms | [Labs and runbooks](../read.html?path=preparation/12-labs-and-runbooks.md) |
-| Node selection, storage, and cache | GKE fallback chain, placement, PDB/priority, GCS access, and Redis patterns | [Platform follow-ups](../read.html?path=preparation/13-node-selection-storage-cache.md) |
+| Platform follow-up routes | Kubernetes scheduling/compute, cloud object storage, and cache consistency in separate guides | [Platform topic map](../read.html?path=preparation/13-node-selection-storage-cache.md) |
 | Cloud platforms | AWS, Google Cloud, Azure packet paths, Terraform map/state flow, VPN topology, and cross-provider network model | [Cloud comparison and networking](../read.html?path=preparation/14-cloud-platforms-and-networking.md) |
 | Open-source platform ecosystem | Source-to-runtime trust chain, CI/CD sequence, CNI/policy layers, and project boundaries | [Open-source platform engineering](../read.html?path=preparation/15-open-source-platform-ecosystem.md) |
 
