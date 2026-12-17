@@ -281,7 +281,41 @@ def document_entries(path: Path) -> list[dict[str, str]]:
 
     entries: list[dict[str, object]] = []
     if relative.startswith("question-library/topics/"):
-        return question_entries(path, page_title, "Canonical question", lines, 1)
+        question_line = None
+        for index, line in enumerate(lines):
+            match = QUESTION_LINE.match(line)
+            if match:
+                question_line = (index, match)
+                break
+        if question_line is None:
+            raise ValueError(f"Canonical question file has no numbered prompt: {relative}")
+        line_index, match = question_line
+        question = plain_text(match.group(2)).strip()
+        number = int(match.group(1))
+        content = plain_text("\n".join(lines[line_index:]))
+        guide, anchor = relevant_guide(relative, "Canonical question", question)
+        guide_url = GITHUB + quote(guide, safe="/-._~") + "#" + quote(anchor, safe="-_~")
+        detail_url = "question.html?path=" + quote(relative, safe="/-._~") + "&line=" + str(line_index + 1)
+        source_url = GITHUB + quote(relative, safe="/-._~") + f"#L{line_index + 1}"
+        chunks = split_text(content)
+        for part_index, chunk in enumerate(chunks, start=1):
+            entries.append({
+                "kind": "question",
+                "title": page_title,
+                "section": "Canonical question",
+                "question": question,
+                "number": number,
+                "path": relative,
+                "line": line_index + 1,
+                "url": detail_url,
+                "guide_url": guide_url,
+                "guide_path": guide,
+                "guide_anchor": anchor,
+                "source_url": source_url,
+                "content": chunk,
+                "part": f"part {part_index}" if len(chunks) > 1 else "",
+            })
+        return entries
 
     for section, anchor, section_lines, first_line in sections:
         content = plain_text("\n".join(section_lines))

@@ -53,6 +53,37 @@
     .search-launcher input[type="search"] { width:min(600px,100%); }
     .search-launcher .topic-summary { margin:10px 0 0; }
     .search-launcher .search-results { margin-top:12px; }
+    .library-map { margin:0 0 58px; padding:clamp(18px,3vw,30px); border:1px solid var(--line); border-radius:20px; background:linear-gradient(145deg,color-mix(in srgb,var(--blue) 8%,var(--surface)),var(--surface) 52%,color-mix(in srgb,var(--mint) 7%,var(--surface))); box-shadow:var(--shadow); }
+    .library-heading { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:18px; margin-bottom:18px; }
+    .library-heading h2 { margin:0; font-size:clamp(1.7rem,4vw,2.5rem); letter-spacing:-.04em; }
+    .library-heading p:not(.eyebrow) { max-width:680px; margin:7px 0 0; color:var(--muted); }
+    .library-totals { display:flex; flex-wrap:wrap; gap:8px; }
+    .library-total { min-width:105px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+    .library-total strong,.library-total span { display:block; }
+    .library-total strong { color:var(--mint); font-size:1.15rem; }
+    .library-total span { color:var(--muted); font-size:.72rem; }
+    .library-controls { display:flex; flex-wrap:wrap; align-items:end; gap:12px; margin:18px 0 14px; }
+    .library-controls label { flex:1 1 300px; }
+    .library-controls input { width:min(440px,100%); min-height:42px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--surface); font:inherit; }
+    .library-status { color:var(--muted); font-size:.82rem; }
+    .library-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:11px; }
+    .library-card { min-width:0; padding:15px; border:1px solid var(--line); border-radius:14px; background:var(--surface); transition:transform .18s ease,border-color .18s ease; }
+    .library-card:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--mint) 58%,var(--line)); }
+    .library-card[hidden],.library-entry[hidden] { display:none; }
+    .library-card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
+    .library-card-heading h3 { margin:0; font-size:1rem; }
+    .library-card-heading a { color:var(--ink); text-decoration:none; }
+    .library-card-heading a:hover { color:var(--mint); }
+    .library-card-count { flex:0 0 auto; padding:4px 8px; border:1px solid var(--line); border-radius:999px; color:var(--mint); background:var(--raised); font-size:.72rem; font-weight:800; }
+    .library-card-summary { margin:4px 0 11px; color:var(--muted); font-size:.78rem; }
+    .library-entries { display:grid; gap:6px; }
+    .library-entry { display:flex; min-height:34px; align-items:center; justify-content:space-between; gap:8px; padding:6px 9px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:var(--raised); font-size:.78rem; text-decoration:none; }
+    .library-entry:hover { border-color:var(--mint); }
+    .library-entry-count { flex:0 0 auto; color:var(--muted); font-size:.68rem; font-weight:750; }
+    .library-entry.guide-only .library-entry-count { color:var(--gold); }
+    .library-empty { padding:18px; border:1px dashed var(--line); border-radius:12px; color:var(--muted); text-align:center; }
+    .library-empty[hidden] { display:none; }
+    .library-load-error { color:var(--gold); }
     .search-results { display:grid; gap:9px; margin:0 0 18px; padding:0; list-style:none; }
     .search-results[hidden] { display:none; }
     .search-result { padding:14px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
@@ -125,9 +156,10 @@
     .topic-card { transition:border-color .18s ease,transform .18s ease; }
     .topic-card:hover { border-color:color-mix(in srgb,var(--mint) 50%,var(--line)); }
     .topic-card[hidden] { display:none; }
+    @media(max-width:980px) { .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:850px) { .ai-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:760px) { .hero { grid-template-columns:1fr; } .journey { grid-template-columns:repeat(2,1fr); } .journey a:last-child { grid-column:span 2; } .journey a::after { display:none; } .topic-grid { grid-template-columns:1fr; } }
-    @media(max-width:520px) { .ai-grid { grid-template-columns:1fr; } .ai-studio { border-radius:17px; } .ai-progress-card { width:100%; } .ai-flow { align-items:flex-start; } .ai-flow i { display:none; } .ai-flow span { flex:1 1 42%; text-align:center; } }
+    @media(max-width:520px) { .library-grid,.ai-grid { grid-template-columns:1fr; } .library-map,.ai-studio { border-radius:17px; } .ai-progress-card { width:100%; } .ai-flow { align-items:flex-start; } .ai-flow i { display:none; } .ai-flow span { flex:1 1 42%; text-align:center; } }
     @media(max-width:480px) { .shell { width:min(100% - 24px,1180px); } .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .stat { padding:12px 8px; } .stat strong { font-size:1.2rem; } .stat span { font-size:.7rem; } .subtopics,.quick-start { grid-template-columns:1fr; } .nav { gap:11px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
   </style>
@@ -136,7 +168,7 @@
   <div class="shell">
     <nav class="topbar" aria-label="Main navigation">
       <a class="brand" href="#top">DEVOPS / SRE PREP</a>
-      <div class="nav"><a href="#quick-search">Search</a><a href="#topics">Browse domains</a><a href="read.html?path=question-library/README.md">Question library</a><a href="#ai-studio">AI systems</a><a href="#practice">Practice</a><a href="guides/README.md">Study path</a><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch color theme">Theme</button></div>
+      <div class="nav"><a href="#quick-search">Search</a><a href="#question-map">Question map</a><a href="#topics">Browse guides</a><a href="#ai-studio">AI systems</a><a href="#practice">Practice</a><a href="guides/README.md">Study path</a><button class="theme-toggle" type="button" id="theme-toggle" aria-label="Switch color theme">Theme</button></div>
     </nav>
 
     <header class="hero" id="top">
@@ -176,6 +208,31 @@
       <a href="guides/07-observability-sre.md"><small>04 · Operate</small><strong>Signals, data &amp; resilience</strong></a>
       <a href="#practice"><small>05 · Rehearse</small><strong>Mock, drill &amp; review gaps</strong></a>
     </nav>
+
+    <section class="library-map" id="question-map" aria-labelledby="library-heading">
+      <div class="library-heading">
+        <div>
+          <p class="eyebrow">Coverage checklist · source-backed</p>
+          <h2 id="library-heading">Don’t miss a domain</h2>
+          <p>Every domain and subtopic is listed below, including guide-only areas with no extracted source questions yet. Choose a count to open canonical questions, or open a guide for the full explanation.</p>
+        </div>
+        <div class="library-totals" aria-label="Question library coverage">
+          <div class="library-total"><strong id="library-record-total">—</strong><span>source records</span></div>
+          <div class="library-total"><strong id="library-domain-total">—</strong><span>domains</span></div>
+          <div class="library-total"><strong id="library-subtopic-total">—</strong><span>subtopics</span></div>
+        </div>
+      </div>
+      <div class="library-controls">
+        <label for="library-topic-filter">Filter this coverage map
+          <input id="library-topic-filter" type="search" placeholder="Try Linux, Jenkins, AWS, RAG, or networking" autocomplete="off">
+        </label>
+        <span class="library-status" id="library-filter-status" role="status" aria-live="polite">Loading topic coverage…</span>
+        <a href="read.html?path=question-library/README.md">Open full question library ↗</a>
+      </div>
+      <p class="library-status" id="library-load-status" role="status" aria-live="polite">Loading every domain and subtopic…</p>
+      <div class="library-grid" id="library-grid" aria-live="polite"></div>
+      <p class="library-empty" id="library-empty" hidden>No topics match that filter. Try a broader term.</p>
+    </section>
 
     <section class="ai-studio" id="ai-studio" aria-labelledby="ai-heading">
       <div class="ai-heading-row">
@@ -340,11 +397,123 @@
     const domainFilters = [...document.querySelectorAll("[data-domain-filter]")];
     const aiCards = [...document.querySelectorAll(".ai-card")];
     const aiCompleteButtons = [...document.querySelectorAll("[data-ai-complete]")];
+    const libraryGrid = document.getElementById("library-grid");
+    const libraryFilter = document.getElementById("library-topic-filter");
+    const libraryFilterStatus = document.getElementById("library-filter-status");
+    const libraryLoadStatus = document.getElementById("library-load-status");
+    const libraryEmpty = document.getElementById("library-empty");
     const aiProgressKey = "devops-prep-ai-reviewed-v1";
     let activeDomain = "all";
     let activeAiFilter = "all";
     let indexPromise;
     let currentResultCount = 0;
+    let libraryCards = [];
+
+    function libraryReaderUrl(path) {
+      const reader = new URL("read.html", location.href);
+      reader.searchParams.set("path", path);
+      return reader.href;
+    }
+
+    function applyLibraryFilter() {
+      const query = libraryFilter.value.trim().toLowerCase();
+      let visibleDomains = 0;
+      for (const card of libraryCards) {
+        const categoryMatch = !query || card.label.includes(query);
+        let visibleSubtopics = 0;
+        for (const entry of card.entries) {
+          const visible = categoryMatch || !query || entry.search.includes(query);
+          entry.element.hidden = !visible;
+          if (visible) visibleSubtopics += 1;
+        }
+        const visible = categoryMatch || visibleSubtopics > 0;
+        card.element.hidden = !visible;
+        if (visible) visibleDomains += 1;
+      }
+      libraryEmpty.hidden = visibleDomains !== 0;
+      libraryFilterStatus.textContent = query
+        ? `${visibleDomains} of ${libraryCards.length} domains match`
+        : `${libraryCards.length} domains · every mapped subtopic shown`;
+    }
+
+    async function loadQuestionLibraryMap() {
+      try {
+        const response = await fetch("question-library/manifest.json");
+        if (!response.ok) throw new Error(`Question-library manifest request failed (${response.status})`);
+        const manifest = await response.json();
+        if (!Array.isArray(manifest.topic_catalog) || !manifest.topic_catalog.length) {
+          throw new Error("The topic catalog is missing from the question-library manifest.");
+        }
+
+        const numberFormat = new Intl.NumberFormat();
+        let subtopicTotal = 0;
+        libraryCards = manifest.topic_catalog.map((category) => {
+          const card = document.createElement("article");
+          card.className = "library-card";
+          card.dataset.search = `${category.label} ${category.subtopics.map((item) => item.label).join(" ")}`.toLowerCase();
+
+          const heading = document.createElement("div");
+          heading.className = "library-card-heading";
+          const title = document.createElement("h3");
+          const categoryLink = document.createElement("a");
+          categoryLink.href = libraryReaderUrl(`question-library/topics/${category.id}/README.md`);
+          categoryLink.textContent = category.label;
+          title.append(categoryLink);
+          const total = document.createElement("span");
+          total.className = "library-card-count";
+          total.textContent = `${numberFormat.format(category.count)} questions`;
+          heading.append(title, total);
+
+          const summary = document.createElement("p");
+          summary.className = "library-card-summary";
+          summary.textContent = `${category.subtopics.length} subtopics · source numbers stay attached to their original sets`;
+
+          const entries = document.createElement("div");
+          entries.className = "library-entries";
+          const mappedEntries = category.subtopics.map((subtopic) => {
+            subtopicTotal += 1;
+            const link = document.createElement("a");
+            link.className = `library-entry${subtopic.count ? "" : " guide-only"}`;
+            link.dataset.search = subtopic.label.toLowerCase();
+            link.href = libraryReaderUrl(
+              subtopic.count
+                ? `question-library/topics/${category.id}/${subtopic.id}/README.md`
+                : subtopic.guide
+            );
+            const label = document.createElement("span");
+            label.textContent = subtopic.label;
+            const count = document.createElement("span");
+            count.className = "library-entry-count";
+            count.textContent = subtopic.count
+              ? `${numberFormat.format(subtopic.count)} Q`
+              : "Guide · no source Qs";
+            link.append(label, count);
+            entries.append(link);
+            return { element: link, search: subtopic.label.toLowerCase() };
+          });
+          card.append(heading, summary, entries);
+          libraryGrid.append(card);
+          return {
+            element: card,
+            label: category.label.toLowerCase(),
+            entries: mappedEntries,
+          };
+        });
+
+        document.getElementById("library-record-total").textContent = numberFormat.format(manifest.record_count);
+        document.getElementById("library-domain-total").textContent = numberFormat.format(manifest.topic_catalog.length);
+        document.getElementById("library-subtopic-total").textContent = numberFormat.format(subtopicTotal);
+        libraryLoadStatus.hidden = true;
+        applyLibraryFilter();
+      } catch (error) {
+        libraryLoadStatus.classList.add("library-load-error");
+        libraryLoadStatus.textContent = `Question coverage could not load: ${error.message}`;
+        libraryFilterStatus.textContent = "The generated question-library index remains available from the link above.";
+      }
+    }
+
+    libraryFilter.addEventListener("input", applyLibraryFilter);
+    loadQuestionLibraryMap();
 
     function applyTopicFilters() {
       const query = search.value.trim().toLowerCase();

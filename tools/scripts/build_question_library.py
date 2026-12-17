@@ -418,7 +418,7 @@ def render_indexes(questions: list[Question], placements: dict[str, tuple[str, s
         "",
         f"**{len(questions):,} source question records** are split into canonical topic/subtopic files. Original numbering and source excerpts are retained; numbering overlaps across source sets, so this is a record count, not a claim that every prompt is conceptually unique.",
         "",
-        "Use this library as the topic-first preparation route. The historical phase documents remain unchanged as the provenance archive. The `by-source/` folders contain filesystem symlinks to the canonical topic files; the browser-friendly indexes below link directly to the canonical files.",
+        "Use this library as the topic-first preparation route. The historical phase documents remain preserved as the provenance archive. The `by-source/` folders contain filesystem symlinks to the canonical topic files; the browser-friendly indexes below link directly to the canonical files.",
         "",
         "## Browse by topic",
         "",
@@ -543,10 +543,29 @@ def build(dry_run: bool) -> int:
     for relative, content in render_indexes(questions, placements).items():
         ensure_generated_file(ROOT / relative, content)
 
+    topic_catalog = []
+    for category, meta in CATEGORIES.items():
+        subtopics = [
+            {
+                "id": subtopic,
+                "label": label,
+                "count": counts[(category, subtopic)],
+                "guide": guide,
+            }
+            for subtopic, (label, guide) in meta["subtopics"].items()
+        ]
+        topic_catalog.append({
+            "id": category,
+            "label": meta["label"],
+            "count": sum(item["count"] for item in subtopics),
+            "subtopics": subtopics,
+        })
+
     manifest = {
         "generated_by": "tools/scripts/build_question_library.py",
         "record_count": len(questions),
         "symlink_count": len(questions),
+        "topic_catalog": topic_catalog,
         "by_category": {
             category: {
                 subtopic: counts[(category, subtopic)]
