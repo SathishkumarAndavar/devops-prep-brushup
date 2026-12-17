@@ -1,1 +1,1 @@
-../../topics/kubernetes/security/archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q214-l01687.md
+../../topics/devops/containers/archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q214-l01687.md

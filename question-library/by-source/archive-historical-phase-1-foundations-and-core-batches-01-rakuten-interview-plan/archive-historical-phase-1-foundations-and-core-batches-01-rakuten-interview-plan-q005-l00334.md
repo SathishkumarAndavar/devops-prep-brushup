@@ -1,1 +1,1 @@
-../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q005-l00334.md
+../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q005-l00334.md

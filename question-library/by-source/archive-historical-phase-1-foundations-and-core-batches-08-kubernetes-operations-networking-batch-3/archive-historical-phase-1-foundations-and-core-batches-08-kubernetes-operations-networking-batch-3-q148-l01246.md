@@ -1,1 +1,1 @@
-../../topics/kubernetes/operations-scheduling/archive-historical-phase-1-foundations-and-core-batches-08-kubernetes-operations-networking-batch-3-q148-l01246.md
+../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-08-kubernetes-operations-networking-batch-3-q148-l01246.md

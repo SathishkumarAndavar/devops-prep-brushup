@@ -1,1 +1,1 @@
-../../topics/observability/slos-alerting/archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q405-l00602.md
+../../topics/kubernetes/architecture/archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q405-l00602.md

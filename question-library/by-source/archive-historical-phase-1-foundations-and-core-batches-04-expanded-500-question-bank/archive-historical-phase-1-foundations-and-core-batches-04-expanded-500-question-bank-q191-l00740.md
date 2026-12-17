@@ -1,1 +1,1 @@
-../../topics/observability/slos-alerting/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q191-l00740.md
+../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q191-l00740.md

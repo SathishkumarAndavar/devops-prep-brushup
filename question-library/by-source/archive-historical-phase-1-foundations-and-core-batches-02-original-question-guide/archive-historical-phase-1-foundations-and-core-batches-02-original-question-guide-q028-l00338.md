@@ -1,1 +1,1 @@
-../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q028-l00338.md
+../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q028-l00338.md

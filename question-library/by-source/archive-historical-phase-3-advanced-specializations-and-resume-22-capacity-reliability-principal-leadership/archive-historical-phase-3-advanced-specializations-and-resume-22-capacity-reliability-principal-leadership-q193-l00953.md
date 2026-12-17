@@ -1,1 +1,1 @@
-../../topics/leadership/capacity/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q193-l00953.md
+../../topics/ai/agents-aiops/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q193-l00953.md

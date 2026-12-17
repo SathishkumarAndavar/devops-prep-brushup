@@ -1,1 +1,1 @@
-../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q168-l00158.md
+../../topics/kubernetes/security/archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q168-l00158.md

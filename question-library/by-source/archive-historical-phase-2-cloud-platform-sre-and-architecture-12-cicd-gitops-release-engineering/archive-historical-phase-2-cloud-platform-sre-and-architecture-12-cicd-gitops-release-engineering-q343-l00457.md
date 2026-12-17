@@ -1,1 +1,1 @@
-../../topics/cicd/gitops-release/archive-historical-phase-2-cloud-platform-sre-and-architecture-12-cicd-gitops-release-engineering-q343-l00457.md
+../../topics/cicd/git-build/archive-historical-phase-2-cloud-platform-sre-and-architecture-12-cicd-gitops-release-engineering-q343-l00457.md

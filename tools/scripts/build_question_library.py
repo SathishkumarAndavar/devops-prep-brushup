@@ -218,9 +218,9 @@ def classify(question: Question) -> tuple[str, str]:
     source = question.source.lower()
     if "17-ai-llm-aiops" in source:
         return classify_ai(text)
-    security_terms = ("security", "rbac", "iam", "secret", "encrypt", "vulnerability", "supply chain", "pod security")
-    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "replicaset", "cronjob", "endpointslice", "readiness probe", "liveness probe", "startup probe", "cni", "helm", "etcd", "coredns", "cri", "csi", "hpa", "vpa", "karpenter", "reconciliation loop")
-    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system", "iptables", "ipvs", "packet loss", "reverse proxy", "forward proxy", "cdn", "ssl", "sni", "alpn", "certificate", "certificate authority", "certificate pinning", "certificate chain", "certificate revocation", "cipher suite", "private key", "public key", "csr", "http/1.1", "http/2", "http/3", "websocket", "grpc", "open ports", "cannot access your application", "end-to-end troubleshooting")
+    security_terms = ("security", "rbac", "iam", "secret", "sops", "encrypt", "vulnerability", "supply chain", "pod security", "privileged mode", "seccomp", "apparmor", "hostnetwork", "hostpid")
+    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "replicaset", "cronjob", "job", "endpointslice", "readiness probe", "liveness probe", "startup probe", "cni", "helm", "etcd", "coredns", "cri", "csi", "hpa", "vpa", "karpenter", "reconciliation loop", "requests and limits", "crd", "admission webhook", "native sidecar", "oomkilled", "imagepullbackoff", "pending state", "node affinity", "taints and tolerations", "topology spread", "clusterip", "nodeport", "loadbalancer service", "externalname", "hairpin traffic", "gateway api", "ingress", "scheduler", "api server", "worker node")
+    network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system", "iptables", "ipvs", "packet loss", "reverse proxy", "forward proxy", "cdn", "ssl", "sni", "alpn", "certificate", "certificate authority", "certificate pinning", "certificate chain", "certificate revocation", "cipher suite", "private key", "public key", "csr", "http/1.1", "http/2", "http/3", "websocket", "grpc", "quic", "clienthello", "serverhello", "sticky session", "north-south", "east-west", "listening ports", "packet capture", "packet drops", "interface errors", "trace the network route", "open ports", "cannot access your application", "end-to-end troubleshooting", "ebpf")
     obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "slos", "slis", "error budget")
     data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid", "raft", "paxos", "consensus algorithm", "storage area network")
 
@@ -248,7 +248,7 @@ def classify(question: Question) -> tuple[str, str]:
     if strong_match(text, ("jenkins", "groovy", "ci/cd", "cicd", "gitops", "continuous delivery", "deployment pipeline", "release engineering")):
         return ("cicd", "jenkins-groovy") if strong_match(text, ("jenkins", "groovy")) else ("cicd", "gitops-release")
 
-    if strong_match(text, ("aws", "amazon web services", "ec2", "eks", "s3", "route 53", "cloudformation", "iam role")):
+    if strong_match(text, ("aws", "amazon web services", "ec2", "eks", "s3", "alb", "nlb", "route 53", "cloudformation", "iam role")):
         return "cloud", "aws"
     if strong_match(text, ("gcp", "google cloud", "gke", "gcs", "bigquery", "cloud nat", "cloud run")):
         return "cloud", "gcp"
@@ -272,7 +272,7 @@ def classify(question: Question) -> tuple[str, str]:
     if strong_match(text, security_terms):
         return "security", "identity-secrets"
 
-    if strong_match(text, ("docker", "dockerfile", "container", "containerd", "container runtime", "oci image", "oci", "image layer", "runc", "overlayfs", "cmd vs entrypoint", "cgroups", "namespaces")):
+    if strong_match(text, ("docker", "dockerfile", "container", "containerd", "container runtime", "oci image", "oci", "image layer", "runc", "overlayfs", "cmd vs entrypoint", "copy vs add", "cgroups", "namespaces")):
         return "devops", "containers"
     if strong_match(text, ("bash", "shell script", "shell scripting", "awk", "sed", "command-line scripting")):
         return "devops", "shell-scripting"
@@ -293,7 +293,7 @@ def classify(question: Question) -> tuple[str, str]:
             return "data", "disaster-recovery"
         return "data", "databases"
 
-    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "cpu", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call", "environment variable", "iowait", "load average", "disk utilisation", "disk utilization", "disk usage", "disk full", "disk latency", "df and du", "file system mount", "nfs", "lvm", "raid", "ulimit", "d-state", "core dump", "cpu affinity", "numa", "resource limit", "deleted files", "memory usage")):
+    if strong_match(text, ("linux", "systemd", "process", "filesystem", "file descriptor", "oom", "memory pressure", "cpu usage", "cpu", "shell", "pid 1", "sigterm", "sigkill", "context switch", "virtual memory", "swap", "inode", "umask", "hard link", "symbolic link", "user cpu", "system call", "environment variable", "iowait", "load average", "disk utilisation", "disk utilization", "disk usage", "disk full", "disk is 100%", "disk latency", "df and du", "file system mount", "nfs", "lvm", "raid", "ulimit", "d-state", "core dump", "cpu affinity", "numa", "resource limit", "deleted files", "memory usage")):
         return "devops", "linux"
     if strong_match(text, network_terms):
         if strong_match(text, ("aws", "gcp", "google cloud", "azure", "vpc", "vnet", "terraform")):

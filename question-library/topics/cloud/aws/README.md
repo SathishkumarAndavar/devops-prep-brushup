@@ -10,6 +10,7 @@
 - [Q65 — How does AWS KMS integrate with Kubernetes Secrets?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q065-l00755.md) · Original question guide
 - [Q113 — What is an AWS Application Load Balancer?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q113-l01291.md) · Original question guide
 - [Q114 — What is an AWS Network Load Balancer?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q114-l01294.md) · Original question guide
+- [Q115 — ALB vs NLB?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q115-l01308.md) · Original question guide
 - [Q139 — What is an AWS VPC?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q139-l01556.md) · Original question guide
 - [Q146 — What is AWS PrivateLink?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q146-l01605.md) · Original question guide
 - [Q147 — How does EKS networking work?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q147-l01608.md) · Original question guide
@@ -53,7 +54,6 @@
 - [Q267 — What is the difference between AWS VPC and GCP VPC?](archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q267-l01622.md) · Terraform, AWS, GCP, and networking · Batch 5
 - [Q273 — What is the difference between Cloud Load Balancing and AWS ALB/NLB?](archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q273-l01810.md) · Terraform, AWS, GCP, and networking · Batch 5
 - [Q275 — Design a multi-cloud network architecture connecting AWS and GCP](archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q275-l01867.md) · Terraform, AWS, GCP, and networking · Batch 5
-- [Q344 — How do you authenticate GitHub Actions to AWS without storing access](archive-historical-phase-2-cloud-platform-sre-and-architecture-12-cicd-gitops-release-engineering-q344-l00483.md) · CI/CD, GitOps, and release engineering · Batch 7
 - [Q494 — How do you design disaster recovery across AWS and GCP?](archive-historical-phase-2-cloud-platform-sre-and-architecture-14-databases-distributed-systems-dr-q494-l01602.md) · Databases and disaster recovery · Batch 9
 - [Q513 — How would you design enterprise IAM across AWS and GCP?](archive-historical-phase-2-cloud-platform-sre-and-architecture-15-principal-sre-leadership-q513-l00626.md) · Principal SRE and leadership · Batch 10
 - [Q520 — How do you implement cost optimization across AWS and GCP?](archive-historical-phase-2-cloud-platform-sre-and-architecture-15-principal-sre-leadership-q520-l00884.md) · Principal SRE and leadership · Batch 10

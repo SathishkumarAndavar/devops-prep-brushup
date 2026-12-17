@@ -7,18 +7,18 @@ Use this library as the topic-first preparation route. The historical phase docu
 
 ## Browse by topic
 
-- [DevOps — 547 questions](topics/devops/README.md)
-- [Cloud — 92 questions](topics/cloud/README.md)
-- [CI/CD — 47 questions](topics/cicd/README.md)
+- [DevOps — 561 questions](topics/devops/README.md)
+- [Cloud — 91 questions](topics/cloud/README.md)
+- [CI/CD — 50 questions](topics/cicd/README.md)
 - [Infrastructure as Code — 74 questions](topics/iac/README.md)
-- [Kubernetes — 241 questions](topics/kubernetes/README.md)
-- [AI — 78 questions](topics/ai/README.md)
-- [Observability and SRE — 83 questions](topics/observability/README.md)
-- [Data and resilience — 165 questions](topics/data/README.md)
-- [Security — 38 questions](topics/security/README.md)
+- [Kubernetes — 326 questions](topics/kubernetes/README.md)
+- [AI — 68 questions](topics/ai/README.md)
+- [Observability and SRE — 72 questions](topics/observability/README.md)
+- [Data and resilience — 167 questions](topics/data/README.md)
+- [Security — 44 questions](topics/security/README.md)
 - [Platform engineering — 92 questions](topics/platform/README.md)
-- [Reliability and leadership — 103 questions](topics/leadership/README.md)
-- [Interview practice — 147 questions](topics/interview/README.md)
+- [Reliability and leadership — 108 questions](topics/leadership/README.md)
+- [Interview practice — 54 questions](topics/interview/README.md)
 
 ## Browse by original source set
 

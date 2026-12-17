@@ -1,1 +1,1 @@
-../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q094-l01072.md
+../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q094-l01072.md

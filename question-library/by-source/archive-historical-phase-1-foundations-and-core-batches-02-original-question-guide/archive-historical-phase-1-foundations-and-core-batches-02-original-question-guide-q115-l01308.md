@@ -1,1 +1,1 @@
-../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q115-l01308.md
+../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q115-l01308.md

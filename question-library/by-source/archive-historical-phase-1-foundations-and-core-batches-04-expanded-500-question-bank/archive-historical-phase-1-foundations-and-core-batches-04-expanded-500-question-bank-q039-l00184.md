@@ -1,1 +1,1 @@
-../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q039-l00184.md
+../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q039-l00184.md

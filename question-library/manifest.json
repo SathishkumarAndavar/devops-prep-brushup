@@ -6,44 +6,50 @@
     {
       "id": "devops",
       "label": "DevOps",
-      "count": 547,
+      "count": 561,
       "subtopics": [
         {
           "id": "fundamentals",
           "label": "DevOps fundamentals",
-          "count": 290,
+          "count": 162,
           "guide": "guides/02-answer-frameworks.md"
         },
         {
           "id": "linux",
           "label": "Linux",
-          "count": 111,
+          "count": 133,
           "guide": "guides/12-labs-and-runbooks.md"
         },
         {
           "id": "networking",
           "label": "Networking",
-          "count": 84,
+          "count": 159,
           "guide": "guides/05-networking-security.md"
         },
         {
           "id": "containers",
-          "label": "Containers",
-          "count": 0,
+          "label": "Docker and container runtimes",
+          "count": 59,
           "guide": "guides/04-kubernetes.md"
         },
         {
           "id": "system-design",
           "label": "System design",
-          "count": 62,
+          "count": 48,
           "guide": "guides/03-system-design.md"
+        },
+        {
+          "id": "shell-scripting",
+          "label": "Shell and Bash",
+          "count": 0,
+          "guide": "guides/12-labs-and-runbooks.md"
         }
       ]
     },
     {
       "id": "cloud",
       "label": "Cloud",
-      "count": 92,
+      "count": 91,
       "subtopics": [
         {
           "id": "aws",
@@ -54,7 +60,7 @@
         {
           "id": "gcp",
           "label": "Google Cloud (GCP)",
-          "count": 26,
+          "count": 25,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
@@ -74,7 +80,7 @@
     {
       "id": "cicd",
       "label": "CI/CD",
-      "count": 47,
+      "count": 50,
       "subtopics": [
         {
           "id": "jenkins-groovy",
@@ -85,7 +91,13 @@
         {
           "id": "gitops-release",
           "label": "GitOps and release engineering",
-          "count": 35,
+          "count": 33,
+          "guide": "guides/06-cicd-gitops.md"
+        },
+        {
+          "id": "git-build",
+          "label": "Git and build workflows",
+          "count": 5,
           "guide": "guides/06-cicd-gitops.md"
         }
       ]
@@ -112,24 +124,24 @@
     {
       "id": "kubernetes",
       "label": "Kubernetes",
-      "count": 241,
+      "count": 326,
       "subtopics": [
         {
           "id": "architecture",
           "label": "Architecture and lifecycle",
-          "count": 145,
+          "count": 209,
           "guide": "guides/04-kubernetes.md"
         },
         {
           "id": "operations-scheduling",
           "label": "Operations, workloads, and scheduling",
-          "count": 20,
+          "count": 21,
           "guide": "guides/platform/kubernetes-scheduling-compute.md"
         },
         {
           "id": "networking",
           "label": "Networking and traffic",
-          "count": 35,
+          "count": 55,
           "guide": "guides/04-kubernetes.md"
         },
         {
@@ -143,12 +155,12 @@
     {
       "id": "ai",
       "label": "AI",
-      "count": 78,
+      "count": 68,
       "subtopics": [
         {
           "id": "foundations",
           "label": "AI and ML foundations",
-          "count": 15,
+          "count": 17,
           "guide": "guides/ai/01-foundations/README.md"
         },
         {
@@ -160,13 +172,13 @@
         {
           "id": "llm-inference",
           "label": "LLM systems and inference",
-          "count": 22,
+          "count": 17,
           "guide": "guides/ai/03-llm-inference/README.md"
         },
         {
           "id": "rag",
           "label": "RAG",
-          "count": 18,
+          "count": 9,
           "guide": "guides/ai/04-rag/README.md"
         },
         {
@@ -178,7 +190,7 @@
         {
           "id": "agents-aiops",
           "label": "Agents and AIOps",
-          "count": 15,
+          "count": 17,
           "guide": "guides/ai/06-agents-aiops/README.md"
         }
       ]
@@ -186,7 +198,7 @@
     {
       "id": "observability",
       "label": "Observability and SRE",
-      "count": 83,
+      "count": 72,
       "subtopics": [
         {
           "id": "prometheus",
@@ -197,13 +209,13 @@
         {
           "id": "otel-logging-tracing",
           "label": "OpenTelemetry, logging, and tracing",
-          "count": 17,
+          "count": 16,
           "guide": "guides/07-observability-sre.md"
         },
         {
           "id": "slos-alerting",
           "label": "SLIs, SLOs, alerting, and incidents",
-          "count": 45,
+          "count": 35,
           "guide": "guides/07-observability-sre.md"
         }
       ]
@@ -211,12 +223,12 @@
     {
       "id": "data",
       "label": "Data and resilience",
-      "count": 165,
+      "count": 167,
       "subtopics": [
         {
           "id": "databases",
           "label": "Databases and distributed systems",
-          "count": 68,
+          "count": 71,
           "guide": "guides/08-data-dr.md"
         },
         {
@@ -240,7 +252,7 @@
         {
           "id": "disaster-recovery",
           "label": "Backup and disaster recovery",
-          "count": 11,
+          "count": 10,
           "guide": "guides/08-data-dr.md"
         }
       ]
@@ -248,12 +260,12 @@
     {
       "id": "security",
       "label": "Security",
-      "count": 38,
+      "count": 44,
       "subtopics": [
         {
           "id": "identity-secrets",
           "label": "Identity, authorization, and secrets",
-          "count": 32,
+          "count": 38,
           "guide": "guides/05-networking-security.md"
         },
         {
@@ -292,18 +304,18 @@
     {
       "id": "leadership",
       "label": "Reliability and leadership",
-      "count": 103,
+      "count": 108,
       "subtopics": [
         {
           "id": "capacity",
           "label": "Capacity and reliability",
-          "count": 54,
+          "count": 52,
           "guide": "guides/09-capacity-leadership.md"
         },
         {
           "id": "incident-leadership",
           "label": "Incident and technical leadership",
-          "count": 33,
+          "count": 40,
           "guide": "guides/09-capacity-leadership.md"
         },
         {
@@ -317,12 +329,12 @@
     {
       "id": "interview",
       "label": "Interview practice",
-      "count": 147,
+      "count": 54,
       "subtopics": [
         {
           "id": "answer-frameworks",
           "label": "Answer frameworks and mock interviews",
-          "count": 147,
+          "count": 54,
           "guide": "guides/11-mock-interview.md"
         }
       ]
@@ -330,53 +342,55 @@
   ],
   "by_category": {
     "devops": {
-      "fundamentals": 290,
-      "linux": 111,
-      "networking": 84,
-      "system-design": 62
+      "fundamentals": 162,
+      "linux": 133,
+      "networking": 159,
+      "containers": 59,
+      "system-design": 48
     },
     "cloud": {
       "aws": 51,
-      "gcp": 26,
+      "gcp": 25,
       "azure": 1,
       "networking": 14
     },
     "cicd": {
       "jenkins-groovy": 12,
-      "gitops-release": 35
+      "gitops-release": 33,
+      "git-build": 5
     },
     "iac": {
       "terraform": 53,
       "ansible": 21
     },
     "kubernetes": {
-      "architecture": 145,
-      "operations-scheduling": 20,
-      "networking": 35,
+      "architecture": 209,
+      "operations-scheduling": 21,
+      "networking": 55,
       "security": 41
     },
     "ai": {
-      "foundations": 15,
+      "foundations": 17,
       "mlops": 2,
-      "llm-inference": 22,
-      "rag": 18,
+      "llm-inference": 17,
+      "rag": 9,
       "vector-databases": 6,
-      "agents-aiops": 15
+      "agents-aiops": 17
     },
     "observability": {
       "prometheus": 21,
-      "otel-logging-tracing": 17,
-      "slos-alerting": 45
+      "otel-logging-tracing": 16,
+      "slos-alerting": 35
     },
     "data": {
-      "databases": 68,
+      "databases": 71,
       "cassandra": 55,
       "redis-cache": 18,
       "messaging": 13,
-      "disaster-recovery": 11
+      "disaster-recovery": 10
     },
     "security": {
-      "identity-secrets": 32,
+      "identity-secrets": 38,
       "supply-chain": 6
     },
     "platform": {
@@ -384,12 +398,12 @@
       "jvm": 41
     },
     "leadership": {
-      "capacity": 54,
-      "incident-leadership": 33,
+      "capacity": 52,
+      "incident-leadership": 40,
       "resume-stories": 16
     },
     "interview": {
-      "answer-frameworks": 147
+      "answer-frameworks": 54
     }
   },
   "by_source": {

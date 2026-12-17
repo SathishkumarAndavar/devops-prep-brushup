@@ -1,1 +1,1 @@
-../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q062-l00267.md
+../../topics/devops/containers/archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q062-l00267.md

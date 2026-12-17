@@ -1,1 +1,1 @@
-../../topics/leadership/capacity/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q164-l00126.md
+../../topics/kubernetes/operations-scheduling/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q164-l00126.md

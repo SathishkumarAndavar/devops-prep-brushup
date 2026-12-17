@@ -1,1 +1,1 @@
-../../topics/ai/rag/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q013-l00424.md
+../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q013-l00424.md

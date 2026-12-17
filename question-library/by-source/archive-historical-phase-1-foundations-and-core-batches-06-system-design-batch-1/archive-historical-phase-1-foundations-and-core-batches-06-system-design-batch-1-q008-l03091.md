@@ -1,1 +1,1 @@
-../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q008-l03091.md
+../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q008-l03091.md

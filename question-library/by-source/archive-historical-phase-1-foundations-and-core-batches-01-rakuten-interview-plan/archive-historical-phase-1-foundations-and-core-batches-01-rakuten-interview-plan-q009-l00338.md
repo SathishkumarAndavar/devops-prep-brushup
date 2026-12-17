@@ -1,1 +1,1 @@
-../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q009-l00338.md
+../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q009-l00338.md

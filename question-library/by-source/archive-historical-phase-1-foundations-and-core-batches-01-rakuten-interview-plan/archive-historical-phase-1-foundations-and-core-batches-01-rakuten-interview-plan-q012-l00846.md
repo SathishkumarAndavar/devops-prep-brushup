@@ -1,1 +1,1 @@
-../../topics/observability/slos-alerting/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q012-l00846.md
+../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q012-l00846.md

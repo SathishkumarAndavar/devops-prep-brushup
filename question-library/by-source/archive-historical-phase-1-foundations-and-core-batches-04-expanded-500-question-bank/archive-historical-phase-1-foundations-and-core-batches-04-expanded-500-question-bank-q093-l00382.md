@@ -1,1 +1,1 @@
-../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q093-l00382.md
+../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q093-l00382.md

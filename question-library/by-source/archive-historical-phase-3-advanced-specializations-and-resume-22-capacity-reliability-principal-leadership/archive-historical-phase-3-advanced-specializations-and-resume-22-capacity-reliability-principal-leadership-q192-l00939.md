@@ -1,1 +1,1 @@
-../../topics/leadership/capacity/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q192-l00939.md
+../../topics/leadership/incident-leadership/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q192-l00939.md

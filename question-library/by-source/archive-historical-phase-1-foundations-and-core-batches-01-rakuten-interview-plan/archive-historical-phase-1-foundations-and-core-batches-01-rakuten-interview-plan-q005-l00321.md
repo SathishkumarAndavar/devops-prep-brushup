@@ -1,1 +1,1 @@
-../../topics/leadership/capacity/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q005-l00321.md
+../../topics/kubernetes/operations-scheduling/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q005-l00321.md

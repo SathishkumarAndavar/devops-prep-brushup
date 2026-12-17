@@ -1,1 +1,1 @@
-../../topics/kubernetes/security/archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q200-l01259.md
+../../topics/security/identity-secrets/archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q200-l01259.md

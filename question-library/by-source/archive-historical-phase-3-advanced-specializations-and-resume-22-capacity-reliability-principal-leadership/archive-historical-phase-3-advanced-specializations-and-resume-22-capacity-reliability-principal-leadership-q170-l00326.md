@@ -1,1 +1,1 @@
-../../topics/leadership/capacity/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q170-l00326.md
+../../topics/devops/system-design/archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q170-l00326.md

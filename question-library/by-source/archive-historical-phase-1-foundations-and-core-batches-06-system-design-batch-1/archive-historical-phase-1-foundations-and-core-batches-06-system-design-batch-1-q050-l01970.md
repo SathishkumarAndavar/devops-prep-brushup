@@ -1,1 +1,1 @@
-../../topics/observability/slos-alerting/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q050-l01970.md
+../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q050-l01970.md

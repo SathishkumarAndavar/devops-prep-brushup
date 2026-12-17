@@ -1,1 +1,1 @@
-../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q014-l00351.md
+../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q014-l00351.md

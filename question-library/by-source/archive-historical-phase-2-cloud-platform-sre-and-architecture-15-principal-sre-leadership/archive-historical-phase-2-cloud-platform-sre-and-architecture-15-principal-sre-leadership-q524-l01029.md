@@ -1,1 +1,1 @@
-../../topics/leadership/incident-leadership/archive-historical-phase-2-cloud-platform-sre-and-architecture-15-principal-sre-leadership-q524-l01029.md
+../../topics/leadership/capacity/archive-historical-phase-2-cloud-platform-sre-and-architecture-15-principal-sre-leadership-q524-l01029.md

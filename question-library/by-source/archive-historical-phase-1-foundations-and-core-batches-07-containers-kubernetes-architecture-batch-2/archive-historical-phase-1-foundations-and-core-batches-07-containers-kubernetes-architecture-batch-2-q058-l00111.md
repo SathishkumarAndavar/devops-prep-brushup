@@ -1,1 +1,1 @@
-../../topics/ai/rag/archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q058-l00111.md
+../../topics/devops/containers/archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q058-l00111.md

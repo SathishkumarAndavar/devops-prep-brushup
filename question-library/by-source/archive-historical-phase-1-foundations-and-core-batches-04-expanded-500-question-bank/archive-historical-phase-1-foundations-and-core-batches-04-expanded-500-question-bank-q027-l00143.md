@@ -1,1 +1,1 @@
-../../topics/observability/slos-alerting/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q027-l00143.md
+../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q027-l00143.md

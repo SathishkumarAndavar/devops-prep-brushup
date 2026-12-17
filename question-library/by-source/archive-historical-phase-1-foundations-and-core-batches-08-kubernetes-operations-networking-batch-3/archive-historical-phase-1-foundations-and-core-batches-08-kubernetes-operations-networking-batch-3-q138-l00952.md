@@ -1,1 +1,1 @@
-../../topics/kubernetes/operations-scheduling/archive-historical-phase-1-foundations-and-core-batches-08-kubernetes-operations-networking-batch-3-q138-l00952.md
+../../topics/security/identity-secrets/archive-historical-phase-1-foundations-and-core-batches-08-kubernetes-operations-networking-batch-3-q138-l00952.md

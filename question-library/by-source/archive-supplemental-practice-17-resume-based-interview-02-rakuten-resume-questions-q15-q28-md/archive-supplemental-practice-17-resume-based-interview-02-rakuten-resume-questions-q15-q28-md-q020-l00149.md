@@ -1,1 +1,1 @@
-../../topics/ai/llm-inference/archive-supplemental-practice-17-resume-based-interview-02-rakuten-resume-questions-q15-q28-md-q020-l00149.md
+../../topics/leadership/incident-leadership/archive-supplemental-practice-17-resume-based-interview-02-rakuten-resume-questions-q15-q28-md-q020-l00149.md

@@ -1,1 +1,1 @@
-../../topics/devops/system-design/archive-historical-phase-1-foundations-and-core-batches-08-kubernetes-operations-networking-batch-3-q150-l01290.md
+../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-08-kubernetes-operations-networking-batch-3-q150-l01290.md

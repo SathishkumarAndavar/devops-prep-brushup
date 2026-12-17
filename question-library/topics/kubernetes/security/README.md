@@ -11,6 +11,7 @@
 - [Q61 — What is a Kubernetes Secret?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q061-l00685.md) · Original question guide
 - [Q62 — Are Kubernetes Secrets encrypted by default?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q062-l00703.md) · Original question guide
 - [Q63 — How do you encrypt Kubernetes Secrets at rest?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q063-l00707.md) · Original question guide
+- [Q69 — What is the difference between External Secrets Operator and Secrets Store CSI](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q069-l00808.md) · Original question guide
 - [Q72 — How do you rotate Kubernetes Secrets without downtime?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q072-l00825.md) · Original question guide
 - [Q159 — What is Kubernetes RBAC?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q159-l01721.md) · Original question guide
 - [Q162 — Write a Kubernetes RBAC example.](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q162-l01736.md) · Original question guide
@@ -18,32 +19,31 @@
 - [Q226 — What is Kubernetes RBAC?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q226-l00871.md) · Expanded 500-question bank
 - [Q232 — What is a Kubernetes Secret?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q232-l00897.md) · Expanded 500-question bank
 - [Q233 — Are Kubernetes Secrets encrypted by default?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q233-l00899.md) · Expanded 500-question bank
+- [Q243 — What is Secrets Store CSI Driver?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q243-l00937.md) · Expanded 500-question bank
 - [Q248 — What is Pod Security Admission?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q248-l00961.md) · Expanded 500-question bank
 - [Q102 — How are Kubernetes Secrets encrypted?](archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q102-l01517.md) · Containers and Kubernetes · Batch 2
 - [Q103 — How do you mount a Kubernetes Secret as an environment variable and as](archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q103-l01566.md) · Containers and Kubernetes · Batch 2
 - [Q166 — Explain Kubernetes RBAC architecture. How does a user get permission to](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q166-l00042.md) · Kubernetes security · Batch 4
 - [Q167 — What is the difference between Role, ClusterRole, RoleBinding and](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q167-l00121.md) · Kubernetes security · Batch 4
+- [Q168 — How do you troubleshoot Forbidden: User cannot list pods ?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q168-l00158.md) · Kubernetes security · Batch 4
 - [Q172 — What is the difference between authentication, authorization and](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q172-l00302.md) · Kubernetes security · Batch 4
+- [Q173 — A developer has permission to create Pods but must not create privileged](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q173-l00330.md) · Kubernetes security · Batch 4
 - [Q175 — How do you audit Kubernetes RBAC permissions across the cluster?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q175-l00409.md) · Kubernetes security · Batch 4
 - [Q177 — What is the difference between OPA and OPA Gatekeeper?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q177-l00484.md) · Kubernetes security · Batch 4
 - [Q178 — How do you prevent images from untrusted registries using OPA](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q178-l00514.md) · Kubernetes security · Batch 4
 - [Q181 — What is the difference between validating and mutating admission](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q181-l00610.md) · Kubernetes security · Batch 4
-- [Q182 — What happens if an admission webhook becomes unavailable?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q182-l00637.md) · Kubernetes security · Batch 4
 - [Q183 — What is the difference between OPA Gatekeeper and Kyverno?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q183-l00653.md) · Kubernetes security · Batch 4
 - [Q185 — Are Kubernetes Secrets encrypted by default?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q185-l00707.md) · Kubernetes security · Batch 4
 - [Q187 — How do you configure Kubernetes encryption at rest for Secrets?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q187-l00778.md) · Kubernetes security · Batch 4
 - [Q188 — How do you rotate Kubernetes Secrets without downtime?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q188-l00817.md) · Kubernetes security · Batch 4
+- [Q191 — What is the difference between Secrets Store CSI Driver and External](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q191-l00924.md) · Kubernetes security · Batch 4
 - [Q194 — How do you restrict access to Kubernetes Secrets using RBAC?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q194-l01013.md) · Kubernetes security · Batch 4
 - [Q197 — What is the difference between runAsUser , runAsGroup , fsGroup and](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q197-l01130.md) · Kubernetes security · Batch 4
 - [Q198 — What is allowPrivilegeEscalation: false , and why is it important?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q198-l01191.md) · Kubernetes security · Batch 4
-- [Q199 — What is seccomp, and how do you use it to secure containers?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q199-l01224.md) · Kubernetes security · Batch 4
-- [Q200 — What is AppArmor, and how is it different from seccomp?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q200-l01259.md) · Kubernetes security · Batch 4
 - [Q201 — What is Pod Security Admission? Explain Privileged, Baseline and](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q201-l01291.md) · Kubernetes security · Batch 4
 - [Q204 — What is a Kubernetes security context? Explain Pod-level and container-](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q204-l01408.md) · Kubernetes security · Batch 4
-- [Q206 — How do you secure a container image from source code to production?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q206-l01464.md) · Kubernetes security · Batch 4
 - [Q211 — A developer deploys an image using the latest tag. Why is this risky?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q211-l01612.md) · Kubernetes security · Batch 4
 - [Q212 — How do you prevent vulnerable images from being deployed into](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q212-l01629.md) · Kubernetes security · Batch 4
-- [Q214 — How do you prevent a compromised container image from being deployed?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q214-l01687.md) · Kubernetes security · Batch 4
 - [Q215 — How do you design zero-trust security for Kubernetes?](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q215-l01717.md) · Kubernetes security · Batch 4
 - [Q219 — Design a secure multi-tenant Kubernetes platform using RBAC, OPA and](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q219-l01895.md) · Kubernetes security · Batch 4
 - [Q220 — Design an end-to-end Kubernetes secrets management architecture for](archive-historical-phase-1-foundations-and-core-batches-09-kubernetes-security-batch-4-q220-l01963.md) · Kubernetes security · Batch 4

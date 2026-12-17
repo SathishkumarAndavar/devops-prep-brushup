@@ -1,1 +1,1 @@
-../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q064-l00336.md
+../../topics/devops/containers/archive-historical-phase-1-foundations-and-core-batches-07-containers-kubernetes-architecture-batch-2-q064-l00336.md

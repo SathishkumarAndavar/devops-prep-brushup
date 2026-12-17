@@ -1,1 +1,1 @@
-../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q143-l00565.md
+../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q143-l00565.md

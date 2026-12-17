@@ -1,1 +1,1 @@
-../../topics/devops/system-design/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q021-l03321.md
+../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-06-system-design-batch-1-q021-l03321.md
