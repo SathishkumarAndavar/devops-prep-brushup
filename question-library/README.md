@@ -3,7 +3,7 @@
 
 **1,707 source question records** are split into canonical topic/subtopic files. Original numbering and source excerpts are retained; numbering overlaps across source sets, so this is a record count, not a claim that every prompt is conceptually unique.
 
-Use this library as the topic-first preparation route. The historical phase documents remain unchanged as the provenance archive. The `by-source/` folders contain filesystem symlinks to the canonical topic files; the browser-friendly indexes below link directly to the canonical files.
+Use this library as the topic-first preparation route. The historical phase documents remain preserved as the provenance archive. The `by-source/` folders contain filesystem symlinks to the canonical topic files; the browser-friendly indexes below link directly to the canonical files.
 
 ## Browse by topic
 

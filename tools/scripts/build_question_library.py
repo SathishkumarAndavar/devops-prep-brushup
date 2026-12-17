@@ -36,8 +36,9 @@ CATEGORIES = {
             "fundamentals": ("DevOps fundamentals", "guides/02-answer-frameworks.md"),
             "linux": ("Linux", "guides/12-labs-and-runbooks.md"),
             "networking": ("Networking", "guides/05-networking-security.md"),
-            "containers": ("Containers", "guides/04-kubernetes.md"),
+            "containers": ("Docker and container runtimes", "guides/04-kubernetes.md"),
             "system-design": ("System design", "guides/03-system-design.md"),
+            "shell-scripting": ("Shell and Bash", "guides/12-labs-and-runbooks.md"),
         },
     },
     "cloud": {
@@ -54,6 +55,7 @@ CATEGORIES = {
         "subtopics": {
             "jenkins-groovy": ("Jenkins and Groovy", "guides/06-cicd-gitops.md"),
             "gitops-release": ("GitOps and release engineering", "guides/06-cicd-gitops.md"),
+            "git-build": ("Git and build workflows", "guides/06-cicd-gitops.md"),
         },
     },
     "iac": {
@@ -213,6 +215,10 @@ def classify(question: Question) -> tuple[str, str]:
         return "iac", "terraform"
     if strong_match(text, ("jenkins", "jenkinsfile", "groovy", "pipeline as code")):
         return "cicd", "jenkins-groovy"
+    if strong_match(text, ("gitops", "continuous delivery", "deployment pipeline", "release engineering")):
+        return "cicd", "gitops-release"
+    if strong_match(text, ("github actions", "gitlab ci", "git commit", "git rebase", "git merge", "git branch", "version control", "git repository", "git ")):
+        return "cicd", "git-build"
 
     ai_source = "17-ai-llm-aiops" in source
     ai_terms = ("aiops", "machine learning", "deep learning", "llm", "rag", "vector database", "embedding", "agent", "model registry", "inference")
@@ -238,6 +244,8 @@ def classify(question: Question) -> tuple[str, str]:
         return "cloud", "gcp"
     if strong_match(text, ("azure", "aks", "vnet", "azure resource manager", "blob storage")):
         return "cloud", "azure"
+    if strong_match(text, ("object storage", "storage class", "bucket lifecycle", "object versioning")):
+        return "platform", "cloud-storage"
 
     k8s_source = any(marker in source for marker in ("07-containers-kubernetes", "08-kubernetes", "09-kubernetes"))
     if strong_match(text, k8s_terms) or (k8s_source and "deployment" in text):
@@ -253,6 +261,11 @@ def classify(question: Question) -> tuple[str, str]:
         return "security", "supply-chain"
     if strong_match(text, security_terms):
         return "security", "identity-secrets"
+
+    if strong_match(text, ("docker", "dockerfile", "containerd", "container runtime", "oci image", "container image", "image layer", "cgroups", "namespaces")):
+        return "devops", "containers"
+    if strong_match(text, ("bash", "shell script", "shell scripting", "awk", "sed", "command-line scripting")):
+        return "devops", "shell-scripting"
 
     if strong_match(text, obs_terms) or "13-observability" in source:
         if strong_match(text, ("prometheus", "promql", "alertmanager", "grafana", "exporter")):
@@ -378,6 +391,29 @@ def ensure_symlink(path: Path, target: Path) -> None:
     if path.exists():
         raise RuntimeError(f"Refusing to replace an existing file with a symlink: {path.relative_to(ROOT)}")
     path.symlink_to(target_text)
+
+
+def remove_stale_generated_files(expected_files: set[Path]) -> None:
+    if not OUTPUT.exists():
+        return
+    topic_root = OUTPUT / "topics"
+    for path in OUTPUT.rglob("*.md"):
+        if path in expected_files:
+            continue
+        if path.is_symlink():
+            relative = path.relative_to(OUTPUT)
+            if "by-source" not in relative.parts:
+                raise RuntimeError(f"Refusing to remove an unexpected symlink: {path.relative_to(ROOT)}")
+            target = path.resolve(strict=False)
+            try:
+                target.relative_to(topic_root)
+            except ValueError as error:
+                raise RuntimeError(f"Refusing to remove an alias outside the topic library: {path.relative_to(ROOT)}") from error
+            path.unlink()
+            continue
+        if not path.read_text(encoding="utf-8", errors="replace").startswith(GENERATED_MARKER):
+            raise RuntimeError(f"Refusing to remove a non-generated file: {path.relative_to(ROOT)}")
+        path.unlink()
 
 
 def render_question_file(question: Question, excerpt: str, category: str, subtopic: str) -> str:
@@ -532,6 +568,12 @@ def build(dry_run: bool) -> int:
             print(f"  {source}: {count}")
         return len(questions)
 
+    indexes = render_indexes(questions, placements)
+    desired_files = {topic_question_path(question, *placements[question.record_id]) for question in questions}
+    desired_files.update(OUTPUT / "by-source" / question.source_slug / question.filename for question in questions)
+    desired_files.update(ROOT / relative for relative in indexes)
+    remove_stale_generated_files(desired_files)
+
     for question in questions:
         category, subtopic = placements[question.record_id]
         excerpt = source_excerpt(question, records_by_source)
@@ -540,7 +582,7 @@ def build(dry_run: bool) -> int:
         alias = OUTPUT / "by-source" / question.source_slug / question.filename
         ensure_symlink(alias, destination)
 
-    for relative, content in render_indexes(questions, placements).items():
+    for relative, content in indexes.items():
         ensure_generated_file(ROOT / relative, content)
 
     topic_catalog = []
@@ -585,7 +627,7 @@ def build(dry_run: bool) -> int:
     manifest_path.parent.mkdir(parents=True, exist_ok=True)
     manifest_path.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"Generated {len(questions):,} canonical question files and {len(questions):,} source aliases.")
-    print(f"Wrote {len(render_indexes(questions, placements))} topic/source indexes and {manifest_path.relative_to(ROOT)}.")
+    print(f"Wrote {len(indexes)} topic/source indexes and {manifest_path.relative_to(ROOT)}.")
     return len(questions)
 
 

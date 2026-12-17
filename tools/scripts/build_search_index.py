@@ -280,7 +280,12 @@ def document_entries(path: Path) -> list[dict[str, str]]:
         sections = [("Document", "", lines, 1)]
 
     entries: list[dict[str, object]] = []
-    if relative.startswith("question-library/topics/"):
+    is_canonical_question = (
+        relative.startswith("question-library/topics/")
+        and len(relative.split("/")) == 5
+        and Path(relative).name != "README.md"
+    )
+    if is_canonical_question:
         question_line = None
         for index, line in enumerate(lines):
             match = QUESTION_LINE.match(line)

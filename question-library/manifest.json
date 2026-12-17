@@ -2,6 +2,332 @@
   "generated_by": "tools/scripts/build_question_library.py",
   "record_count": 1707,
   "symlink_count": 1707,
+  "topic_catalog": [
+    {
+      "id": "devops",
+      "label": "DevOps",
+      "count": 547,
+      "subtopics": [
+        {
+          "id": "fundamentals",
+          "label": "DevOps fundamentals",
+          "count": 290,
+          "guide": "guides/02-answer-frameworks.md"
+        },
+        {
+          "id": "linux",
+          "label": "Linux",
+          "count": 111,
+          "guide": "guides/12-labs-and-runbooks.md"
+        },
+        {
+          "id": "networking",
+          "label": "Networking",
+          "count": 84,
+          "guide": "guides/05-networking-security.md"
+        },
+        {
+          "id": "containers",
+          "label": "Containers",
+          "count": 0,
+          "guide": "guides/04-kubernetes.md"
+        },
+        {
+          "id": "system-design",
+          "label": "System design",
+          "count": 62,
+          "guide": "guides/03-system-design.md"
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "label": "Cloud",
+      "count": 92,
+      "subtopics": [
+        {
+          "id": "aws",
+          "label": "AWS",
+          "count": 51,
+          "guide": "guides/14-cloud-platforms-and-networking.md"
+        },
+        {
+          "id": "gcp",
+          "label": "Google Cloud (GCP)",
+          "count": 26,
+          "guide": "guides/14-cloud-platforms-and-networking.md"
+        },
+        {
+          "id": "azure",
+          "label": "Azure",
+          "count": 1,
+          "guide": "guides/14-cloud-platforms-and-networking.md"
+        },
+        {
+          "id": "networking",
+          "label": "Cloud networking and hybrid connectivity",
+          "count": 14,
+          "guide": "guides/14-cloud-platforms-and-networking.md"
+        }
+      ]
+    },
+    {
+      "id": "cicd",
+      "label": "CI/CD",
+      "count": 47,
+      "subtopics": [
+        {
+          "id": "jenkins-groovy",
+          "label": "Jenkins and Groovy",
+          "count": 12,
+          "guide": "guides/06-cicd-gitops.md"
+        },
+        {
+          "id": "gitops-release",
+          "label": "GitOps and release engineering",
+          "count": 35,
+          "guide": "guides/06-cicd-gitops.md"
+        }
+      ]
+    },
+    {
+      "id": "iac",
+      "label": "Infrastructure as Code",
+      "count": 74,
+      "subtopics": [
+        {
+          "id": "terraform",
+          "label": "Terraform",
+          "count": 53,
+          "guide": "guides/14-cloud-platforms-and-networking.md"
+        },
+        {
+          "id": "ansible",
+          "label": "Ansible and configuration management",
+          "count": 21,
+          "guide": "guides/specializations/ansible.md"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "label": "Kubernetes",
+      "count": 241,
+      "subtopics": [
+        {
+          "id": "architecture",
+          "label": "Architecture and lifecycle",
+          "count": 145,
+          "guide": "guides/04-kubernetes.md"
+        },
+        {
+          "id": "operations-scheduling",
+          "label": "Operations, workloads, and scheduling",
+          "count": 20,
+          "guide": "guides/platform/kubernetes-scheduling-compute.md"
+        },
+        {
+          "id": "networking",
+          "label": "Networking and traffic",
+          "count": 35,
+          "guide": "guides/04-kubernetes.md"
+        },
+        {
+          "id": "security",
+          "label": "Security and identity",
+          "count": 41,
+          "guide": "guides/05-networking-security.md"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "count": 78,
+      "subtopics": [
+        {
+          "id": "foundations",
+          "label": "AI and ML foundations",
+          "count": 15,
+          "guide": "guides/ai/01-foundations/README.md"
+        },
+        {
+          "id": "mlops",
+          "label": "MLOps",
+          "count": 2,
+          "guide": "guides/ai/02-mlops/README.md"
+        },
+        {
+          "id": "llm-inference",
+          "label": "LLM systems and inference",
+          "count": 22,
+          "guide": "guides/ai/03-llm-inference/README.md"
+        },
+        {
+          "id": "rag",
+          "label": "RAG",
+          "count": 18,
+          "guide": "guides/ai/04-rag/README.md"
+        },
+        {
+          "id": "vector-databases",
+          "label": "Vector databases",
+          "count": 6,
+          "guide": "guides/ai/05-vector-databases/README.md"
+        },
+        {
+          "id": "agents-aiops",
+          "label": "Agents and AIOps",
+          "count": 15,
+          "guide": "guides/ai/06-agents-aiops/README.md"
+        }
+      ]
+    },
+    {
+      "id": "observability",
+      "label": "Observability and SRE",
+      "count": 83,
+      "subtopics": [
+        {
+          "id": "prometheus",
+          "label": "Prometheus and metrics",
+          "count": 21,
+          "guide": "guides/07-observability-sre.md"
+        },
+        {
+          "id": "otel-logging-tracing",
+          "label": "OpenTelemetry, logging, and tracing",
+          "count": 17,
+          "guide": "guides/07-observability-sre.md"
+        },
+        {
+          "id": "slos-alerting",
+          "label": "SLIs, SLOs, alerting, and incidents",
+          "count": 45,
+          "guide": "guides/07-observability-sre.md"
+        }
+      ]
+    },
+    {
+      "id": "data",
+      "label": "Data and resilience",
+      "count": 165,
+      "subtopics": [
+        {
+          "id": "databases",
+          "label": "Databases and distributed systems",
+          "count": 68,
+          "guide": "guides/08-data-dr.md"
+        },
+        {
+          "id": "cassandra",
+          "label": "Cassandra",
+          "count": 55,
+          "guide": "guides/specializations/cassandra.md"
+        },
+        {
+          "id": "redis-cache",
+          "label": "Redis and caching",
+          "count": 18,
+          "guide": "guides/platform/cache-consistency.md"
+        },
+        {
+          "id": "messaging",
+          "label": "Kafka and messaging",
+          "count": 13,
+          "guide": "guides/08-data-dr.md"
+        },
+        {
+          "id": "disaster-recovery",
+          "label": "Backup and disaster recovery",
+          "count": 11,
+          "guide": "guides/08-data-dr.md"
+        }
+      ]
+    },
+    {
+      "id": "security",
+      "label": "Security",
+      "count": 38,
+      "subtopics": [
+        {
+          "id": "identity-secrets",
+          "label": "Identity, authorization, and secrets",
+          "count": 32,
+          "guide": "guides/05-networking-security.md"
+        },
+        {
+          "id": "supply-chain",
+          "label": "Container and software supply-chain security",
+          "count": 6,
+          "guide": "guides/15-open-source-platform-ecosystem.md"
+        }
+      ]
+    },
+    {
+      "id": "platform",
+      "label": "Platform engineering",
+      "count": 92,
+      "subtopics": [
+        {
+          "id": "service-mesh",
+          "label": "Service mesh: Istio and Envoy",
+          "count": 51,
+          "guide": "guides/specializations/service-mesh.md"
+        },
+        {
+          "id": "jvm",
+          "label": "Java, Kotlin, and JVM",
+          "count": 41,
+          "guide": "guides/specializations/jvm-operations.md"
+        },
+        {
+          "id": "cloud-storage",
+          "label": "Cloud object storage",
+          "count": 0,
+          "guide": "guides/platform/cloud-object-storage.md"
+        }
+      ]
+    },
+    {
+      "id": "leadership",
+      "label": "Reliability and leadership",
+      "count": 103,
+      "subtopics": [
+        {
+          "id": "capacity",
+          "label": "Capacity and reliability",
+          "count": 54,
+          "guide": "guides/09-capacity-leadership.md"
+        },
+        {
+          "id": "incident-leadership",
+          "label": "Incident and technical leadership",
+          "count": 33,
+          "guide": "guides/09-capacity-leadership.md"
+        },
+        {
+          "id": "resume-stories",
+          "label": "Resume and project stories",
+          "count": 16,
+          "guide": "guides/11-mock-interview.md"
+        }
+      ]
+    },
+    {
+      "id": "interview",
+      "label": "Interview practice",
+      "count": 147,
+      "subtopics": [
+        {
+          "id": "answer-frameworks",
+          "label": "Answer frameworks and mock interviews",
+          "count": 147,
+          "guide": "guides/11-mock-interview.md"
+        }
+      ]
+    }
+  ],
   "by_category": {
     "devops": {
       "fundamentals": 290,
