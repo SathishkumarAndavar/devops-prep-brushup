@@ -385,8 +385,14 @@ def ensure_symlink(path: Path, target: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     target_text = Path(os.path.relpath(target, path.parent)).as_posix()
     if path.is_symlink():
-        if os.readlink(path) != target_text:
-            raise RuntimeError(f"Unexpected symlink target at {path.relative_to(ROOT)}")
+        if os.readlink(path) == target_text:
+            return
+        try:
+            path.resolve(strict=False).relative_to(OUTPUT / "topics")
+        except ValueError as error:
+            raise RuntimeError(f"Refusing to replace an alias outside the topic library: {path.relative_to(ROOT)}") from error
+        path.unlink()
+        path.symlink_to(target_text)
         return
     if path.exists():
         raise RuntimeError(f"Refusing to replace an existing file with a symlink: {path.relative_to(ROOT)}")
