@@ -77,7 +77,48 @@
     .quick-card p { color:var(--muted); }
     .quick-card ul { display:grid; gap:7px; margin:12px 0 0; padding-left:20px; }
     .footer { padding:24px 0 42px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
+    .ai-studio { position:relative; margin:0 0 66px; padding:clamp(20px,4vw,38px); overflow:hidden; border:1px solid color-mix(in srgb,var(--mint) 38%,var(--line)); border-radius:24px; background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 10%,var(--surface)),var(--surface) 58%,color-mix(in srgb,var(--blue) 10%,var(--surface))); box-shadow:var(--shadow); }
+    .ai-heading-row { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:22px; }
+    .ai-heading-row h2 { margin:0; font-size:clamp(1.7rem,4vw,2.65rem); letter-spacing:-.045em; }
+    .ai-heading-row p:not(.eyebrow) { max-width:690px; margin:8px 0 0; color:var(--muted); }
+    .ai-progress-card { min-width:175px; padding:13px 15px; border:1px solid var(--line); border-radius:14px; background:var(--surface); }
+    .ai-progress-card strong,.ai-progress-card span { display:block; }
+    .ai-progress-card strong { color:var(--mint); font-size:1.25rem; }
+    .ai-progress-card span { color:var(--muted); font-size:.8rem; }
+    .ai-progress-track { height:7px; margin:10px 0 4px; overflow:hidden; border-radius:99px; background:var(--raised); }
+    .ai-progress-track span { width:0; height:100%; border-radius:inherit; background:var(--mint); transition:width .25s ease; }
+    .text-button { min-height:28px; padding:2px 0; border:0; color:var(--muted); background:transparent; font:inherit; font-size:.77rem; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .ai-flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:24px 0 16px; color:var(--muted); font-size:.82rem; }
+    .ai-flow span { padding:7px 11px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--surface); font-weight:750; }
+    .ai-flow i { color:var(--mint); font-style:normal; font-weight:900; }
+    .ai-filters,.domain-filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+    .filter-chip { min-height:37px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:var(--surface); font:inherit; font-size:.82rem; font-weight:750; cursor:pointer; }
+    .filter-chip:hover,.filter-chip.selected { border-color:var(--mint); color:var(--ink); background:color-mix(in srgb,var(--mint) 13%,var(--surface)); }
+    .filter-chip:focus-visible,.mark-track:focus-visible,.text-button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    .ai-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .ai-card { display:flex; min-width:0; flex-direction:column; padding:17px; border:1px solid var(--line); border-radius:16px; background:var(--surface); transition:transform .18s ease,border-color .18s ease; }
+    .ai-card:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--mint) 65%,var(--line)); }
+    .ai-card[hidden] { display:none; }
+    .ai-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .ai-number { color:var(--mint); font-size:1.15rem; font-weight:900; letter-spacing:-.04em; }
+    .ai-stage { padding:4px 8px; border-radius:999px; color:var(--blue); background:color-mix(in srgb,var(--blue) 12%,var(--surface)); font-size:.7rem; font-weight:800; }
+    .ai-card h3 { margin:13px 0 0; font-size:1.07rem; letter-spacing:-.02em; }
+    .ai-card p { flex:1; margin:7px 0 12px; color:var(--muted); font-size:.87rem; }
+    .ai-links { display:grid; gap:6px; }
+    .ai-links a { display:flex; min-height:37px; align-items:center; justify-content:space-between; gap:8px; padding:7px 10px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:var(--raised); font-size:.8rem; font-weight:750; text-decoration:none; }
+    .ai-links a:first-child { border-color:transparent; color:#10231f; background:var(--mint); }
+    .ai-links a:hover { filter:brightness(1.07); }
+    .mark-track { align-self:flex-start; min-height:32px; margin-top:11px; padding:4px 0; border:0; color:var(--muted); background:transparent; font:inherit; font-size:.77rem; font-weight:750; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .mark-track[aria-pressed="true"] { color:var(--mint); }
+    .ai-footnote { margin:17px 0 0; color:var(--muted); font-size:.79rem; }
+    .domain-filters { margin:0 0 16px; }
+    #topics { scroll-margin-top:24px; }
+    .topic-card { transition:border-color .18s ease,transform .18s ease; }
+    .topic-card:hover { border-color:color-mix(in srgb,var(--mint) 50%,var(--line)); }
+    .topic-card[hidden] { display:none; }
+    @media(max-width:850px) { .ai-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:760px) { .hero { grid-template-columns:1fr; } .journey { grid-template-columns:repeat(2,1fr); } .journey a:last-child { grid-column:span 2; } .journey a::after { display:none; } .topic-grid { grid-template-columns:1fr; } }
+    @media(max-width:520px) { .ai-grid { grid-template-columns:1fr; } .ai-studio { border-radius:17px; } .ai-progress-card { width:100%; } .ai-flow { align-items:flex-start; } .ai-flow i { display:none; } .ai-flow span { flex:1 1 42%; text-align:center; } }
     @media(max-width:480px) { .shell { width:min(100% - 24px,1180px); } .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .stat { padding:12px 8px; } .stat strong { font-size:1.2rem; } .stat span { font-size:.7rem; } .subtopics,.quick-start { grid-template-columns:1fr; } .nav { gap:11px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
   </style>
@@ -86,24 +127,24 @@
   <div class="shell">
     <nav class="topbar" aria-label="Main navigation">
       <a class="brand" href="#top">DEVOPS / SRE PREP</a>
-      <div class="nav"><a href="#topics">Topic dashboard</a><a href="#practice">Practice</a><a href="preparation/README.md">Study path</a><a href="README.md">Repo map</a></div>
+      <div class="nav"><a href="#topics">Browse domains</a><a href="#ai-studio">AI systems</a><a href="#practice">Practice</a><a href="preparation/README.md">Study path</a></div>
     </nav>
 
     <header class="hero" id="top">
       <div>
-        <p class="eyebrow">Interview field guide · searchable dashboard</p>
-        <h1>Know the path.<br>Explain the trade-offs.</h1>
-        <p class="hero-copy">Start with a subject, open its subtopics, then move directly to the deep-dive guide, original question bank, or a focused drill. The material is grouped to make the next step obvious.</p>
+        <p class="eyebrow">Your DevOps, SRE &amp; platform interview workspace</p>
+        <h1>Learn the system.<br>Practice the decision.</h1>
+        <p class="hero-copy">Move through a clear route: understand the architecture, inspect failure modes, then explain your trade-offs in a timed drill. Search takes you to the question, answer guide, and diagram.</p>
         <div class="hero-actions">
-          <a class="button primary" href="practice-tools/interview-drill.html">Start the scenario drill</a>
+          <a class="button primary" href="practice-tools/interview-drill.html">Start a scenario</a>
           <a class="button" href="preparation/01-study-plan.md">Build a study plan</a>
           <a class="button" href="diagrams/README.md">Open diagram atlas</a>
         </div>
       </div>
       <div class="stats" aria-label="Repository coverage">
-        <div class="stat"><strong>18</strong><span>topic routes</span></div>
-        <div class="stat"><strong>28</strong><span>scenario prompts</span></div>
-        <div class="stat"><strong>20</strong><span>visual references</span></div>
+        <div class="stat"><strong>23</strong><span>practice routes</span></div>
+        <div class="stat"><strong>33</strong><span>scenario prompts</span></div>
+        <div class="stat"><strong>6</strong><span>separate AI tracks</span></div>
       </div>
     </header>
 
@@ -112,12 +153,40 @@
       <a href="preparation/03-system-design.md"><small>02 · Design</small><strong>System design &amp; architecture</strong></a>
       <a href="preparation/04-kubernetes.md"><small>03 · Build</small><strong>Cloud &amp; platform engineering</strong></a>
       <a href="preparation/07-observability-sre.md"><small>04 · Operate</small><strong>Signals, data &amp; resilience</strong></a>
-      <a href="preparation/11-mock-interview.md"><small>05 · Rehearse</small><strong>Mock, drill &amp; review gaps</strong></a>
+      <a href="#practice"><small>05 · Rehearse</small><strong>Mock, drill &amp; review gaps</strong></a>
     </nav>
+
+    <section class="ai-studio" id="ai-studio" aria-labelledby="ai-heading">
+      <div class="ai-heading-row">
+        <div><p class="eyebrow">Dedicated learning track</p><h2 id="ai-heading">AI systems, separated by lifecycle</h2><p>Choose the problem first. Each lane has its own architecture, operational risks, guide, and practice question.</p></div>
+        <div class="ai-progress-card"><strong id="ai-progress-count">0 / 6</strong><span>tracks reviewed</span><div class="ai-progress-track" role="progressbar" aria-label="AI study progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="ai-progress-fill"></span></div><button type="button" class="text-button" id="reset-ai-progress">Reset progress</button></div>
+      </div>
+      <div class="ai-flow" aria-label="AI system lifecycle"><span>Learn behavior</span><i aria-hidden="true">→</i><span>Build &amp; govern</span><i aria-hidden="true">→</i><span>Serve &amp; retrieve</span><i aria-hidden="true">→</i><span>Act safely</span></div>
+      <div class="ai-filters" role="group" aria-label="Filter AI tracks">
+        <button type="button" class="filter-chip selected" data-ai-filter="all" aria-pressed="true">All tracks</button>
+        <button type="button" class="filter-chip" data-ai-filter="foundation" aria-pressed="false">Foundations</button>
+        <button type="button" class="filter-chip" data-ai-filter="build" aria-pressed="false">Build &amp; govern</button>
+        <button type="button" class="filter-chip" data-ai-filter="serve" aria-pressed="false">Serve</button>
+        <button type="button" class="filter-chip" data-ai-filter="retrieve" aria-pressed="false">Retrieve</button>
+        <button type="button" class="filter-chip" data-ai-filter="act" aria-pressed="false">Act</button>
+      </div>
+      <div class="ai-grid">
+        <article class="ai-card" data-ai-track="foundation" data-ai-id="foundations"><div class="ai-card-top"><span class="ai-number">01</span><span class="ai-stage">Understand</span></div><h3>AI / ML foundations</h3><p>Model families, training vs inference, evaluation metrics, leakage, drift, and when a simple rule is better.</p><div class="ai-links"><a href="preparation/ai/01-ai-ml-foundations.md">Study foundations <span aria-hidden="true">↗</span></a><a href="practice-tools/interview-drill.html?topic=AI%2FML%20foundations">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="foundations" aria-pressed="false">Mark reviewed</button></article>
+        <article class="ai-card" data-ai-track="build" data-ai-id="mlops"><div class="ai-card-top"><span class="ai-number">02</span><span class="ai-stage">Build &amp; govern</span></div><h3>MLOps lifecycle</h3><p>Data and experiment lineage, reproducible pipelines, model registry, promotion gates, drift response, and rollback.</p><div class="ai-links"><a href="preparation/ai/02-mlops-model-lifecycle.md">Study MLOps <span aria-hidden="true">↗</span></a><a href="practice-tools/interview-drill.html?topic=MLOps">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="mlops" aria-pressed="false">Mark reviewed</button></article>
+        <article class="ai-card" data-ai-track="serve" data-ai-id="llm"><div class="ai-card-top"><span class="ai-number">03</span><span class="ai-stage">Serve</span></div><h3>LLM systems &amp; inference</h3><p>Request queues, tokens, prefill/decode, batching, KV cache, GPU memory, latency, throughput, and cost.</p><div class="ai-links"><a href="preparation/ai/03-llm-systems-and-inference.md">Study LLM serving <span aria-hidden="true">↗</span></a><a href="practice-tools/interview-drill.html?topic=LLM%20systems">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="llm" aria-pressed="false">Mark reviewed</button></article>
+        <article class="ai-card" data-ai-track="retrieve" data-ai-id="rag"><div class="ai-card-top"><span class="ai-number">04</span><span class="ai-stage">Retrieve</span></div><h3>RAG applications</h3><p>Ingestion, chunking, retrieval, reranking, access control, citations, evaluation, freshness, and failure handling.</p><div class="ai-links"><a href="preparation/ai/04-rag-systems.md">Study RAG <span aria-hidden="true">↗</span></a><a href="practice-tools/interview-drill.html?topic=RAG">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="rag" aria-pressed="false">Mark reviewed</button></article>
+        <article class="ai-card" data-ai-track="retrieve" data-ai-id="vectors"><div class="ai-card-top"><span class="ai-number">05</span><span class="ai-stage">Retrieve</span></div><h3>Vector databases</h3><p>Embeddings, ANN indexes, recall/latency trade-offs, hybrid search, metadata filters, tenancy, and index operations.</p><div class="ai-links"><a href="preparation/ai/05-vector-databases.md">Study vector search <span aria-hidden="true">↗</span></a><a href="practice-tools/interview-drill.html?topic=Vector%20databases">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="vectors" aria-pressed="false">Mark reviewed</button></article>
+        <article class="ai-card" data-ai-track="act" data-ai-id="agents"><div class="ai-card-top"><span class="ai-number">06</span><span class="ai-stage">Act safely</span></div><h3>Agents &amp; AIOps</h3><p>Workflow vs agent, tool authorization, incident evidence, approval boundaries, bounded execution, and audit.</p><div class="ai-links"><a href="preparation/ai/06-agents-aiops.md">Study agents &amp; AIOps <span aria-hidden="true">↗</span></a><a href="practice-tools/interview-drill.html?topic=Agents%20and%20AIOps">Practice a question</a><a href="phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md">Historical source bank</a></div><button type="button" class="mark-track" data-ai-complete="agents" aria-pressed="false">Mark reviewed</button></article>
+      </div>
+      <p class="ai-footnote">The combined Phase 3 AI PDF extract is retained as an archive; use these six focused guides and drills as the learning path.</p>
+    </section>
 
     <section id="topics" aria-labelledby="topics-heading">
       <div class="section-heading">
         <div><p class="eyebrow">Explore by domain</p><h2 id="topics-heading">Topic dashboard</h2><p>Open any area to see its subtopics and choose whether to learn, browse source questions, or practice.</p></div>
+      </div>
+      <div class="domain-filters" role="group" aria-label="Filter topic domains">
+        <button type="button" class="filter-chip selected" data-domain-filter="all" aria-pressed="true">All domains</button><button type="button" class="filter-chip" data-domain-filter="core" aria-pressed="false">Core</button><button type="button" class="filter-chip" data-domain-filter="cloud" aria-pressed="false">Cloud</button><button type="button" class="filter-chip" data-domain-filter="platform" aria-pressed="false">Platform</button><button type="button" class="filter-chip" data-domain-filter="delivery" aria-pressed="false">Delivery</button><button type="button" class="filter-chip" data-domain-filter="sre" aria-pressed="false">SRE</button><button type="button" class="filter-chip" data-domain-filter="data" aria-pressed="false">Data</button><button type="button" class="filter-chip" data-domain-filter="specialist" aria-pressed="false">Specialist</button><button type="button" class="filter-chip" data-domain-filter="source" aria-pressed="false">Source library</button>
       </div>
       <div class="topic-controls">
         <label for="topic-search">Search topics, guides, and question banks
@@ -129,7 +198,7 @@
       <ol class="search-results" id="search-results" aria-label="Full-text search results" hidden></ol>
       <div class="topic-grid" id="topic-grid">
 
-        <details class="topic-card" data-search="foundations interview study plan answer framework linux troubleshooting system design architecture">
+        <details class="topic-card" data-domain="core" data-search="foundations interview study plan answer framework linux troubleshooting system design architecture">
           <summary><span class="topic-icon">CORE</span><span><span class="topic-title">Foundations &amp; system design</span><span class="topic-summary">Answer structure, architecture, Linux, and problem framing</span></span></summary>
           <div class="topic-body"><p>Begin here to explain a problem clearly before naming products or tools.</p><div class="subtopics">
             <article class="subtopic"><h3>Study plan &amp; interview framework</h3><p>Choose a time budget; structure technical, incident, and leadership answers.</p><div class="subtopic-links"><a href="preparation/01-study-plan.md">Study plan</a><span class="link-separator" aria-hidden="true"> · </span><a href="preparation/02-answer-frameworks.md">Answer frameworks</a></div></article>
@@ -139,7 +208,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="cloud aws amazon gcp google cloud azure microsoft comparison networking vpc vnet subnet routes dns load balancer nat vpn interconnect direct connect storage ec2 eks gke aks s3 gcs blob">
+        <details class="topic-card" data-domain="cloud" data-search="cloud aws amazon gcp google cloud azure microsoft comparison networking vpc vnet subnet routes dns load balancer nat vpn interconnect direct connect storage ec2 eks gke aks s3 gcs blob">
           <summary><span class="topic-icon">CLOUD</span><span><span class="topic-title">Cloud platforms &amp; networking</span><span class="topic-summary">AWS → Google Cloud → Azure → compare → trace the network</span></span></summary>
           <div class="topic-body"><p>Use the new provider map to compare service boundaries, then follow the request and private connectivity paths.</p><div class="subtopics">
             <article class="subtopic"><h3>AWS</h3><p>Organizations and accounts; EC2/EKS; S3/EBS; VPC, route tables, endpoints, NAT, and hybrid paths.</p><div class="subtopic-links"><a href="preparation/14-cloud-platforms-and-networking.md#aws">AWS map</a><span class="link-separator" aria-hidden="true"> · </span><a href="preparation/14-cloud-platforms-and-networking.md#aws-questions">AWS networking Q&amp;A</a><span class="link-separator" aria-hidden="true"> · </span><a href="practice-tools/interview-drill.html?topic=Cloud%20platforms">Practice</a></div></article>
@@ -151,7 +220,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="kubernetes containers gke eks aks cluster scheduling node selector pod pdb priorityclass storage networking security ingress service mesh deployment strategy rolling update recreate blue green canary rollout">
+        <details class="topic-card" data-domain="platform" data-search="kubernetes containers gke eks aks cluster scheduling node selector pod pdb priorityclass storage networking security ingress service mesh deployment strategy rolling update recreate blue green canary rollout">
           <summary><span class="topic-icon">K8S</span><span><span class="topic-title">Kubernetes &amp; container platforms</span><span class="topic-summary">From API request to scheduled, ready, reachable workload</span></span></summary>
           <div class="topic-body"><p>Move from control-plane mechanics to placement, disruption, security, and cloud-specific behavior.</p><div class="subtopics">
             <article class="subtopic"><h3>Architecture &amp; lifecycle</h3><p>API server, controllers, scheduler, kubelet, rollout, probes, and Services.</p><div class="subtopic-links"><a href="preparation/04-kubernetes.md">Kubernetes guide</a><span class="link-separator" aria-hidden="true"> · </span><a href="preparation/04-kubernetes.md#kubernetes-deployment-strategies-rollout-traffic-and-rollback">Deployment strategies</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-1-foundations-and-core-batches/07-containers-kubernetes-architecture-batch-2/README.md">Architecture Q56–Q110</a></div></article>
@@ -161,7 +230,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="delivery cicd ci cd gitops terraform infrastructure as code deployment release progressive canary rollback">
+        <details class="topic-card" data-domain="delivery" data-search="delivery cicd ci cd gitops terraform infrastructure as code deployment release progressive canary rollback">
           <summary><span class="topic-icon">SHIP</span><span><span class="topic-title">Delivery, GitOps &amp; infrastructure as code</span><span class="topic-summary">Build once, promote safely, observe, and roll back</span></span></summary>
           <div class="topic-body"><p>Explain the complete change path, artifact trust, environment promotion, reconciliation, and rollback.</p><div class="subtopics">
             <article class="subtopic"><h3>CI/CD &amp; GitOps</h3><p>Pipeline boundaries, immutable artifacts, Argo/Flux-style reconciliation, and safe release.</p><div class="subtopic-links"><a href="preparation/06-cicd-gitops.md">Delivery guide</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-2-cloud-platform-sre-and-architecture/12-cicd-gitops-release-engineering/README.md">Release question bank</a><span class="link-separator" aria-hidden="true"> · </span><a href="practice-tools/interview-drill.html?topic=CI%2FCD%20and%20GitOps">Practice</a></div></article>
@@ -169,7 +238,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="observability sre monitoring metrics logs traces opentelemetry slo sli sla incident leadership capacity reliability scaling">
+        <details class="topic-card" data-domain="sre" data-search="observability sre monitoring metrics logs traces opentelemetry slo sli sla incident leadership capacity reliability scaling">
           <summary><span class="topic-icon">SRE</span><span><span class="topic-title">Observability, reliability &amp; leadership</span><span class="topic-summary">Measure impact, restore service, learn, and scale safely</span></span></summary>
           <div class="topic-body"><p>Connect telemetry and SLOs to capacity decisions, incident response, and organizational outcomes.</p><div class="subtopics">
             <article class="subtopic"><h3>Observability &amp; SLOs</h3><p>Metrics, traces, logs, error budgets, cardinality, and actionable alerts.</p><div class="subtopic-links"><a href="preparation/07-observability-sre.md">Observability guide</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-2-cloud-platform-sre-and-architecture/13-observability-opentelemetry/README.md">OpenTelemetry bank</a></div></article>
@@ -178,7 +247,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="data databases redis cache consistency cdc replication postgres sql nosql cassandra disaster recovery dr backup restore rto rpo">
+        <details class="topic-card" data-domain="data" data-search="data databases redis cache consistency cdc replication postgres sql nosql cassandra disaster recovery dr backup restore rto rpo">
           <summary><span class="topic-icon">DATA</span><span><span class="topic-title">Databases, distributed systems &amp; recovery</span><span class="topic-summary">Choose a model, explain consistency, prove restore and failover</span></span></summary>
           <div class="topic-body"><p>Start from query and consistency needs, then make replication, cache, backup, and recovery behavior explicit.</p><div class="subtopics">
             <article class="subtopic"><h3>Database models &amp; formulas</h3><p>Relational, key-value, document, wide-column, search, graph, and analytical choices.</p><div class="subtopic-links"><a href="preparation/08-data-dr.md#database-types-use-cases-and-first-order-sizing-formulas">Types &amp; sizing</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-2-cloud-platform-sre-and-architecture/14-databases-distributed-systems-dr/README.md">Database source bank</a></div></article>
@@ -188,15 +257,9 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="specialist ai artificial intelligence machine learning mlops model operations llm inference rag retrieval vector database embeddings agents aiops jvm java kotlin garbage collection service mesh istio envoy ansible hybrid cloud resume interview">
-          <summary><span class="topic-icon">DEEP</span><span><span class="topic-title">Specialist engineering &amp; resume stories</span><span class="topic-summary">AI/ML, MLOps, LLM/RAG, vector search, agents, and platform depth</span></span></summary>
-          <div class="topic-body"><p>The <a href="phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md">AI/LLM/AIOps source batch</a> preserves the original material; the dedicated guides below separate the disciplines for study.</p><div class="subtopics">
-            <article class="subtopic"><h3>AI / ML foundations</h3><p>Model families, training vs inference, task metrics, data leakage, and baselines.</p><div class="subtopic-links"><a href="preparation/ai/01-ai-ml-foundations.md">Foundations guide</a></div></article>
-            <article class="subtopic"><h3>MLOps &amp; model lifecycle</h3><p>Experiment lineage, model registry, evaluation gates, promotion, drift, and rollback.</p><div class="subtopic-links"><a href="preparation/ai/02-mlops-model-lifecycle.md">MLOps guide</a></div></article>
-            <article class="subtopic"><h3>LLM serving &amp; inference</h3><p>Token budgets, prefill/decode, batching, KV cache, GPU serving, latency, and cost.</p><div class="subtopic-links"><a href="preparation/ai/03-llm-systems-and-inference.md">LLM systems guide</a></div></article>
-            <article class="subtopic"><h3>RAG application design</h3><p>Ingestion, chunking, embeddings, retrieval, reranking, ACLs, citations, and evaluation.</p><div class="subtopic-links"><a href="preparation/ai/04-rag-systems.md">RAG guide</a></div></article>
-            <article class="subtopic"><h3>Vector databases</h3><p>ANN indexes, distance metrics, hybrid search, filters, index migration, and operations.</p><div class="subtopic-links"><a href="preparation/ai/05-vector-databases.md">Vector database guide</a></div></article>
-            <article class="subtopic"><h3>Agents &amp; AIOps</h3><p>Workflow vs agent, tool permissions, incident assistants, approvals, and audit.</p><div class="subtopic-links"><a href="preparation/ai/06-agents-aiops.md">Agents guide</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md">Source bank</a></div></article>
+        <details class="topic-card" data-domain="specialist" data-search="specialist jvm java kotlin garbage collection service mesh istio envoy ansible hybrid cloud resume interview">
+          <summary><span class="topic-icon">DEEP</span><span><span class="topic-title">Specialist engineering &amp; career stories</span><span class="topic-summary">Runtime, service mesh, automation, and evidence-backed experience</span></span></summary>
+          <div class="topic-body"><p>AI and LLM engineering have a separate study workspace above. Use this area for platform specialties and experience-based interview answers.</p><div class="subtopics">
             <article class="subtopic"><h3>Java / Kotlin / JVM</h3><p>Heap, GC, threads, native memory, startup, and latency diagnosis.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#javakotlinjvm-operations">JVM review</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-3-advanced-specializations-and-resume/19-java-kotlin-jvm/README.md">JVM source bank</a></div></article>
             <article class="subtopic"><h3>Istio / Envoy service mesh</h3><p>Sidecars, identity, retries, timeouts, policy, and traffic shifting.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#service-mesh-istio-and-envoy">Mesh guide</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md">Mesh source bank</a></div></article>
             <article class="subtopic"><h3>Ansible &amp; hybrid cloud</h3><p>Inventory, idempotence, private connectivity, secrets, and rollout.</p><div class="subtopic-links"><a href="preparation/10-specializations.md#ansible-and-privatehybrid-cloud">Automation guide</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-3-advanced-specializations-and-resume/21-ansible-private-hybrid-cloud/README.md">Ansible source bank</a></div></article>
@@ -204,7 +267,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="open source opensource cncf platform engineering kubernetes containerd cri-o cilium calico ebpf terraform opentofu ansible crossplane argocd argo flux gitops jenkins tekton opa gatekeeper kyverno vault openbao trivy syft grype cosign sigstore slsa sbom prometheus opentelemetry grafana loki tempo falco backstage">
+        <details class="topic-card" data-domain="platform" data-search="open source opensource cncf platform engineering kubernetes containerd cri-o cilium calico ebpf terraform opentofu ansible crossplane argocd argo flux gitops jenkins tekton opa gatekeeper kyverno vault openbao trivy syft grype cosign sigstore slsa sbom prometheus opentelemetry grafana loki tempo falco backstage">
           <summary><span class="topic-icon">OSS</span><span><span class="topic-title">Open-source platform &amp; security ecosystem</span><span class="topic-summary">Connect the tools, trust boundaries, and operating model</span></span></summary>
           <div class="topic-body"><p>Use a layer-by-layer map instead of memorizing project names. Trace source, build evidence, GitOps reconciliation, admission, runtime networking, and observability.</p><div class="subtopics">
             <article class="subtopic"><h3>Architecture &amp; infrastructure</h3><p>Kubernetes, containerd, CNI, Cilium/Calico, Terraform/OpenTofu, Ansible, Crossplane.</p><div class="subtopic-links"><a href="preparation/15-open-source-platform-ecosystem.md#open-source-platform-map">Platform map</a><span class="link-separator" aria-hidden="true"> · </span><a href="preparation/15-open-source-platform-ecosystem.md#interview-questions-infrastructure-and-kubernetes">Infrastructure questions</a></div></article>
@@ -214,7 +277,7 @@
           </div></div>
         </details>
 
-        <details class="topic-card" data-search="source banks original pdf phases question inventory diagrams archive public resources all questions">
+        <details class="topic-card" data-domain="source" data-search="source banks original pdf phases question inventory diagrams archive public resources all questions">
           <summary><span class="topic-icon">BANK</span><span><span class="topic-title">Original question banks &amp; visual library</span><span class="topic-summary">Keep source recall separate from curated explanations</span></span></summary>
           <div class="topic-body"><p>The focused guides explain; the historical banks preserve original batches and numbering. Use these when you want breadth or a PDF page reference.</p><div class="subtopics">
             <article class="subtopic"><h3>Phase 1 · Foundations</h3><p>Interview plan, Linux, system design, Kubernetes architecture, operations, and security.</p><div class="subtopic-links"><a href="phase-1-foundations-and-core-batches/README.md">Phase 1 map</a><span class="link-separator" aria-hidden="true"> · </span><a href="phase-1-foundations-and-core-batches/04-expanded-500-question-bank/README.md">Expanded 500-question bank</a></div></article>
