@@ -334,7 +334,7 @@ def source_questions() -> list[Question]:
                 key = (relative, line)
                 records.setdefault(key, Question(relative, line, number, str(entry["question"]), str(entry["section"])))
 
-            if root_name != "supplemental-practice":
+            if root_name != "archive/supplemental-practice":
                 continue
             lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
             for line_number, line in enumerate(lines, start=1):

@@ -160,7 +160,7 @@
 
     <div class="search-launcher" id="quick-search" role="search" aria-label="Search study topics and source banks">
       <div class="topic-controls">
-        <label for="topic-search">Search all topics, guides, and question banks
+        <label for="topic-search">Search all topics, guides, and question records
           <input id="topic-search" type="search" placeholder="Try symmetric encryption, AWS networking, Redis sync, or Cassandra" autocomplete="off">
         </label>
         <span class="topic-count" id="topic-count" aria-live="polite">9 topic groups</span>
@@ -481,7 +481,7 @@
         currentResultCount = 0;
         searchResults.hidden = true;
         searchResults.replaceChildren();
-        searchStatus.textContent = "Search covers topic cards, study guides, and Markdown question banks. The PDF can be searched in your PDF viewer.";
+        searchStatus.textContent = "Search covers topic cards, curated guides, and the topic-first question library. Search the PDF in your PDF viewer.";
         empty.hidden = cards.some((card) => !card.hidden);
         return;
       }

@@ -68,6 +68,7 @@ The supplied [Interview Preparation Plan PDF](resources/source-materials/Intervi
 | `guides/ai/` | Separate AI/ML, MLOps, LLM serving, RAG, vector database, and agents/AIOps learning paths |
 | `guides/platform/` | Focused guides for Kubernetes scheduling/compute, cloud object storage, and cache consistency |
 | `guides/specializations/` | Separate service mesh, Cassandra, JVM, and Ansible deep dives |
+| `archive/` | Historical banks, supplemental source sets, provenance records, and completeness audit |
 | `archive/historical/phase-1-foundations-and-core-batches/`, `archive/historical/phase-2-cloud-platform-sre-and-architecture/`, `archive/historical/phase-3-advanced-specializations-and-resume/` | Historical question banks organized by source phase; numbering and topic boundaries are preserved |
 | `archive/supplemental-practice/` | Reconstructed capacity/reliability and resume-based practice sets |
 | `tools/practice/` | Offline interactive scenario drill and practice instructions |
@@ -84,7 +85,7 @@ The supplied [Interview Preparation Plan PDF](resources/source-materials/Intervi
 - [Progress tracker](read.html?path=PROGRESS.md)
 - [Source inventory](read.html?path=archive/SOURCE_INVENTORY.md)
 - [Architecture and flow diagrams](read.html?path=resources/diagrams/README.md)
-- [Preparation curriculum](read.html?path=guides/README.md)
+- [Curated study guides](read.html?path=guides/README.md)
 - [Topic-first question library](read.html?path=question-library/README.md)
 
 ## Disclaimer

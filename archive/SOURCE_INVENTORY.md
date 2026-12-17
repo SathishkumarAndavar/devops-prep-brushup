@@ -1,6 +1,6 @@
 # Source inventory and completeness audit
 
-The historical **Interview Preparation Plan.pdf** edition described by this inventory contains 922 pages. Its extracted text has been split into page-faithful topic files under the three phase folders. Each topic file retains the original PDF page headings, original question numbering, answers and order.
+The historical **Interview Preparation Plan.pdf** edition described by this inventory contains 922 pages. Its extracted text has been split into page-faithful topic files under `archive/historical/`. Each topic file retains the original PDF page headings, original question numbering, answers and order.
 
 **Edition note:** the PDF supplied later and stored under [source-materials](read.html?path=resources/source-materials/README.md) is a separate 775-page edition. Its physical page numbers are not interchangeable with the 922-page references below. The [visual index](read.html?path=resources/source-materials/visuals/README.md) identifies which supplied-PDF pages contain extracted diagrams.
 
