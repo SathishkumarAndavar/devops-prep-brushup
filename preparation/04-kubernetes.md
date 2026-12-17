@@ -90,6 +90,14 @@ spec:
           readOnly: true
         - name: logs
           mountPath: /var/log/app
+  volumes:
+    - name: work
+      emptyDir: {}
+    - name: logs
+      emptyDir: {}
+    - name: input
+      configMap:
+        name: app-config
 ```
 
 In a Job, a traditional sidecar that never exits can prevent the Pod from completing. Native sidecars have lifecycle behavior designed to let a Job finish after its regular containers complete. Confirm the cluster version and actual helper behavior rather than assuming every sidecar exits automatically.

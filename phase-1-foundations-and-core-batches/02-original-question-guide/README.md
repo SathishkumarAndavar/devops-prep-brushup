@@ -2,7 +2,7 @@
 
 **Source:** Interview Preparation Plan.pdf, pages 30-100. Original question numbering, answers, examples and ordering are retained. The supplied edition and its visual links are documented in the companion section below.
 
-**Study companion:** Use the [answer frameworks](../../read.html?path=preparation/02-answer-frameworks.md) to practice concise, evidence-based responses.
+**Study companion:** Use the [answer frameworks](../../read.html?path=preparation/02-answer-frameworks.md) to practice concise, evidence-based responses. For workload controllers, init containers, probes, and OOMKilled, use the detailed [Kubernetes workload lifecycle guide](../../read.html?path=preparation/04-kubernetes.md&anchor=workload-controllers-init-containers-sidecars-probes-and-oomkilled).
 
 ## Visual companion
 
