@@ -109,41 +109,40 @@
 </head>
 <body>
   <main>
-    <a class="home-link" href="../../index.html">← Return to the topic dashboard</a>
-    <header>
-      <p class="eyebrow">Offline interview practice</p>
-      <h1>Practice the reasoning, not the script.</h1>
-      <p class="intro">Choose one of 23 focused topics, follow the guided path or shuffle scenarios, answer aloud, then reveal a worked sample answer or follow-up checklist. AI/ML, MLOps, LLM serving, RAG, vector databases, and agents each have their own route.</p>
+    <a class="home-link" href="../../index.html">← Study dashboard</a>
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Mock interview · Offline practice</p>
+        <h1>Practice out loud.<br>Review what matters.</h1>
+        <p class="intro">Answer a focused scenario, compare your reasoning with a strong response, and track your progress. Switch tracks whenever you want a different challenge.</p>
+      </div>
+      <aside class="hero-aside" aria-label="Practice collection">
+        <div class="hero-stats">
+          <div><strong id="prompt-total">33</strong><span>curated scenarios</span></div>
+          <div><strong id="topic-total">26</strong><span>practice tracks</span></div>
+        </div>
+        <a class="library-link" href="../../read.html?path=question-library/README.md">Explore the full question library →</a>
+        <p class="privacy">1,700+ source records · searchable by domain</p>
+      </aside>
     </header>
 
     <section class="toolbar" aria-label="Drill controls">
-      <label for="mode">Practice flow
-        <select id="mode">
-          <option value="guided">Guided path</option>
-          <option value="shuffle">Free practice · shuffle</option>
-        </select>
-      </label>
-      <label for="topic">Topic
-        <select id="topic">
-          <option value="all">All topics</option>
-        </select>
-      </label>
-      <button class="primary" id="next-question" type="button">Next scenario</button>
-    </section>
-
-    <details class="topic-browser" id="topic-browser">
-      <summary id="browser-summary">Browse all topics and question prompts</summary>
-      <div class="browser-content">
-        <div class="browser-tools">
-          <label for="question-search">Find a topic or question
-            <input id="question-search" type="search" placeholder="Try DNS, Redis, or incident response">
-          </label>
-          <span class="privacy">Choose a topic card to filter the drill, or choose a prompt to preview it.</span>
-        </div>
-        <div class="topic-grid" id="topic-grid"></div>
-        <ul class="question-list" id="question-list" aria-label="Interview scenario prompts"></ul>
+      <div class="toolbar-heading">
+        <h2>Set up your round</h2>
+        <p>Pick a route; your current prompt updates instantly.</p>
       </div>
-    </details>
+      <label for="mode">Practice style
+        <select id="mode">
+          <option value="guided">Guided sequence</option>
+          <option value="shuffle">Mix it up · shuffle</option>
+        </select>
+      </label>
+      <label for="topic">Focus track
+        <select id="topic">
+          <option value="all">All tracks</option>
+        </select>
+      </label>
+    </section>
 
     <article class="card" aria-labelledby="question-title">
       <div class="question-meta">
@@ -186,19 +185,36 @@
       </section>
     </article>
 
-    <div class="progress-row">
-      <span id="progress-label">0 of 33 scenarios practiced</span>
-      <span id="path-label">Guided path · foundations to leadership</span>
-      <button class="quiet" id="clear-progress" type="button">Clear saved progress</button>
-    </div>
-    <div class="bottom-row" aria-label="Scenario navigation">
-      <button class="quiet" id="previous-question" type="button">Previous scenario</button>
-      <span class="privacy">Guided order moves from foundations through platform, specialist, and leadership scenarios.</span>
-    </div>
-    <div class="progress-track" role="progressbar" aria-label="Scenarios practiced" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0">
-      <div class="progress-fill" id="progress-fill"></div>
-    </div>
-    <p class="privacy">Scores stay in this browser on this device. The drill makes no network requests.</p>
+    <section class="progress-panel" aria-label="Practice progress and navigation">
+      <div class="progress-row">
+        <span id="progress-label">0 of 33 scenarios practiced</span>
+        <span id="path-label">Guided sequence · foundations to leadership</span>
+        <button class="quiet" id="clear-progress" type="button">Clear saved progress</button>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Scenarios practiced" aria-valuemin="0" aria-valuemax="33" aria-valuenow="0">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="bottom-row" aria-label="Scenario navigation">
+        <button class="quiet" id="previous-question" type="button">← Previous</button>
+        <span class="privacy">Scores save only in this browser.</span>
+        <button class="primary" id="next-question" type="button">Next scenario →</button>
+      </div>
+    </section>
+
+    <details class="topic-browser" id="topic-browser">
+      <summary id="browser-summary">Explore tracks and curated scenarios</summary>
+      <div class="browser-content">
+        <div class="browser-tools">
+          <label for="question-search">Find a practice scenario
+            <input id="question-search" type="search" placeholder="Try DNS, Redis, or incident response">
+          </label>
+          <span class="privacy">Searches the curated drill prompts. Browse the full source library above for every question.</span>
+        </div>
+        <div class="topic-grid" id="topic-grid"></div>
+        <ul class="question-list" id="question-list" aria-label="Curated interview scenarios"></ul>
+      </div>
+    </details>
+    <p class="privacy page-note">The drill is self-contained and makes no network requests. Your saved scores never leave this device.</p>
     <p class="visually-hidden" id="announcer" aria-live="polite"></p>
   </main>
 
