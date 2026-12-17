@@ -1,0 +1,1 @@
+../../topics/cloud/gcp/archive-supplemental-practice-20-core-interview-basics-cloud-gcp-md-q414-l00115.md

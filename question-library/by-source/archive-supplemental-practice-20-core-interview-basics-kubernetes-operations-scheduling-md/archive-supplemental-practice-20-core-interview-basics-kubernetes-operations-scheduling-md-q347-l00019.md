@@ -1,0 +1,1 @@
+../../topics/kubernetes/operations-scheduling/archive-supplemental-practice-20-core-interview-basics-kubernetes-operations-scheduling-md-q347-l00019.md

@@ -1,0 +1,1 @@
+../../topics/cicd/jenkins-groovy/archive-supplemental-practice-20-core-interview-basics-cicd-jenkins-groovy-md-q311-l00003.md

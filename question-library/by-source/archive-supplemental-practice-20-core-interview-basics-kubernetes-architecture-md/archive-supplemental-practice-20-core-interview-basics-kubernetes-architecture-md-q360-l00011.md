@@ -1,0 +1,1 @@
+../../topics/kubernetes/architecture/archive-supplemental-practice-20-core-interview-basics-kubernetes-architecture-md-q360-l00011.md
