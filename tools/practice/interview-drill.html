@@ -156,6 +156,7 @@
     .browser-tools { justify-content: space-between; }
     .browser-tools input { border-radius: 11px; background: var(--surface-raised); }
     .topic-card { border-radius: 13px; }
+    .no-drill-label { color: var(--muted); font-size: .85rem; font-weight: 650; }
     .page-note { margin-top: 16px; }
     @media (max-width: 720px) {
       main { width: min(100% - 28px, 1040px); padding-top: 20px; }
@@ -188,7 +189,7 @@
       <aside class="hero-aside" aria-label="Practice collection">
         <div class="hero-stats">
           <div><strong id="prompt-total">33</strong><span>curated scenarios</span></div>
-          <div><strong id="topic-total">26</strong><span>practice tracks</span></div>
+          <div><strong id="topic-total">23</strong><span>practice tracks</span></div>
         </div>
         <a class="library-link" href="../../read.html?path=question-library/README.md">Explore the full question library →</a>
         <p class="privacy">1,700+ source records · searchable by domain</p>
@@ -353,6 +354,7 @@
       { name: "Resume and project stories", focus: "Evidence, impact, technical decisions, and personal contribution.", guide: "../../guides/11-mock-interview.md", bank: "../../archive/supplemental-practice/17-resume-based-interview/README.md" }
     ];
 
+    const practiceTopics = topics.filter((item) => questions.some((question) => question.topic === item.name));
     const guidedOrder = ["system-design", "linux-oom", "dns-failover", "tls-handshake", "lb-websocket", "pdb-priority", "autopilot-pending", "supply-chain", "gcs-access", "gcs-bucket", "aws-node-types", "graviton", "gitops-drift", "otel-cardinality", "db-choice", "redis-race", "replica-lag", "dr-restore", "capacity-math", "autoscale-overload", "ai-foundations", "mlops-release", "llm-serving", "rag-quality", "vector-search", "aiops-false-positive", "cassandra-hot-partition", "jvm-gc", "mesh-retries", "ansible-hybrid", "incident-lead", "leadership-platform", "resume-impact"];
 
     const storageKey = "devops-sre-interview-drill-v1";
@@ -378,17 +380,17 @@
     let store = readStore();
 
     function initializeTopicOptions() {
-      for (const item of topics) {
+      for (const item of practiceTopics) {
         const option = document.createElement("option");
         option.value = item.name;
         option.textContent = item.name;
         topic.append(option);
       }
       const requestedTopic = new URLSearchParams(window.location.search).get("topic");
-      if (requestedTopic === "all" || topics.some((item) => item.name === requestedTopic)) topic.value = requestedTopic;
-      document.getElementById("topic-total").textContent = topics.length;
+      if (requestedTopic === "all" || practiceTopics.some((item) => item.name === requestedTopic)) topic.value = requestedTopic;
+      document.getElementById("topic-total").textContent = practiceTopics.length;
       document.getElementById("prompt-total").textContent = questions.length;
-      document.getElementById("browser-summary").textContent = `Explore ${topics.length} tracks · ${questions.length} curated scenarios`;
+      document.getElementById("browser-summary").textContent = `Explore ${topics.length} topic areas · ${questions.length} curated scenarios`;
     }
 
     function markdownReaderUrl(relativePath) {
@@ -418,16 +420,21 @@
         description.textContent = item.focus;
         const links = document.createElement("div");
         links.className = "topic-links";
-        const filter = document.createElement("button");
-        filter.type = "button";
-        filter.textContent = "Practice this topic";
-        filter.addEventListener("click", () => {
-          topic.value = item.name;
-          history = [];
-          renderQuestion(activePool()[0]);
-          document.getElementById("topic-browser").open = false;
-          document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
-        });
+        const filter = document.createElement(count ? "button" : "span");
+        if (count) {
+          filter.type = "button";
+          filter.textContent = "Practice this topic";
+          filter.addEventListener("click", () => {
+            topic.value = item.name;
+            history = [];
+            renderQuestion(activePool()[0]);
+            document.getElementById("topic-browser").open = false;
+            document.querySelector(".card").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+        } else {
+          filter.className = "no-drill-label";
+          filter.textContent = "No curated drill yet";
+        }
         const guide = document.createElement("a");
         guide.href = markdownReaderUrl(item.guide);
         guide.textContent = "Study guide";
@@ -488,6 +495,10 @@
     }
 
     function renderQuestion(question) {
+      if (!question) {
+        announcer.textContent = "No curated scenario is available for this topic yet.";
+        return;
+      }
       current = question;
       title.textContent = question.title;
       scenario.textContent = question.scenario;
@@ -534,6 +545,10 @@
 
     function nextQuestion() {
       const pool = activePool();
+      if (!pool.length) {
+        announcer.textContent = "No curated scenario is available for this topic yet.";
+        return;
+      }
       let question;
       if (mode.value === "guided") {
         const index = pool.findIndex((item) => item.id === current.id);
