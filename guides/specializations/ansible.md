@@ -113,6 +113,32 @@ Treat the variable source and its scope as part of the interface. Check preceden
 
    Register or set the producing host fact, then read `hostvars['producer'].value` after the value is available. Make the producing host part of the play/inventory, account for `serial`, delegation, skipped/unreachable hosts, and cache behavior, and use an external store for cross-run or cross-controller data. Do not use an accidental execution order as a data contract.
 
+### Extra variables, loops, and lookups
+
+Use `--extra-vars` (`-e`) for explicit run-time overrides, such as a reviewed release version:
+
+```sh
+ansible-playbook site.yml -e "release_version=2.4.1"
+ansible-playbook site.yml -e '{"release_version":"2.4.1","deploy":true}'
+ansible-playbook site.yml -e @vars/release.yml
+```
+
+Extra vars have very high precedence, so validate them and do not pass secrets on a command line that may be recorded in shell history or process metadata. Use a secret manager or Vault for credentials and protect output with `no_log` where appropriate.
+
+Use `loop` to apply a task to structured items while retaining idempotent module behavior:
+
+```yaml
+- name: Ensure required packages are installed
+  ansible.builtin.package:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - curl
+    - jq
+```
+
+Lookup plugins run on the Ansible controller, not the managed host. For example, `lookup('ansible.builtin.env', 'DEPLOY_ENV')` reads the controller's environment; `query('ansible.builtin.fileglob', 'templates/*.j2')` returns a list suitable for looping. Use `query()` when a list is expected, and do not assume a controller-side lookup reads a file or environment variable on the target machine.
+
 ## Ansible idempotency and safe repeatability
 
 Idempotency means repeatedly applying the same automation to an already-correct system produces no further unintended change. Prefer resource modules that express final state (`present`, `started`, exact file content, package version) over imperative commands. A handler should run only when a task reports a real change.
@@ -144,7 +170,7 @@ Use `ansible.builtin.command`/`shell` only when a suitable module is unavailable
 
 3. **How do you ensure a configuration change restarts a service once, but an unchanged second run does not?**
 
-   Use `template` or `copy` with desired content and notify a named handler. Ansible runs the handler when the task reports changed, normally once at the end of the play. Validate configuration before replacing/restarting when the module supports it, then use a health check and a serial/canary rollout for fleet changes.
+   Use `template` or `copy` with desired content and notify a named handler. Ansible queues the handler when the task reports changed, then runs it at the normal handler flush point; repeated notifications to that handler run it once for that play. Validate configuration before restarting when supported, then use a health check and a serial/canary rollout for fleet changes.
 
 4. **Why does `changed_when: false` not make an arbitrary command idempotent?**
 
@@ -155,3 +181,36 @@ Use `ansible.builtin.command`/`shell` only when a suitable module is unavailable
    No. Check mode depends on module support, and arbitrary commands or custom modules may have partial/no predictive behavior. Use `--check --diff` as one review signal, understand task-specific support, and test in staging with a second run and rollback plan. Protect secrets because diff output can reveal sensitive values.
 
 References: [Ansible playbooks: desired state and idempotency](https://docs.ansible.com/projects/ansible/latest/playbook_guide/playbooks_intro.html), [Ansible module introduction](https://docs.ansible.com/projects/ansible/latest/module_plugin_guide/modules_intro.html), and [command module behavior](https://docs.ansible.com/projects/ansible/latest/collections/ansible/builtin/command_module.html).
+
+### Handlers: notification, timing, and failure behavior
+
+A task notifies a handler only when it reports `changed`. A handler is queued, runs once even if multiple tasks notify it, and runs in **handler definition order**, not notification order. Handlers normally run at the end of play sections such as `pre_tasks`, `roles`/`tasks`, and `post_tasks`. Use `meta: flush_handlers` when a queued restart must happen before a later verification step.
+
+```yaml
+tasks:
+  - name: Install validated application config
+    ansible.builtin.template:
+      src: app.yml.j2
+      dest: /etc/example/app.yml
+      validate: "/usr/local/bin/example --check-config %s"
+    notify: application configuration changed
+
+  - name: Apply the pending restart before health validation
+    ansible.builtin.meta: flush_handlers
+
+  - name: Check the application endpoint
+    ansible.builtin.uri:
+      url: http://127.0.0.1:8080/health
+      status_code: 200
+
+handlers:
+  - name: Restart example
+    ansible.builtin.service:
+      name: example
+      state: restarted
+    listen: application configuration changed
+```
+
+`listen` lets several handlers subscribe to one notification topic. By default, a later task failure can prevent queued handlers from running on that host; `force_handlers` can change this for ordinary task failures, but cannot run a handler on an unreachable host. Decide deliberately whether a restart is safe after a failed deployment, and keep recovery and health checks explicit.
+
+References: [Ansible handlers](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html), [handler topics and `listen`](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_handlers.html#naming-handlers), and [Ansible blocks](https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_blocks.html).

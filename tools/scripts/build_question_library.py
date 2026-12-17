@@ -187,7 +187,27 @@ def slug(value: str) -> str:
 
 
 def source_title(source: str) -> str:
+    core_topic = core_basics_topic(source)
+    if core_topic:
+        category, subtopic = core_topic
+        label = CATEGORIES[category]["subtopics"][subtopic][0]
+        return f"Core interview basics · {label}"
     return SOURCE_TITLES.get(source, Path(source).parent.name.replace("-", " ").title())
+
+
+def core_basics_topic(source: str) -> tuple[str, str] | None:
+    parts = Path(source).parts
+    try:
+        marker = parts.index("20-core-interview-basics")
+        category = parts[marker + 1]
+        subtopic = Path(parts[marker + 2]).stem
+    except (ValueError, IndexError):
+        return None
+    if category == "cicd" and subtopic == "git-commands":
+        subtopic = "git-build"
+    if category in CATEGORIES and subtopic in CATEGORIES[category]["subtopics"]:
+        return category, subtopic
+    return None
 
 
 def strong_match(text: str, terms: tuple[str, ...]) -> bool:
@@ -206,7 +226,7 @@ def classify_ai(text: str) -> tuple[str, str]:
         return "ai", "rag"
     if strong_match(text, ("agent", "tool calling", "aiops", "ai-driven operations", "incident assistant", "remediation approval", "incident root cause analysis", "ai-powered troubleshooting", "automated incident remediation", "correlate logs", "mcp")):
         return "ai", "agents-aiops"
-    if strong_match(text, ("mlops", "model registry", "training pipeline", "model drift", "model lifecycle", "pretraining", "fine-tuning", "model training", "model deployment", "model evaluation")):
+    if strong_match(text, ("mlops", "model registry", "training pipeline", "model drift", "model lifecycle", "model deployment", "experiment tracking", "feature store", "training-serving skew")):
         return "ai", "mlops"
     if strong_match(text, ("llm", "transformer", "token", "kv cache", "quantization", "gpu inference", "model serving")):
         return "ai", "llm-inference"
@@ -216,11 +236,28 @@ def classify_ai(text: str) -> tuple[str, str]:
 def classify(question: Question) -> tuple[str, str]:
     text = f"{question.text} {question.section}".lower()
     source = question.source.lower()
+    core_topic = core_basics_topic(question.source)
+    if core_topic:
+        return core_topic
+    if "21-ansible" in source and 156 <= question.number <= 160:
+        return "cloud", "networking"
+    if "cloud logging" in question.text.lower():
+        return "cloud", "gcp"
+    if "mysql" in question.text.lower() and "binary log" in question.text.lower():
+        return "data", "databases"
+    if strong_match(question.text.lower(), ("duplicate message processing", "idempotent consumer", "consumer group", "message delivery")):
+        return "data", "messaging"
+    if strong_match(question.text.lower(), ("kernel logs", "kernel log", "journalctl", "systemd journal")):
+        return "devops", "linux"
+    if strong_match(question.text.lower(), ("opentelemetry agent", "opentelemetry gateway", "otel agent", "otel gateway")):
+        return "observability", "otel-logging-tracing"
     if "17-ai-llm-aiops" in source:
         return classify_ai(text)
     security_terms = ("security", "rbac", "iam", "secret", "sops", "encrypt", "vulnerability", "supply chain", "pod security", "privileged mode", "seccomp", "apparmor", "hostnetwork", "hostpid")
-    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "replicaset", "cronjob", "job", "endpointslice", "readiness probe", "liveness probe", "startup probe", "cni", "helm", "etcd", "coredns", "cri", "csi", "hpa", "vpa", "karpenter", "reconciliation loop", "requests and limits", "crd", "admission webhook", "native sidecar", "oomkilled", "imagepullbackoff", "pending state", "node affinity", "taints and tolerations", "topology spread", "clusterip", "nodeport", "loadbalancer service", "externalname", "hairpin traffic", "gateway api", "ingress", "scheduler", "api server", "worker node")
+    k8s_terms = ("kubernetes", "k8s", "kube", "kubectl", "kubelet", "kube-proxy", "pod", "poddisruptionbudget", "pdb", "crashloopbackoff", "notready", "statefulset", "daemonset", "replicaset", "cronjob", "job", "endpointslice", "readiness probe", "liveness probe", "startup probe", "cni", "helm", "etcd", "coredns", "cri", "csi", "hpa", "vpa", "karpenter", "reconciliation loop", "requests and limits", "crd", "admission webhook", "native sidecar", "oomkilled", "imagepullbackoff", "pending state", "node affinity", "taints and tolerations", "topology spread", "clusterip", "nodeport", "loadbalancer service", "externalname", "hairpin traffic", "gateway api", "ingress", "scheduler", "api server", "worker node", "networkpolicy", "service ip", "conntrack", "cilium")
     network_terms = ("dns", "tls", "tcp", "udp", "bgp", "vpc", "vnet", "subnet", "routing", "route table", "load balancer", "load balancing", "vpn", "firewall", "network policy", "networking", "osi model", "timewait", "time_wait", "mtu", "mss", "nat", "snat", "dnat", "cidr", "arp", "icmp", "autonomous system", "iptables", "ipvs", "packet loss", "reverse proxy", "forward proxy", "cdn", "ssl", "sni", "alpn", "certificate", "certificate authority", "certificate pinning", "certificate chain", "certificate revocation", "cipher suite", "private key", "public key", "csr", "http/1.1", "http/2", "http/3", "websocket", "grpc", "quic", "clienthello", "serverhello", "sticky session", "north-south", "east-west", "listening ports", "packet capture", "packet drops", "interface errors", "trace the network route", "open ports", "cannot access your application", "end-to-end troubleshooting", "ebpf")
+    cloud_provider_terms = ("aws", "amazon web services", "gcp", "google cloud", "azure")
+    cloud_network_terms = ("vpc", "vnet", "subnet", "cloud vpn", "interconnect", "transit gateway", "direct connect", "expressroute", "cloud router", "bgp", "route table", "route propagation", "route convergence", "network connectivity", "hybrid cloud", "shared vpc", "private service connect", "private google access", "cloud nat", "load balancer")
     obs_terms = ("prometheus", "promql", "opentelemetry", "otel", "grafana", "alertmanager", "telemetry", "tracing", "metrics", "logging", "logs", "slo", "sli", "slos", "slis", "error budget")
     data_terms = ("database", "postgres", "mysql", "sql", "nosql", "replication", "consistency", "partition key", "shard", "redis", "cache", "kafka", "queue", "backup", "restore", "rto", "rpo", "cap theorem", "eventual consistency", "quorum", "acid", "raft", "paxos", "consensus algorithm", "storage area network")
 
@@ -230,7 +267,7 @@ def classify(question: Question) -> tuple[str, str]:
         return "platform", "jvm"
     if "20-istio-envoy" in source or strong_match(text, ("service mesh", "istio", "envoy", "sidecar proxy", "mtls")):
         return "platform", "service-mesh"
-    if "21-ansible" in source or "ansible" in text:
+    if "ansible" in source or "ansible" in text:
         return "iac", "ansible"
     if "terraform" in text or "infrastructure as code" in text:
         return "iac", "terraform"
@@ -240,6 +277,11 @@ def classify(question: Question) -> tuple[str, str]:
         return "cicd", "gitops-release"
     if strong_match(text, ("github actions", "gitlab ci", "git commit", "git rebase", "git merge", "git branch", "version control", "git repository", "git ")):
         return "cicd", "git-build"
+
+    if strong_match(text, ("spanner", "apigee", "cloud dns", "pub/sub", "pubsub", "bigquery", "cloud run")):
+        return "cloud", "gcp"
+    if strong_match(text, cloud_provider_terms) and strong_match(text, cloud_network_terms):
+        return "cloud", "networking"
 
     ai_terms = ("aiops", "ai-driven operations", "machine learning", "deep learning", "llm", "rag", "vector database", "embedding", "agent", "model registry", "inference")
     if strong_match(text, ai_terms):
@@ -261,7 +303,7 @@ def classify(question: Question) -> tuple[str, str]:
     if strong_match(text, k8s_terms) or (k8s_source and "deployment" in text) or ("02-original-question" in source and "deployment" in text):
         if strong_match(text, security_terms):
             return "kubernetes", "security"
-        if strong_match(text, ("network", "cni", "coredns", "ingress", "service", "dns", "networkpolicy")):
+        if strong_match(text, ("network", "cni", "coredns", "ingress", "service", "dns", "networkpolicy", "service ip", "conntrack", "cilium")):
             return "kubernetes", "networking"
         if strong_match(text, ("scheduler", "scheduling", "pending", "node selector", "affinity", "taint", "toleration", "autoscal")):
             return "kubernetes", "operations-scheduling"
@@ -277,6 +319,11 @@ def classify(question: Question) -> tuple[str, str]:
     if strong_match(text, ("bash", "shell script", "shell scripting", "awk", "sed", "command-line scripting")):
         return "devops", "shell-scripting"
 
+    if "10-terraform" in source:
+        if strong_match(text, cloud_network_terms):
+            return "cloud", "networking"
+        return "iac", "terraform"
+
     if strong_match(text, obs_terms) or "13-observability" in source:
         if strong_match(text, ("prometheus", "promql", "alertmanager", "grafana", "exporter")):
             return "observability", "prometheus"
@@ -285,7 +332,7 @@ def classify(question: Question) -> tuple[str, str]:
         return "observability", "slos-alerting"
 
     if strong_match(text, data_terms) or "14-databases" in source:
-        if strong_match(text, ("redis", "cache-aside", "cache invalidation", "write-through", "write-behind")):
+        if strong_match(text, ("redis", "cache-aside", "cache invalidation", "cache stampede", "cache coherence", "cache hit ratio", "cache miss", "write-through", "write-behind")):
             return "data", "redis-cache"
         if strong_match(text, ("kafka", "message broker", "consumer group", "partition lag")):
             return "data", "messaging"
@@ -317,8 +364,6 @@ def classify(question: Question) -> tuple[str, str]:
         return "observability", "slos-alerting"
     if "12-cicd" in source:
         return "cicd", "gitops-release"
-    if "10-terraform" in source:
-        return "cloud", "networking"
     if "11-linux-process" in source or "05-linux" in source:
         return "devops", "linux"
     if "09-kubernetes-security" in source:

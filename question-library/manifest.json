@@ -1,47 +1,47 @@
 {
   "generated_by": "tools/scripts/build_question_library.py",
-  "record_count": 1707,
-  "symlink_count": 1707,
+  "record_count": 1822,
+  "symlink_count": 1822,
   "topic_catalog": [
     {
       "id": "devops",
       "label": "DevOps",
-      "count": 561,
+      "count": 570,
       "subtopics": [
         {
           "id": "fundamentals",
           "label": "DevOps fundamentals",
-          "count": 162,
+          "count": 160,
           "guide": "guides/02-answer-frameworks.md"
         },
         {
           "id": "linux",
           "label": "Linux",
-          "count": 133,
+          "count": 135,
           "guide": "guides/12-labs-and-runbooks.md"
         },
         {
           "id": "networking",
           "label": "Networking",
-          "count": 159,
+          "count": 161,
           "guide": "guides/05-networking-security.md"
         },
         {
           "id": "containers",
           "label": "Docker and container runtimes",
-          "count": 59,
+          "count": 62,
           "guide": "guides/04-kubernetes.md"
         },
         {
           "id": "system-design",
           "label": "System design",
-          "count": 48,
+          "count": 49,
           "guide": "guides/03-system-design.md"
         },
         {
           "id": "shell-scripting",
           "label": "Shell and Bash",
-          "count": 0,
+          "count": 3,
           "guide": "guides/12-labs-and-runbooks.md"
         }
       ]
@@ -49,30 +49,30 @@
     {
       "id": "cloud",
       "label": "Cloud",
-      "count": 91,
+      "count": 116,
       "subtopics": [
         {
           "id": "aws",
           "label": "AWS",
-          "count": 51,
+          "count": 41,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
           "id": "gcp",
           "label": "Google Cloud (GCP)",
-          "count": 25,
+          "count": 35,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
           "id": "azure",
           "label": "Azure",
-          "count": 1,
+          "count": 2,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
           "id": "networking",
           "label": "Cloud networking and hybrid connectivity",
-          "count": 14,
+          "count": 38,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         }
       ]
@@ -80,24 +80,24 @@
     {
       "id": "cicd",
       "label": "CI/CD",
-      "count": 50,
+      "count": 60,
       "subtopics": [
         {
           "id": "jenkins-groovy",
           "label": "Jenkins and Groovy",
-          "count": 12,
+          "count": 15,
           "guide": "guides/06-cicd-gitops.md"
         },
         {
           "id": "gitops-release",
           "label": "GitOps and release engineering",
-          "count": 33,
+          "count": 35,
           "guide": "guides/06-cicd-gitops.md"
         },
         {
           "id": "git-build",
           "label": "Git and build workflows",
-          "count": 5,
+          "count": 10,
           "guide": "guides/06-cicd-gitops.md"
         }
       ]
@@ -105,18 +105,18 @@
     {
       "id": "iac",
       "label": "Infrastructure as Code",
-      "count": 74,
+      "count": 98,
       "subtopics": [
         {
           "id": "terraform",
           "label": "Terraform",
-          "count": 53,
+          "count": 66,
           "guide": "guides/14-cloud-platforms-and-networking.md"
         },
         {
           "id": "ansible",
           "label": "Ansible and configuration management",
-          "count": 21,
+          "count": 32,
           "guide": "guides/specializations/ansible.md"
         }
       ]
@@ -124,30 +124,30 @@
     {
       "id": "kubernetes",
       "label": "Kubernetes",
-      "count": 326,
+      "count": 347,
       "subtopics": [
         {
           "id": "architecture",
           "label": "Architecture and lifecycle",
-          "count": 209,
+          "count": 215,
           "guide": "guides/04-kubernetes.md"
         },
         {
           "id": "operations-scheduling",
           "label": "Operations, workloads, and scheduling",
-          "count": 21,
+          "count": 25,
           "guide": "guides/platform/kubernetes-scheduling-compute.md"
         },
         {
           "id": "networking",
           "label": "Networking and traffic",
-          "count": 55,
+          "count": 63,
           "guide": "guides/04-kubernetes.md"
         },
         {
           "id": "security",
           "label": "Security and identity",
-          "count": 41,
+          "count": 44,
           "guide": "guides/05-networking-security.md"
         }
       ]
@@ -155,36 +155,36 @@
     {
       "id": "ai",
       "label": "AI",
-      "count": 68,
+      "count": 76,
       "subtopics": [
         {
           "id": "foundations",
           "label": "AI and ML foundations",
-          "count": 17,
+          "count": 19,
           "guide": "guides/ai/01-foundations/README.md"
         },
         {
           "id": "mlops",
           "label": "MLOps",
-          "count": 2,
+          "count": 4,
           "guide": "guides/ai/02-mlops/README.md"
         },
         {
           "id": "llm-inference",
           "label": "LLM systems and inference",
-          "count": 17,
+          "count": 19,
           "guide": "guides/ai/03-llm-inference/README.md"
         },
         {
           "id": "rag",
           "label": "RAG",
-          "count": 9,
+          "count": 10,
           "guide": "guides/ai/04-rag/README.md"
         },
         {
           "id": "vector-databases",
           "label": "Vector databases",
-          "count": 6,
+          "count": 7,
           "guide": "guides/ai/05-vector-databases/README.md"
         },
         {
@@ -198,12 +198,12 @@
     {
       "id": "observability",
       "label": "Observability and SRE",
-      "count": 72,
+      "count": 74,
       "subtopics": [
         {
           "id": "prometheus",
           "label": "Prometheus and metrics",
-          "count": 21,
+          "count": 22,
           "guide": "guides/07-observability-sre.md"
         },
         {
@@ -215,7 +215,7 @@
         {
           "id": "slos-alerting",
           "label": "SLIs, SLOs, alerting, and incidents",
-          "count": 35,
+          "count": 36,
           "guide": "guides/07-observability-sre.md"
         }
       ]
@@ -223,36 +223,36 @@
     {
       "id": "data",
       "label": "Data and resilience",
-      "count": 167,
+      "count": 173,
       "subtopics": [
         {
           "id": "databases",
           "label": "Databases and distributed systems",
-          "count": 71,
+          "count": 69,
           "guide": "guides/08-data-dr.md"
         },
         {
           "id": "cassandra",
           "label": "Cassandra",
-          "count": 55,
+          "count": 56,
           "guide": "guides/specializations/cassandra.md"
         },
         {
           "id": "redis-cache",
           "label": "Redis and caching",
-          "count": 18,
+          "count": 22,
           "guide": "guides/platform/cache-consistency.md"
         },
         {
           "id": "messaging",
           "label": "Kafka and messaging",
-          "count": 13,
+          "count": 15,
           "guide": "guides/08-data-dr.md"
         },
         {
           "id": "disaster-recovery",
           "label": "Backup and disaster recovery",
-          "count": 10,
+          "count": 11,
           "guide": "guides/08-data-dr.md"
         }
       ]
@@ -260,18 +260,18 @@
     {
       "id": "security",
       "label": "Security",
-      "count": 44,
+      "count": 47,
       "subtopics": [
         {
           "id": "identity-secrets",
           "label": "Identity, authorization, and secrets",
-          "count": 38,
+          "count": 40,
           "guide": "guides/05-networking-security.md"
         },
         {
           "id": "supply-chain",
           "label": "Container and software supply-chain security",
-          "count": 6,
+          "count": 7,
           "guide": "guides/15-open-source-platform-ecosystem.md"
         }
       ]
@@ -279,24 +279,24 @@
     {
       "id": "platform",
       "label": "Platform engineering",
-      "count": 92,
+      "count": 96,
       "subtopics": [
         {
           "id": "service-mesh",
           "label": "Service mesh: Istio and Envoy",
-          "count": 51,
+          "count": 53,
           "guide": "guides/specializations/service-mesh.md"
         },
         {
           "id": "jvm",
           "label": "Java, Kotlin, and JVM",
-          "count": 41,
+          "count": 42,
           "guide": "guides/specializations/jvm-operations.md"
         },
         {
           "id": "cloud-storage",
           "label": "Cloud object storage",
-          "count": 0,
+          "count": 1,
           "guide": "guides/platform/cloud-object-storage.md"
         }
       ]
@@ -304,24 +304,24 @@
     {
       "id": "leadership",
       "label": "Reliability and leadership",
-      "count": 108,
+      "count": 111,
       "subtopics": [
         {
           "id": "capacity",
           "label": "Capacity and reliability",
-          "count": 52,
+          "count": 53,
           "guide": "guides/09-capacity-leadership.md"
         },
         {
           "id": "incident-leadership",
           "label": "Incident and technical leadership",
-          "count": 40,
+          "count": 41,
           "guide": "guides/09-capacity-leadership.md"
         },
         {
           "id": "resume-stories",
           "label": "Resume and project stories",
-          "count": 16,
+          "count": 17,
           "guide": "guides/11-mock-interview.md"
         }
       ]
@@ -342,65 +342,67 @@
   ],
   "by_category": {
     "devops": {
-      "fundamentals": 162,
-      "linux": 133,
-      "networking": 159,
-      "containers": 59,
-      "system-design": 48
+      "fundamentals": 160,
+      "linux": 135,
+      "networking": 161,
+      "containers": 62,
+      "system-design": 49,
+      "shell-scripting": 3
     },
     "cloud": {
-      "aws": 51,
-      "gcp": 25,
-      "azure": 1,
-      "networking": 14
+      "aws": 41,
+      "gcp": 35,
+      "azure": 2,
+      "networking": 38
     },
     "cicd": {
-      "jenkins-groovy": 12,
-      "gitops-release": 33,
-      "git-build": 5
+      "jenkins-groovy": 15,
+      "gitops-release": 35,
+      "git-build": 10
     },
     "iac": {
-      "terraform": 53,
-      "ansible": 21
+      "terraform": 66,
+      "ansible": 32
     },
     "kubernetes": {
-      "architecture": 209,
-      "operations-scheduling": 21,
-      "networking": 55,
-      "security": 41
+      "architecture": 215,
+      "operations-scheduling": 25,
+      "networking": 63,
+      "security": 44
     },
     "ai": {
-      "foundations": 17,
-      "mlops": 2,
-      "llm-inference": 17,
-      "rag": 9,
-      "vector-databases": 6,
+      "foundations": 19,
+      "mlops": 4,
+      "llm-inference": 19,
+      "rag": 10,
+      "vector-databases": 7,
       "agents-aiops": 17
     },
     "observability": {
-      "prometheus": 21,
+      "prometheus": 22,
       "otel-logging-tracing": 16,
-      "slos-alerting": 35
+      "slos-alerting": 36
     },
     "data": {
-      "databases": 71,
-      "cassandra": 55,
-      "redis-cache": 18,
-      "messaging": 13,
-      "disaster-recovery": 10
+      "databases": 69,
+      "cassandra": 56,
+      "redis-cache": 22,
+      "messaging": 15,
+      "disaster-recovery": 11
     },
     "security": {
-      "identity-secrets": 38,
-      "supply-chain": 6
+      "identity-secrets": 40,
+      "supply-chain": 7
     },
     "platform": {
-      "service-mesh": 51,
-      "jvm": 41
+      "service-mesh": 53,
+      "jvm": 42,
+      "cloud-storage": 1
     },
     "leadership": {
-      "capacity": 52,
-      "incident-leadership": 40,
-      "resume-stories": 16
+      "capacity": 53,
+      "incident-leadership": 41,
+      "resume-stories": 17
     },
     "interview": {
       "answer-frameworks": 54
@@ -432,6 +434,50 @@
     "archive/supplemental-practice/16-capacity-reliability-leadership/02-autoscaling-overload-q171-q180.md": 10,
     "archive/supplemental-practice/16-capacity-reliability-leadership/03-multiregion-principal-leadership-q181-q200.md": 20,
     "archive/supplemental-practice/17-resume-based-interview/01-rakuten-resume-questions-q01-q14.md": 14,
-    "archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md": 14
+    "archive/supplemental-practice/17-resume-based-interview/02-rakuten-resume-questions-q15-q28.md": 14,
+    "archive/supplemental-practice/18-ansible-automation/01-collections-task-flow-handlers-q201-q215.md": 15,
+    "archive/supplemental-practice/20-core-interview-basics/ai/agents-aiops.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/ai/foundations.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/ai/llm-inference.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/ai/mlops.md": 4,
+    "archive/supplemental-practice/20-core-interview-basics/ai/rag.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/ai/vector-databases.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/cicd/git-build.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/cicd/git-commands.md": 4,
+    "archive/supplemental-practice/20-core-interview-basics/cicd/gitops-release.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/cicd/jenkins-groovy.md": 3,
+    "archive/supplemental-practice/20-core-interview-basics/cloud/aws.md": 5,
+    "archive/supplemental-practice/20-core-interview-basics/cloud/azure.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/cloud/gcp.md": 17,
+    "archive/supplemental-practice/20-core-interview-basics/cloud/networking.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/data/cassandra.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/data/databases.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/data/disaster-recovery.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/data/messaging.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/data/redis-cache.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/devops/containers.md": 3,
+    "archive/supplemental-practice/20-core-interview-basics/devops/fundamentals.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/devops/linux.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/devops/networking.md": 4,
+    "archive/supplemental-practice/20-core-interview-basics/devops/shell-scripting.md": 3,
+    "archive/supplemental-practice/20-core-interview-basics/devops/system-design.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/iac/ansible.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/iac/terraform.md": 5,
+    "archive/supplemental-practice/20-core-interview-basics/interview/answer-frameworks.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/kubernetes/architecture.md": 6,
+    "archive/supplemental-practice/20-core-interview-basics/kubernetes/networking.md": 3,
+    "archive/supplemental-practice/20-core-interview-basics/kubernetes/operations-scheduling.md": 4,
+    "archive/supplemental-practice/20-core-interview-basics/kubernetes/security.md": 3,
+    "archive/supplemental-practice/20-core-interview-basics/leadership/capacity.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/leadership/incident-leadership.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/leadership/resume-stories.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/observability/otel-logging-tracing.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/observability/prometheus.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/observability/slos-alerting.md": 3,
+    "archive/supplemental-practice/20-core-interview-basics/platform/cloud-storage.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/platform/jvm.md": 1,
+    "archive/supplemental-practice/20-core-interview-basics/platform/service-mesh.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/security/identity-secrets.md": 2,
+    "archive/supplemental-practice/20-core-interview-basics/security/supply-chain.md": 1
   }
 }

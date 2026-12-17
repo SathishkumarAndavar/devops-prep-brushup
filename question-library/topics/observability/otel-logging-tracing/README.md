@@ -7,14 +7,13 @@
 
 ## Questions
 
-- [Q318 — What is Cloud Logging?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q318-l01209.md) · Expanded 500-question bank
 - [Q378 — What is OpenTelemetry?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q378-l01415.md) · Expanded 500-question bank
 - [Q379 — What is an OpenTelemetry Collector?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q379-l01418.md) · Expanded 500-question bank
-- [Q432 — What is MySQL binary logging?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q432-l01624.md) · Expanded 500-question bank
 - [Q411 — Explain centralized logging architecture.](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q411-l00768.md) · Observability and OpenTelemetry · Batch 8
 - [Q412 — What is the difference between Fluentd and Fluent Bit?](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q412-l00796.md) · Observability and OpenTelemetry · Batch 8
 - [Q413 — What is the difference between Fluent Bit and OpenTelemetry Collector?](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q413-l00820.md) · Observability and OpenTelemetry · Batch 8
 - [Q414 — Explain the OpenTelemetry architecture.](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q414-l00844.md) · Observability and OpenTelemetry · Batch 8
+- [Q418 — What is the difference between OpenTelemetry Agent and Gateway](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q418-l01011.md) · Observability and OpenTelemetry · Batch 8
 - [Q419 — How do you troubleshoot OpenTelemetry export failures?](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q419-l01022.md) · Observability and OpenTelemetry · Batch 8
 - [Q422 — How do you design a scalable OpenSearch logging platform?](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q422-l01115.md) · Observability and OpenTelemetry · Batch 8
 - [Q423 — What is the difference between structured and unstructured logging?](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q423-l01144.md) · Observability and OpenTelemetry · Batch 8
@@ -23,3 +22,4 @@
 - [Q427 — Explain Trace ID, Span ID and Parent Span ID.](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q427-l01241.md) · Observability and OpenTelemetry · Batch 8
 - [Q428 — What is W3C Trace Context?](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q428-l01281.md) · Observability and OpenTelemetry · Batch 8
 - [Q429 — What is trace sampling? Explain head-based and tail-based sampling.](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q429-l01311.md) · Observability and OpenTelemetry · Batch 8
+- [Q327 — How do traces, metrics, and logs work together during an incident?](archive-supplemental-practice-20-core-interview-basics-observability-otel-logging-tracing-md-q327-l00003.md) · Core interview basics · OpenTelemetry, logging, and tracing

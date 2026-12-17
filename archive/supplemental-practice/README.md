@@ -6,13 +6,19 @@ These reconstructed practice sets extend the historical source question banks. U
 
 1. [Capacity, reliability, and Principal leadership — Q161–Q200](../read.html?path=archive/supplemental-practice/16-capacity-reliability-leadership/README.md): capacity models, overload, autoscaling, multi-region resilience, and leadership scenarios.
 2. [Rakuten resume-based interview — Q1–Q28](../read.html?path=archive/supplemental-practice/17-resume-based-interview/README.md): evidence-based answers grounded in the supplied resume topics, with architecture and failure follow-ups.
+3. [Ansible automation — Q201–Q215](../read.html?path=archive/supplemental-practice/18-ansible-automation/README.md): collections, task result flow, variable scope, handlers, extra vars, loops, lookups, error handling, privilege escalation, and safe testing.
+4. [Core interview basics — Q301–Q383, plus MLOps Q421–Q423](../read.html?path=archive/supplemental-practice/20-core-interview-basics/README.md): foundational coverage across every curated topic/subtopic, with focused follow-ups for Git, DORA, Kubernetes, networking, containers, Lambda, Helm, cloud storage, CI/CD, and Terraform.
 
 ```mermaid
 flowchart LR
     TOPIC[Choose a practice goal] -->|Sizing, overload, recovery| CAP[Capacity Q161–Q200]
     TOPIC -->|Personal examples, ownership| RESUME[Resume Q1–Q28]
+    TOPIC -->|Foundational recall| BASICS[Core topic questions Q301–Q383]
+    TOPIC -->|Ansible automation| ANSIBLE[Ansible Q201–Q215]
     CAP --> PROOF[State assumptions and measurable evidence]
     RESUME --> PROOF
+    BASICS --> PROOF
+    ANSIBLE --> PROOF
     PROOF --> MOCK[Repeat in a timed mock]
 ```
 

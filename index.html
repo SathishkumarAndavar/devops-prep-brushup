@@ -16,14 +16,16 @@
     body { margin:0; background:radial-gradient(ellipse at 82% 0%,color-mix(in srgb,var(--mint) 10%,transparent) 0,transparent 38%),var(--bg); color:var(--ink); }
     a { color:var(--mint); text-underline-offset:4px; }
     a:hover { color:var(--ink); }
-    a:focus-visible,input:focus-visible,button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+    a:focus-visible,input:focus-visible,select:focus-visible,button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
     .shell { width:min(1180px,100% - 36px); margin:auto; }
-    .topbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; padding:20px 0; border-bottom:1px solid var(--line); }
+    .topbar { position:sticky; top:0; z-index:20; display:flex; flex-wrap:nowrap; align-items:center; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid color-mix(in srgb,var(--line) 75%,transparent); background:color-mix(in srgb,var(--bg) 88%,transparent); backdrop-filter:blur(16px); }
     .brand { color:var(--ink); font-weight:850; letter-spacing:-.03em; text-decoration:none; }
-    .nav { display:flex; flex-wrap:wrap; gap:18px; }
-    .nav a { color:var(--muted); font-size:.92rem; font-weight:700; text-decoration:none; }
+    .nav { display:flex; min-width:0; flex:1 1 auto; flex-wrap:nowrap; align-items:center; justify-content:flex-end; gap:clamp(8px,1vw,14px); overflow-x:auto; scrollbar-width:none; }
+    .nav::-webkit-scrollbar { display:none; }
+    .nav a { flex:0 0 auto; color:var(--muted); font-size:.84rem; font-weight:700; text-decoration:none; white-space:nowrap; }
     .theme-toggle { min-height:34px; padding:5px 10px; border:1px solid var(--line); border-radius:9px; color:var(--ink); background:var(--surface); font:inherit; font-size:.8rem; font-weight:750; cursor:pointer; }
-    .hero { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr); align-items:end; gap:28px; padding:clamp(42px,7vw,76px) 0 34px; }
+    .hero { position:relative; isolation:isolate; display:grid; grid-template-columns:minmax(0,1.5fr) minmax(240px,.7fr); align-items:end; gap:28px; padding:clamp(42px,7vw,76px) 0 34px; }
+    .hero::before { position:absolute; top:2%; right:0; z-index:-1; width:min(48vw,560px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle,color-mix(in srgb,var(--blue) 18%,transparent),color-mix(in srgb,var(--mint) 9%,transparent) 42%,transparent 72%); content:""; filter:blur(12px); pointer-events:none; }
     .eyebrow { margin:0 0 12px; color:var(--mint); font-size:.78rem; font-weight:850; letter-spacing:.15em; text-transform:uppercase; }
     h1 { max-width:800px; margin:0; font-size:clamp(2.55rem,6vw,4.8rem); line-height:1.01; letter-spacing:-.055em; }
     .hero-copy { max-width:700px; margin:20px 0 0; color:var(--muted); font-size:1.12rem; }
@@ -31,11 +33,13 @@
     .button { display:inline-flex; min-height:46px; align-items:center; justify-content:center; padding:9px 16px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--raised); font:inherit; font-weight:750; text-decoration:none; cursor:pointer; }
     .button.primary { border-color:transparent; color:#10231f; background:var(--mint); }
     .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
-    .stat { padding:15px 12px; border:1px solid var(--line); border-radius:14px; background:var(--surface); box-shadow:var(--shadow); }
+    .stat { position:relative; overflow:hidden; padding:15px 12px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 8%,var(--surface)),var(--surface) 75%); box-shadow:var(--shadow); }
+    .stat::after { position:absolute; top:0; right:0; width:48px; height:3px; border-radius:0 0 0 8px; background:var(--mint); content:""; }
     .stat strong { display:block; color:var(--mint); font-size:1.5rem; line-height:1.1; }
     .stat span { display:block; margin-top:5px; color:var(--muted); font-size:.78rem; }
     .journey { display:grid; grid-template-columns:repeat(5,1fr); gap:8px; margin:10px 0 46px; }
-    .journey a { position:relative; min-height:76px; padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); color:var(--ink); text-decoration:none; }
+    .journey a { position:relative; min-height:76px; padding:12px; border:1px solid var(--line); border-radius:12px; background:linear-gradient(145deg,var(--surface),color-mix(in srgb,var(--raised) 70%,var(--surface))); color:var(--ink); text-decoration:none; transition:transform .18s ease,border-color .18s ease; }
+    .journey a:hover { transform:translateY(-3px); border-color:var(--mint); }
     .journey a:not(:last-child)::after { position:absolute; top:25px; right:-11px; z-index:1; content:"›"; color:var(--mint); font-size:1.3rem; font-weight:900; }
     .journey small { display:block; color:var(--muted); font-size:.72rem; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
     .journey strong { display:block; margin-top:4px; font-size:.9rem; }
@@ -47,7 +51,7 @@
     label { display:grid; gap:6px; color:var(--muted); font-size:.85rem; font-weight:700; }
     input[type="search"] { width:min(420px,calc(100vw - 36px)); min-height:46px; padding:9px 13px; border:1px solid var(--line); border-radius:11px; color:var(--ink); background:var(--surface); font:inherit; }
     .topic-count { color:var(--muted); font-size:.9rem; }
-    .search-launcher { margin:0 0 30px; padding:16px 18px; border:1px solid var(--line); border-radius:16px; background:var(--surface); box-shadow:var(--shadow); }
+    .search-launcher { margin:0 0 30px; padding:16px 18px; border:1px solid color-mix(in srgb,var(--blue) 35%,var(--line)); border-radius:16px; background:linear-gradient(110deg,color-mix(in srgb,var(--blue) 8%,var(--surface)),var(--surface) 65%); box-shadow:var(--shadow); }
     .search-launcher .topic-controls { align-items:center; margin:0; }
     .search-launcher label { flex:1 1 420px; }
     .search-launcher input[type="search"] { width:min(600px,100%); }
@@ -117,7 +121,7 @@
     .quick-card p { color:var(--muted); }
     .quick-card ul { display:grid; gap:7px; margin:12px 0 0; padding-left:20px; }
     .footer { padding:24px 0 42px; border-top:1px solid var(--line); color:var(--muted); font-size:.88rem; }
-    .ai-studio { position:relative; margin:0 0 66px; padding:clamp(20px,4vw,38px); overflow:hidden; border:1px solid color-mix(in srgb,var(--mint) 38%,var(--line)); border-radius:24px; background:linear-gradient(135deg,color-mix(in srgb,var(--mint) 10%,var(--surface)),var(--surface) 58%,color-mix(in srgb,var(--blue) 10%,var(--surface))); box-shadow:var(--shadow); }
+    .ai-studio { position:relative; margin:0 0 66px; padding:clamp(20px,4vw,38px); overflow:hidden; border:1px solid color-mix(in srgb,var(--mint) 48%,var(--line)); border-radius:24px; background:radial-gradient(ellipse at 92% 8%,color-mix(in srgb,var(--blue) 14%,transparent),transparent 36%),linear-gradient(135deg,color-mix(in srgb,var(--mint) 10%,var(--surface)),var(--surface) 58%,color-mix(in srgb,var(--blue) 10%,var(--surface))); box-shadow:var(--shadow); }
     .ai-heading-row { display:flex; flex-wrap:wrap; align-items:end; justify-content:space-between; gap:22px; }
     .ai-heading-row h2 { margin:0; font-size:clamp(1.7rem,4vw,2.65rem); letter-spacing:-.045em; }
     .ai-heading-row p:not(.eyebrow) { max-width:690px; margin:8px 0 0; color:var(--muted); }
@@ -131,12 +135,16 @@
     .ai-flow { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin:24px 0 16px; color:var(--muted); font-size:.82rem; }
     .ai-flow span { padding:7px 11px; border:1px solid var(--line); border-radius:999px; color:var(--ink); background:var(--surface); font-weight:750; }
     .ai-flow i { color:var(--mint); font-style:normal; font-weight:900; }
-    .ai-filters,.domain-filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
+    .ai-topic-filter { display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin:16px 0; padding:12px; border:1px solid var(--line); border-radius:14px; background:color-mix(in srgb,var(--surface) 78%,transparent); }
+    .ai-topic-filter label { flex:0 1 360px; }
+    .ai-topic-filter select { width:100%; min-height:42px; padding:8px 12px; border:1px solid var(--line); border-radius:10px; color:var(--ink); background:var(--surface); font:inherit; }
+    .domain-filters { display:flex; flex-wrap:wrap; gap:8px; margin:16px 0; }
     .filter-chip { min-height:37px; padding:6px 12px; border:1px solid var(--line); border-radius:999px; color:var(--muted); background:var(--surface); font:inherit; font-size:.82rem; font-weight:750; cursor:pointer; }
     .filter-chip:hover,.filter-chip.selected { border-color:var(--mint); color:var(--ink); background:color-mix(in srgb,var(--mint) 13%,var(--surface)); }
     .filter-chip:focus-visible,.mark-track:focus-visible,.text-button:focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
     .ai-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .ai-card { display:flex; min-width:0; flex-direction:column; padding:17px; border:1px solid var(--line); border-radius:16px; background:var(--surface); transition:transform .18s ease,border-color .18s ease; }
+    .ai-card { position:relative; display:flex; min-width:0; flex-direction:column; padding:19px 17px 17px; overflow:hidden; border:1px solid var(--line); border-radius:16px; background:linear-gradient(155deg,color-mix(in srgb,var(--raised) 40%,var(--surface)),var(--surface) 48%); transition:transform .18s ease,border-color .18s ease; }
+    .ai-card::before { position:absolute; top:0; right:18px; left:18px; height:2px; border-radius:0 0 4px 4px; background:linear-gradient(90deg,var(--mint),var(--blue)); content:""; opacity:.75; }
     .ai-card:hover { transform:translateY(-2px); border-color:color-mix(in srgb,var(--mint) 65%,var(--line)); }
     .ai-card[hidden] { display:none; }
     .ai-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -154,9 +162,9 @@
     .domain-filters { margin:0 0 16px; }
     #topics { scroll-margin-top:24px; }
     .shell { display:flex; flex-direction:column; }
-    #topics { order:4; }
-    #question-map { order:5; }
-    #ai-studio { order:6; }
+    #ai-studio { order:4; }
+    #topics { order:5; }
+    #question-map { order:6; }
     #practice { order:7; }
     .shell > footer { order:8; }
     #ai-studio { padding:clamp(20px,3vw,34px); }
@@ -165,7 +173,7 @@
     .topic-card[hidden] { display:none; }
     @media(max-width:980px) { .library-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
     @media(max-width:850px) { .ai-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media(max-width:760px) { .hero { grid-template-columns:1fr; } .journey { grid-template-columns:repeat(2,1fr); } .journey a:last-child { grid-column:span 2; } .journey a::after { display:none; } .topic-grid { grid-template-columns:1fr; } }
+    @media(max-width:760px) { .topbar { flex-wrap:wrap; } .nav { flex:1 1 100%; justify-content:flex-start; padding-bottom:4px; } .hero { grid-template-columns:1fr; } .journey { grid-template-columns:repeat(2,1fr); } .journey a:last-child { grid-column:span 2; } .journey a::after { display:none; } .topic-grid { grid-template-columns:1fr; } }
     @media(max-width:520px) { .library-grid,.ai-grid { grid-template-columns:1fr; } .library-map,.ai-studio { border-radius:17px; } .ai-progress-card { width:100%; } .ai-flow { align-items:flex-start; } .ai-flow i { display:none; } .ai-flow span { flex:1 1 42%; text-align:center; } }
     @media(max-width:480px) { .shell { width:min(100% - 24px,1180px); } .stats { grid-template-columns:repeat(3,minmax(0,1fr)); } .stat { padding:12px 8px; } .stat strong { font-size:1.2rem; } .stat span { font-size:.7rem; } .subtopics,.quick-start { grid-template-columns:1fr; } .nav { gap:11px; } }
     @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; } }
@@ -185,15 +193,15 @@
         <p class="hero-copy">Move through a clear route: understand the architecture, inspect failure modes, then explain your trade-offs in a timed drill. Search takes you to the question, answer guide, and diagram.</p>
         <div class="hero-actions">
           <a class="button primary" href="tools/practice/interview-drill.html">Start a scenario</a>
-          <a class="button" href="read.html?path=question-library/README.md">Browse 1,700+ topic questions</a>
+          <a class="button" href="read.html?path=question-library/README.md">Browse topic questions</a>
           <a class="button" href="guides/01-study-plan.md">Build a study plan</a>
           <a class="button" href="resources/diagrams/README.md">Open diagram atlas</a>
         </div>
       </div>
       <div class="stats" aria-label="Repository coverage">
-        <div class="stat"><strong>23</strong><span>practice tracks</span></div>
-        <div class="stat"><strong>33</strong><span>curated scenarios</span></div>
-        <div class="stat"><strong>6</strong><span>separate AI tracks</span></div>
+        <div class="stat"><strong id="hero-question-count">—</strong><span>indexed question records</span></div>
+        <div class="stat"><strong>42</strong><span>covered topic areas</span></div>
+        <div class="stat"><strong>6</strong><span>AI study tracks</span></div>
       </div>
     </header>
 
@@ -243,22 +251,28 @@
 
     <section class="ai-studio" id="ai-studio" aria-labelledby="ai-heading">
       <div class="ai-heading-row">
-        <div><p class="eyebrow">Dedicated learning track</p><h2 id="ai-heading">AI systems, separated by lifecycle</h2><p>Choose the problem first. Each lane has its own architecture, operational risks, guide, and practice question.</p></div>
+        <div><p class="eyebrow">Dedicated learning track</p><h2 id="ai-heading">AI systems, separated by lifecycle</h2><p>Choose one AI topic below to focus its guide and practice path, or show all six lifecycle tracks.</p></div>
         <div class="ai-progress-card"><strong id="ai-progress-count" aria-live="polite">0 / 6</strong><span>tracks reviewed</span><div class="ai-progress-track" role="progressbar" aria-label="AI study progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"><span id="ai-progress-fill"></span></div><button type="button" class="text-button" id="reset-ai-progress">Reset progress</button></div>
       </div>
       <div class="ai-flow" aria-label="AI system lifecycle"><span>Learn behavior</span><i aria-hidden="true">→</i><span>Build &amp; govern</span><i aria-hidden="true">→</i><span>Serve &amp; retrieve</span><i aria-hidden="true">→</i><span>Act safely</span></div>
-      <div class="ai-filters" role="group" aria-label="Filter AI tracks">
-        <button type="button" class="filter-chip selected" data-ai-filter="all" aria-pressed="true">All tracks</button>
-        <button type="button" class="filter-chip" data-ai-filter="foundation" aria-pressed="false">Foundations</button>
-        <button type="button" class="filter-chip" data-ai-filter="build" aria-pressed="false">Build &amp; govern</button>
-        <button type="button" class="filter-chip" data-ai-filter="serve" aria-pressed="false">Serve</button>
-        <button type="button" class="filter-chip" data-ai-filter="retrieve" aria-pressed="false">Retrieve</button>
-        <button type="button" class="filter-chip" data-ai-filter="act" aria-pressed="false">Act</button>
+      <div class="ai-topic-filter">
+        <label for="ai-topic-select">Filter by AI topic
+          <select id="ai-topic-select">
+            <option value="all">All six AI topics</option>
+            <option value="foundations">AI / ML foundations</option>
+            <option value="mlops">MLOps lifecycle</option>
+            <option value="llm">LLM systems and inference</option>
+            <option value="rag">RAG applications</option>
+            <option value="vectors">Vector databases</option>
+            <option value="agents">Agents and AIOps</option>
+          </select>
+        </label>
+        <span class="library-status" id="ai-filter-status" role="status" aria-live="polite">Showing all 6 AI topics</span>
       </div>
       <div class="ai-grid">
         <article class="ai-card" data-ai-track="foundation" data-ai-id="foundations"><div class="ai-card-top"><span class="ai-number">01</span><span class="ai-stage">Understand</span></div><h3>AI / ML foundations</h3><p>Model families, training vs inference, evaluation metrics, leakage, drift, and when a simple rule is better.</p><div class="ai-links"><a href="guides/ai/01-foundations/README.md">Study foundations <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=AI%2FML%20foundations">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="foundations" aria-pressed="false">Mark reviewed</button></article>
         <article class="ai-card" data-ai-track="build" data-ai-id="mlops"><div class="ai-card-top"><span class="ai-number">02</span><span class="ai-stage">Build &amp; govern</span></div><h3>MLOps lifecycle</h3><p>Data and experiment lineage, reproducible pipelines, model registry, promotion gates, drift response, and rollback.</p><div class="ai-links"><a href="guides/ai/02-mlops/README.md">Study MLOps <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=MLOps">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="mlops" aria-pressed="false">Mark reviewed</button></article>
-        <article class="ai-card" data-ai-track="serve" data-ai-id="llm"><div class="ai-card-top"><span class="ai-number">03</span><span class="ai-stage">Serve</span></div><h3>LLM systems &amp; inference</h3><p>Request queues, tokens, prefill/decode, batching, KV cache, GPU memory, latency, throughput, and cost.</p><div class="ai-links"><a href="guides/ai/03-llm-inference/README.md">Study LLM serving <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=LLM%20systems">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="llm" aria-pressed="false">Mark reviewed</button></article>
+        <article class="ai-card" data-ai-track="serve" data-ai-id="llm"><div class="ai-card-top"><span class="ai-number">03</span><span class="ai-stage">Serve</span></div><h3>LLM systems &amp; inference</h3><p>Context windows, token budgets, prefill/decode, batching, KV cache, GPU memory, latency, throughput, and cost.</p><div class="ai-links"><a href="guides/ai/03-llm-inference/README.md">Study LLM serving <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=LLM%20systems">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="llm" aria-pressed="false">Mark reviewed</button></article>
         <article class="ai-card" data-ai-track="retrieve" data-ai-id="rag"><div class="ai-card-top"><span class="ai-number">04</span><span class="ai-stage">Retrieve</span></div><h3>RAG applications</h3><p>Ingestion, chunking, retrieval, reranking, access control, citations, evaluation, freshness, and failure handling.</p><div class="ai-links"><a href="guides/ai/04-rag/README.md">Study RAG <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=RAG">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="rag" aria-pressed="false">Mark reviewed</button></article>
         <article class="ai-card" data-ai-track="retrieve" data-ai-id="vectors"><div class="ai-card-top"><span class="ai-number">05</span><span class="ai-stage">Retrieve</span></div><h3>Vector databases</h3><p>Embeddings, ANN indexes, recall/latency trade-offs, hybrid search, metadata filters, tenancy, and index operations.</p><div class="ai-links"><a href="guides/ai/05-vector-databases/README.md">Study vector search <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=Vector%20databases">Practice a question</a></div><button type="button" class="mark-track" data-ai-complete="vectors" aria-pressed="false">Mark reviewed</button></article>
         <article class="ai-card" data-ai-track="act" data-ai-id="agents"><div class="ai-card-top"><span class="ai-number">06</span><span class="ai-stage">Act safely</span></div><h3>Agents &amp; AIOps</h3><p>Workflow vs agent, tool authorization, incident evidence, approval boundaries, bounded execution, and audit.</p><div class="ai-links"><a href="guides/ai/06-agents-aiops/README.md">Study agents &amp; AIOps <span aria-hidden="true">↗</span></a><a href="tools/practice/interview-drill.html?topic=Agents%20and%20AIOps">Practice a question</a><a href="archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md">Historical source bank</a></div><button type="button" class="mark-track" data-ai-complete="agents" aria-pressed="false">Mark reviewed</button></article>
@@ -403,6 +417,8 @@
     const searchResults = document.getElementById("search-results");
     const domainFilters = [...document.querySelectorAll("[data-domain-filter]")];
     const aiCards = [...document.querySelectorAll(".ai-card")];
+    const aiTopicSelect = document.getElementById("ai-topic-select");
+    const aiFilterStatus = document.getElementById("ai-filter-status");
     const aiCompleteButtons = [...document.querySelectorAll("[data-ai-complete]")];
     const libraryGrid = document.getElementById("library-grid");
     const libraryFilter = document.getElementById("library-topic-filter");
@@ -508,6 +524,7 @@
         });
 
         document.getElementById("library-record-total").textContent = numberFormat.format(manifest.record_count);
+        document.getElementById("hero-question-count").textContent = numberFormat.format(manifest.record_count);
         document.getElementById("library-domain-total").textContent = numberFormat.format(manifest.topic_catalog.length);
         document.getElementById("library-subtopic-total").textContent = numberFormat.format(subtopicTotal);
         libraryLoadStatus.hidden = true;
@@ -547,22 +564,20 @@
 
     function applyAiFilters() {
       const query = search.value.trim().toLowerCase();
+      let visible = 0;
       aiCards.forEach((card) => {
-        const stageMatch = activeAiFilter === "all" || card.dataset.aiTrack === activeAiFilter;
+        const topicMatch = activeAiFilter === "all" || card.dataset.aiId === activeAiFilter;
         const queryMatch = !query || card.textContent.toLowerCase().includes(query);
-        card.hidden = !(stageMatch && queryMatch);
+        card.hidden = !(topicMatch && queryMatch);
+        if (!card.hidden) visible += 1;
       });
+      aiFilterStatus.textContent = `Showing ${visible} of ${aiCards.length} AI topics`;
     }
 
-    document.querySelectorAll("[data-ai-filter]").forEach((button) => button.addEventListener("click", () => {
-      document.querySelectorAll("[data-ai-filter]").forEach((filter) => {
-        const selected = filter === button;
-        filter.classList.toggle("selected", selected);
-        filter.setAttribute("aria-pressed", String(selected));
-      });
-      activeAiFilter = button.dataset.aiFilter;
+    aiTopicSelect.addEventListener("change", () => {
+      activeAiFilter = aiTopicSelect.value;
       applyAiFilters();
-    }));
+    });
 
     function loadAiProgress() {
       try { return new Set(JSON.parse(localStorage.getItem(aiProgressKey) || "[]")); }

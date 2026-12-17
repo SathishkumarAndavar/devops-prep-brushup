@@ -1,1 +1,1 @@
-../../topics/data/redis-cache/archive-historical-phase-2-cloud-platform-sre-and-architecture-14-databases-distributed-systems-dr-q467-l00854.md
+../../topics/cloud/gcp/archive-historical-phase-2-cloud-platform-sre-and-architecture-14-databases-distributed-systems-dr-q467-l00854.md

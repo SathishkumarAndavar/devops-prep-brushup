@@ -9,7 +9,6 @@
 
 - [Q1 — Your interview preparation strategy](archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q001-l00077.md) · Rakuten interview plan
 - [Q9 — How to position your existing experience](archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q009-l00947.md) · Rakuten interview plan
-- [Q84 — What is a NetworkPolicy?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q084-l00959.md) · Original question guide
 - [Q124 — How do you capture packets?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q124-l01394.md) · Original question guide
 - [Q130 — How do you identify disk issues?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q130-l01452.md) · Original question guide
 - [Q131 — How do you troubleshoot connection exhaustion?](archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q131-l01460.md) · Original question guide
@@ -61,3 +60,4 @@
 - [Q10 — How would you prevent duplicate coupon redemption or duplicate payment-like operations?](archive-supplemental-practice-17-resume-based-interview-01-rakuten-resume-questions-q01-q14-md-q010-l00131.md) · 17 Resume Based Interview
 - [Q11 — How do you troubleshoot high p99 latency?](archive-supplemental-practice-17-resume-based-interview-01-rakuten-resume-questions-q01-q14-md-q011-l00143.md) · 17 Resume Based Interview
 - [Q12 — How would you design multi-region disaster recovery?](archive-supplemental-practice-17-resume-based-interview-01-rakuten-resume-questions-q01-q14-md-q012-l00153.md) · 17 Resume Based Interview
+- [Q342 — How do you structure an open-ended infrastructure design answer?](archive-supplemental-practice-20-core-interview-basics-interview-answer-frameworks-md-q342-l00003.md) · Core interview basics · Answer frameworks and mock interviews

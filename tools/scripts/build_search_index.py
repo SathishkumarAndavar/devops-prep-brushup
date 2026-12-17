@@ -74,6 +74,71 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
     for marker, guide, anchor in ai_guides:
         if marker in path:
             return f"guides/{guide}", anchor
+    if "helm" in question_text:
+        return "guides/platform/helm-operations.md", ""
+    if "kubernetes" in question_text and "secret" in question_text and any(term in question_text for term in ("kms", "sealed secret", "encryption at rest")):
+        return "guides/04-kubernetes.md", ""
+    if "dockerfile" in question_text:
+        return "guides/06-cicd-gitops.md", ""
+    if "black-box" in question_text or "white-box" in question_text:
+        return "guides/06-cicd-gitops.md", ""
+    if "20-core-interview-basics" in path:
+        parts = Path(path).parts
+        try:
+            marker = parts.index("20-core-interview-basics")
+            topic = parts[marker + 1], Path(parts[marker + 2]).stem
+        except (ValueError, IndexError):
+            topic = ("", "")
+        if topic in {("cloud", "aws"), ("cloud", "gcp")} and any(term in question_text for term in ("storage class", "storage classes")):
+            return "guides/platform/cloud-object-storage.md", ""
+        core_guides = {
+            ("devops", "fundamentals"): "guides/02-answer-frameworks.md",
+            ("devops", "linux"): "guides/12-labs-and-runbooks.md",
+            ("devops", "networking"): "guides/05-networking-security.md",
+            ("devops", "containers"): "guides/04-kubernetes.md",
+            ("devops", "system-design"): "guides/03-system-design.md",
+            ("devops", "shell-scripting"): "guides/12-labs-and-runbooks.md",
+            ("cloud", "aws"): "guides/14-cloud-platforms-and-networking.md",
+            ("cloud", "gcp"): "guides/14-cloud-platforms-and-networking.md",
+            ("cloud", "azure"): "guides/14-cloud-platforms-and-networking.md",
+            ("cloud", "networking"): "guides/14-cloud-platforms-and-networking.md",
+            ("cicd", "jenkins-groovy"): "guides/06-cicd-gitops.md",
+            ("cicd", "gitops-release"): "guides/06-cicd-gitops.md",
+            ("cicd", "git-build"): "guides/06-cicd-gitops.md",
+            ("cicd", "git-commands"): "guides/06-cicd-gitops.md",
+            ("iac", "terraform"): "guides/14-cloud-platforms-and-networking.md",
+            ("iac", "ansible"): "guides/specializations/ansible.md",
+            ("kubernetes", "architecture"): "guides/04-kubernetes.md",
+            ("kubernetes", "operations-scheduling"): "guides/platform/kubernetes-scheduling-compute.md",
+            ("kubernetes", "networking"): "guides/04-kubernetes.md",
+            ("kubernetes", "security"): "guides/05-networking-security.md",
+            ("ai", "foundations"): "guides/ai/01-foundations/README.md",
+            ("ai", "mlops"): "guides/ai/02-mlops/README.md",
+            ("ai", "llm-inference"): "guides/ai/03-llm-inference/README.md",
+            ("ai", "rag"): "guides/ai/04-rag/README.md",
+            ("ai", "vector-databases"): "guides/ai/05-vector-databases/README.md",
+            ("ai", "agents-aiops"): "guides/ai/06-agents-aiops/README.md",
+            ("observability", "prometheus"): "guides/07-observability-sre.md",
+            ("observability", "otel-logging-tracing"): "guides/07-observability-sre.md",
+            ("observability", "slos-alerting"): "guides/07-observability-sre.md",
+            ("data", "databases"): "guides/08-data-dr.md",
+            ("data", "cassandra"): "guides/specializations/cassandra.md",
+            ("data", "redis-cache"): "guides/platform/cache-consistency.md",
+            ("data", "messaging"): "guides/08-data-dr.md",
+            ("data", "disaster-recovery"): "guides/08-data-dr.md",
+            ("security", "identity-secrets"): "guides/05-networking-security.md",
+            ("security", "supply-chain"): "guides/15-open-source-platform-ecosystem.md",
+            ("platform", "service-mesh"): "guides/specializations/service-mesh.md",
+            ("platform", "jvm"): "guides/specializations/jvm-operations.md",
+            ("platform", "cloud-storage"): "guides/platform/cloud-object-storage.md",
+            ("leadership", "capacity"): "guides/09-capacity-leadership.md",
+            ("leadership", "incident-leadership"): "guides/09-capacity-leadership.md",
+            ("leadership", "resume-stories"): "guides/11-mock-interview.md",
+            ("interview", "answer-frameworks"): "guides/11-mock-interview.md",
+        }
+        guide = core_guides.get(topic)
+        if guide:
+            return guide, ""
     # Keep the combined historical question bank, but send each AI question to
     # the focused guide that explains it. Use question text here so the broad
     # "AI/ML" section heading does not make every entry look like one topic.
@@ -91,6 +156,23 @@ def relevant_guide(path: str, section: str, question: str) -> tuple[str, str]:
         return "guides/ai/01-foundations/README.md", "ai-vs-ml-vs-deep-learning"
     if "17-ai-llm-aiops" in path:
         return "guides/ai/README.md", "choose-the-guide"
+    if any(term in question_text for term in (
+        "spanner",
+        "apigee",
+        "cloud dns",
+        "cloud pub/sub",
+        "cloud run",
+        "bigquery",
+    )):
+        return "guides/14-cloud-platforms-and-networking.md", "google-cloud-service-fundamentals"
+    if "21-ansible-private-hybrid-cloud" in path and any(term in question_text for term in (
+        "private cloud architecture",
+        "hybrid cloud architecture",
+        "cloud vpn",
+        "network segmentation",
+        "infrastructure consistency across gcp",
+    )):
+        return "guides/14-cloud-platforms-and-networking.md", "gcp-networking"
     if "14-cloud-platforms-and-networking.md" in path:
         if "terraform" in haystack:
             return "guides/14-cloud-platforms-and-networking.md", "terraform-expressions-interpolation-and-collection-patterns"
@@ -209,7 +291,7 @@ def question_entries(path: Path, page_title: str, section: str, lines: list[str]
         if not content:
             continue
         guide, anchor = relevant_guide(relative, section, question)
-        guide_url = GITHUB + quote(guide, safe="/-._~") + "#" + quote(anchor, safe="-_~")
+        guide_url = GITHUB + quote(guide, safe="/-._~") + (("#" + quote(anchor, safe="-_~")) if anchor else "")
         detail_url = "question.html?path=" + quote(relative, safe="/-._~") + "&line=" + str(first_line + line_index)
         source_url = GITHUB + quote(relative, safe="/-._~") + f"#L{first_line + line_index}"
         for part_index, chunk in enumerate(split_text(content), start=1):

@@ -28,4 +28,15 @@ sequenceDiagram
 
 The control plane distributes configuration and certificates; Envoy proxies carry the request data path. Retries at both the application and mesh layers multiply load, so assign one retry owner, propagate an end-to-end deadline, and retry only operations that are safe to repeat.
 
+## Permissive-to-strict mTLS migration
+
+Istio `PERMISSIVE` peer authentication accepts both mTLS and plaintext connections. It is useful as a temporary compatibility phase, not as the final posture when encryption and workload identity are required.
+
+1. Inventory workloads, sidecar injection, gateways, and non-mesh clients.
+2. Enable mesh identity and mTLS; observe which callers still use plaintext and fix unsupported paths.
+3. Apply `STRICT` at workload or namespace scope in a canary, verify authorization policies and health, then expand.
+4. Monitor rejected connections and keep a controlled rollback path for the migration.
+
+Do not treat `PERMISSIVE` as proof that all connections are encrypted. For cross-mesh or external traffic, define the appropriate gateway and trust boundary rather than weakening the in-mesh policy.
+
 Reference: [Istio and Envoy bank](../../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/20-istio-envoy-service-mesh/README.md), [source mesh diagram](../../resources/source-materials/visuals/istio-service-mesh-p08.jpg).

@@ -4,6 +4,8 @@
 
 **Study companion:** Use the [focused Ansible guide](../../read.html?path=guides/specializations/ansible.md) to rehearse idempotence, staged rollout, and partial-failure recovery.
 
+**Curated topic routing:** Q156–Q160 are preserved here in their original historical order, but the topic-first library routes these private/hybrid-cloud and GCP connectivity questions to **Cloud networking and hybrid connectivity**, not Ansible. Q141–Q155 and the Ansible-specific Q6 remain in Ansible.
+
 ## Visual companion
 
 > These images come from the supplied 775-page PDF. Their physical page numbers are separate from the historical 922-page edition cited in the source note above. See the [complete visual index](../../read.html?path=resources/source-materials/visuals/README.md) and the [editable supplemental flows](../../read.html?path=resources/diagrams/README.md).

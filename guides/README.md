@@ -48,6 +48,7 @@ flowchart LR
 | 10 | Cache and data consistency | Source of truth, invalidation, stale reads, and recovery behavior | [Focused guide](../read.html?path=guides/platform/cache-consistency.md), [data and DR](../read.html?path=guides/08-data-dr.md) |
 | 11 | Open-source platform engineering | Infrastructure control, CNI/networking, GitOps, policy, artifact trust, telemetry, and platform ownership | [Open-source platform map](../read.html?path=guides/15-open-source-platform-ecosystem.md) |
 | 12 | AI systems | AI/ML foundations, MLOps lifecycle, LLM inference, RAG retrieval, vector indexes, and agent safety | [AI engineering map](../read.html?path=guides/ai/README.md), [historical AI question bank](../read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/17-ai-llm-aiops/README.md) |
+| 13 | Helm release lifecycle | Chart rendering, template flow control, hooks, post-renderers, and release ownership | [Focused Helm operations guide](../read.html?path=guides/platform/helm-operations.md), [Kubernetes guide](../read.html?path=guides/04-kubernetes.md) |
 
 ## Source and authorship
 

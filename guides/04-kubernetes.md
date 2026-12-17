@@ -368,6 +368,43 @@ description: "For approved customer-critical workloads."
 
 Use a PDB with realistic replicas and spare capacity. Use PriorityClasses sparingly and govern who can assign them; neither is an availability guarantee. See the deeper [PDB vs. PriorityClass explanation and eviction flow](../read.html?path=guides/platform/kubernetes-scheduling-compute.md&anchor=4-pdb-vs-priorityclass-protect-service-during-disruption).
 
+## Graceful Pod termination and draining
+
+```mermaid
+sequenceDiagram
+    participant API as Kubernetes API
+    participant EP as EndpointSlice / traffic path
+    participant K as Kubelet
+    participant APP as Application
+    API->>K: Pod deletion and grace-period deadline
+    API-->>EP: Mark endpoint terminating / not ready
+    K->>APP: Run preStop hook
+    K->>APP: Send stop signal (normally SIGTERM)
+    APP->>APP: Stop accepting work and drain in-flight requests
+    APP-->>K: Exit before grace period ends
+    K-->>APP: SIGKILL remaining processes after deadline
+```
+
+The endpoint update and container shutdown proceed concurrently, so applications and upstream load balancers need a deliberate drain strategy. `preStop` runs before the stop signal, but its time counts against `terminationGracePeriodSeconds`. Keep the hook bounded, handle `SIGTERM` in the process, and test long-lived connections and in-flight work during actual rollouts.
+
+## Kubernetes Secret encryption and Sealed Secrets
+
+Base64 in a Kubernetes Secret manifest is encoding, not encryption. Configure API-server encryption at rest so persisted Secret data is encrypted before it reaches etcd. With envelope encryption, the API server encrypts the object with a data key and a KMS provider protects that key; plan key availability, rotation, backups, and restore tests. Prefer the supported KMS v2 integration where available.
+
+```mermaid
+flowchart LR
+    SOURCE[Secret manifest] -->|kubeseal public key| SEALED[SealedSecret committed to Git]
+    SEALED --> CTRL[Sealed Secrets controller]
+    CTRL -->|decrypt with controller private key| API[API server receives normal Secret]
+    API -->|encrypt object / protect data key| KMS[KMS provider]
+    API --> ETCD[(etcd stores ciphertext)]
+    ETCD -->|authorized read via API server| API
+```
+
+Sealed Secrets protects the source-control boundary; API-server encryption protects persisted objects. After decryption the Secret is an ordinary Kubernetes API object, so RBAC, transport security, workload access, and rotation still apply. Protect controller private keys and use the narrowest sealing scope.
+
+For Helm chart rendering, lifecycle hooks, and post-renderers, see the [Helm architecture and release operations guide](platform/helm-operations.md).
+
 ## Operational details interviewers probe
 
 - **Requests and limits:** requests guide scheduling; CPU limits can throttle; memory limit breaches can trigger OOM kills.

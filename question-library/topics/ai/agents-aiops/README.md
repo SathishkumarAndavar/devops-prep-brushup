@@ -10,7 +10,6 @@
 - [Q5 — What is AIOps?](archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q005-l00787.md) · Rakuten interview plan
 - [Q7 — What are your current initiatives around AI-driven operations and autonomous](archive-historical-phase-1-foundations-and-core-batches-01-rakuten-interview-plan-q007-l01106.md) · Rakuten interview plan
 - [Q493 — What is AIOps?](archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q493-l01853.md) · Expanded 500-question bank
-- [Q418 — What is the difference between OpenTelemetry Agent and Gateway](archive-historical-phase-2-cloud-platform-sre-and-architecture-13-observability-opentelemetry-q418-l01011.md) · Observability and OpenTelemetry · Batch 8
 - [Q5 — How would you build an AI agent that correlates Prometheus metrics, OpenSearch logs](archive-historical-phase-3-advanced-specializations-and-resume-16-batch-coverage-progress-q005-l00376.md) · 16 Batch Coverage Progress
 - [Q1 — What is AIOps? How is it different from traditional monitoring?](archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q001-l00043.md) · AI, LLMs, and AIOps · Batch 11
 - [Q18 — How do you reduce hallucinations in an AI-based incident assistant?](archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q018-l00495.md) · AI, LLMs, and AIOps · Batch 11
@@ -24,3 +23,4 @@
 - [Q32 — How would you measure the success of an AIOps implementation?](archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q032-l00977.md) · AI, LLMs, and AIOps · Batch 11
 - [Q40 — Explain how you would present an AIOps initiative to senior engineering leadership.](archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q040-l01212.md) · AI, LLMs, and AIOps · Batch 11
 - [Q193 — How would you introduce AI-driven operations into an existing SRE organization?](archive-historical-phase-3-advanced-specializations-and-resume-22-capacity-reliability-principal-leadership-q193-l00953.md) · Capacity and reliability leadership · Batch 16
+- [Q325 — When is a deterministic workflow safer than an autonomous agent?](archive-supplemental-practice-20-core-interview-basics-ai-agents-aiops-md-q325-l00003.md) · Core interview basics · Agents and AIOps

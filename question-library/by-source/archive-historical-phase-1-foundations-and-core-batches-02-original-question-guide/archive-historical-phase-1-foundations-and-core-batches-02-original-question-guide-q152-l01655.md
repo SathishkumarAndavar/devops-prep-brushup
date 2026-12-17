@@ -1,1 +1,1 @@
-../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q152-l01655.md
+../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q152-l01655.md

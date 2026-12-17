@@ -1,1 +1,1 @@
-../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q298-l01136.md
+../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q298-l01136.md

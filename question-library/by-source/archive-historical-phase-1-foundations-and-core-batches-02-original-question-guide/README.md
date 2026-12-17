@@ -88,7 +88,7 @@
 - [Q81 — How does Pod-to-Service communication work?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q081-l00925.md) · Kubernetes / Networking and traffic
 - [Q82 — How does CoreDNS work?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q082-l00928.md) · Kubernetes / Networking and traffic
 - [Q83 — What happens when a Pod cannot resolve DNS?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q083-l00935.md) · Kubernetes / Networking and traffic
-- [Q84 — What is a NetworkPolicy?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q084-l00959.md) · Interview practice / Answer frameworks and mock interviews
+- [Q84 — What is a NetworkPolicy?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q084-l00959.md) · Kubernetes / Networking and traffic
 - [Q85 — What is MTU?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q085-l00982.md) · DevOps / Networking
 - [Q86 — What is SNAT?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q086-l00987.md) · DevOps / Networking
 - [Q87 — What is DNAT?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q087-l00999.md) · DevOps / Networking
@@ -116,8 +116,8 @@
 - [Q110 — What is the difference between Ingress and Gateway API?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q110-l01254.md) · Kubernetes / Networking and traffic
 - [Q111 — Explain Gateway API components.](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q111-l01271.md) · Kubernetes / Architecture and lifecycle
 - [Q112 — What is the difference between API Gateway and Ingress?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q112-l01279.md) · Kubernetes / Networking and traffic
-- [Q113 — What is an AWS Application Load Balancer?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q113-l01291.md) · Cloud / AWS
-- [Q114 — What is an AWS Network Load Balancer?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q114-l01294.md) · Cloud / AWS
+- [Q113 — What is an AWS Application Load Balancer?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q113-l01291.md) · Cloud / Cloud networking and hybrid connectivity
+- [Q114 — What is an AWS Network Load Balancer?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q114-l01294.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q115 — ALB vs NLB?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q115-l01308.md) · Cloud / AWS
 - [Q116 — What is sticky session?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q116-l01315.md) · DevOps / Networking
 - [Q117 — How do you handle WebSockets in Kubernetes?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q117-l01319.md) · Kubernetes / Architecture and lifecycle
@@ -133,13 +133,13 @@
 - [Q130 — How do you identify disk issues?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q130-l01452.md) · Interview practice / Answer frameworks and mock interviews
 - [Q131 — How do you troubleshoot connection exhaustion?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q131-l01460.md) · Interview practice / Answer frameworks and mock interviews
 - [Q132 — How do you check file descriptor limits?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q132-l01482.md) · DevOps / Linux
-- [Q133 — How do you check kernel logs?](../../topics/observability/slos-alerting/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q133-l01488.md) · Observability and SRE / SLIs, SLOs, alerting, and incidents
+- [Q133 — How do you check kernel logs?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q133-l01488.md) · DevOps / Linux
 - [Q134 — How do you check systemd services?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q134-l01495.md) · DevOps / Linux
 - [Q135 — How do you debug a Kubernetes node?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q135-l01502.md) · Kubernetes / Architecture and lifecycle
 - [Q136 — How do you troubleshoot a Pod network issue?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q136-l01510.md) · Kubernetes / Networking and traffic
 - [Q137 — How do you debug a packet reaching a node but not the Pod?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q137-l01537.md) · Kubernetes / Architecture and lifecycle
 - [Q138 — What is the difference between connection refused and connection timed out?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q138-l01548.md) · Interview practice / Answer frameworks and mock interviews
-- [Q139 — What is an AWS VPC?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q139-l01556.md) · Cloud / AWS
+- [Q139 — What is an AWS VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q139-l01556.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q140 — Public vs private subnet?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q140-l01573.md) · DevOps / Networking
 - [Q141 — What is an Internet Gateway?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q141-l01578.md) · Interview practice / Answer frameworks and mock interviews
 - [Q142 — What is NAT Gateway?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q142-l01581.md) · DevOps / Networking
@@ -149,12 +149,12 @@
 - [Q146 — What is AWS PrivateLink?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q146-l01605.md) · Cloud / AWS
 - [Q147 — How does EKS networking work?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q147-l01608.md) · Cloud / AWS
 - [Q148 — What is the difference between EKS and ECS?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q148-l01615.md) · Cloud / AWS
-- [Q149 — What is GCP VPC?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q149-l01644.md) · Cloud / Google Cloud (GCP)
+- [Q149 — What is GCP VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q149-l01644.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q150 — What is Shared VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q150-l01647.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q151 — What is Cloud NAT?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q151-l01651.md) · Cloud / Google Cloud (GCP)
-- [Q152 — What is VPC Peering in GCP?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q152-l01655.md) · Cloud / Google Cloud (GCP)
+- [Q152 — What is VPC Peering in GCP?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q152-l01655.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q153 — What is Private Service Connect?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q153-l01658.md) · Interview practice / Answer frameworks and mock interviews
-- [Q154 — GCP Load Balancer types?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q154-l01661.md) · Cloud / Google Cloud (GCP)
+- [Q154 — GCP Load Balancer types?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q154-l01661.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q155 — What is Workload Identity in GKE?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q155-l01679.md) · Cloud / Google Cloud (GCP)
 - [Q156 — What is the difference between AWS IAM Role and GCP Service Account?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q156-l01682.md) · Cloud / AWS
 - [Q157 — How would you design a secure multi-cloud network?](../../topics/interview/answer-frameworks/archive-historical-phase-1-foundations-and-core-batches-02-original-question-guide-q157-l01687.md) · Interview practice / Answer frameworks and mock interviews

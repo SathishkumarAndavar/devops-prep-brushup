@@ -1,1 +1,1 @@
-../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q438-l01647.md
+../../topics/data/redis-cache/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q438-l01647.md

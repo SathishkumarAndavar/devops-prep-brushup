@@ -84,6 +84,12 @@ A VPC is regional and spans its Availability Zones; each subnet lives in one AZ.
 5. **How do you connect to a data center?** Compare VPN and Direct Connect, redundancy, BGP route exchange, encryption requirements, overlapping CIDRs, route filtering, and tested failover.
 6. **ALB or NLB?** Choose by HTTP-aware routing/TLS features versus high-performance Layer 4 behavior and protocol needs. Include health checks, client IP, target registration, TLS termination, and draining.
 
+### VPC Flow Logs, ENIs, and interface endpoints
+
+VPC Flow Logs can be enabled at VPC, subnet, or network-interface scope to observe IP flow metadata and accepted/rejected outcomes. They help investigate routes and security rules, but are not packet captures: they omit payload and do not establish application-level success. Account for aggregation and delivery delay, `SKIPDATA`, selected fields, and the difference between flow visibility and an application trace.
+
+An EC2 Elastic Network Interface (ENI) is a virtual network card attached to an instance in one Availability Zone, carrying addresses and security-group associations. An interface VPC endpoint uses endpoint ENIs in selected subnets to provide private connectivity to a supported service through AWS PrivateLink. A gateway endpoint, commonly used for S3 or DynamoDB, is instead attached through route tables. Check private DNS, endpoint policy, security groups, service policy, and route selection.
+
 <a id="gcp"></a>
 ## 3. Google Cloud: the interview map
 
@@ -123,6 +129,34 @@ A Google Cloud VPC network is global; its subnets are regional. Routes and VPC f
 4. **Shared VPC: what belongs in the host project?** Network/subnets and central network policy are managed in the host project; service projects host workloads attached to delegated subnets. Explain IAM ownership and team boundaries.
 5. **Cloud VPN or Cloud Interconnect?** Compare encrypted tunnel over the internet versus dedicated connectivity, throughput/latency needs, BGP, redundant attachments, cost, and failover.
 6. **Global load balancer: what does “global” not guarantee?** It does not remove backend health, regional capacity, DNS/client caching, session, data consistency, quota, or failover testing requirements.
+
+### Google Cloud service fundamentals
+
+| Service | Core interview distinction |
+|---|---|
+| **Cloud Spanner** | Distributed relational database with transactions and horizontal scale. Compare it with Cloud SQL for conventional relational workloads, Bigtable for wide-column/key access, and BigQuery for analytics. Design keys to avoid hot ranges and choose regional configuration from latency, availability, and residency requirements. |
+| **Apigee** | API management layer with API proxies between clients and backend services. Know ProxyEndpoint vs TargetEndpoint, policy-based authentication and traffic controls, API products, environments/revisions, analytics, and fault handling. |
+| **Cloud DNS** | Managed authoritative public and VPC-scoped private zones, plus forwarding and peering patterns. DNS visibility is separate from network reachability; verify zone association, forwarding path, record/TTL, resolver, and IAM. |
+| **Pub/Sub** | Asynchronous topic/subscription messaging. Consumers acknowledge after successful processing; retries can duplicate delivery, so handlers should be idempotent and dead-letter/backlog behavior should be monitored. |
+| **Cloud Run** | Managed container application platform. Distinguish request-serving services from jobs and compare with GKE or Compute Engine based on control, runtime, scaling, and operational needs. |
+| **BigQuery** | Analytical warehouse for large-scale queries. Separate analytical workloads from transactional application databases and design ingestion freshness, query cost, and access controls. |
+
+Focused practice for these services is available in the [Google Cloud topic question bank](../read.html?path=question-library/topics/cloud/gcp/README.md). Official references: [Spanner transactions](https://docs.cloud.google.com/spanner/docs/transactions), [Spanner schema design](https://docs.cloud.google.com/spanner/docs/schema-design), [Apigee API proxies](https://docs.cloud.google.com/apigee/docs/api-platform/fundamentals/understanding-apis-and-api-proxies), [Cloud DNS overview](https://docs.cloud.google.com/dns/docs/overview), [Cloud DNS server policies](https://docs.cloud.google.com/dns/docs/server-policies-overview), [Pub/Sub overview](https://docs.cloud.google.com/pubsub/docs/overview), and [Cloud Run overview](https://docs.cloud.google.com/run/docs/overview/what-is-cloud-run).
+
+### Workload Identity Federation pools and access
+
+A workload identity pool groups external identities; a provider configures trust in an OIDC/SAML issuer or AWS and maps token claims into Google attributes. Use attribute conditions to restrict which external principals may exchange tokens. Then grant IAM access directly to the federated principal or let it impersonate a service account with `roles/iam.workloadIdentityUser`; grant that service account only the permissions needed on the target resource.
+
+```mermaid
+flowchart LR
+    EXT[External workload / CI identity] -->|OIDC or SAML token| PROVIDER[Provider validates issuer, audience, claims]
+    PROVIDER --> POOL[Workload identity pool and attribute mapping]
+    POOL -->|direct IAM binding| RESOURCE[Target resource]
+    POOL -->|optional impersonation| SA[Service account]
+    SA -->|least-privilege IAM role| RESOURCE
+```
+
+This is short-lived federation, not anonymous access. Lock down issuer, audience, subject/repository claims, mapping, and conditions; audit the resulting principal and test denied access as well as the intended operation. Avoid service-account key files.
 
 <a id="provider-comparison"></a>
 ## 4. AWS vs GCP (Google Cloud) vs Azure: compare the network model
@@ -398,7 +432,9 @@ Provider-specific Terraform resources differ, but a safe workflow is consistent:
 ## References
 
 - AWS: [VPC route tables](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Route_Tables.html), [subnet route tables](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html), and [VPC planning](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-getting-started.html).
+- AWS: [VPC Flow Logs](https://docs.aws.amazon.com/vpc/latest/userguide/flow-logs.html), [Elastic Network Interfaces](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-eni.html), and [VPC endpoints](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints.html).
 - Google Cloud: [VPC overview](https://docs.cloud.google.com/vpc/docs/vpc), [routes](https://docs.cloud.google.com/vpc/docs/routes), and [network connectivity options](https://docs.cloud.google.com/docs/networking/connect).
+- Google Cloud: [Workload Identity Federation](https://cloud.google.com/iam/docs/workload-identity-federation) and [federation with other providers](https://cloud.google.com/iam/docs/workload-identity-federation-with-other-providers).
 - Azure: [route tables](https://learn.microsoft.com/en-us/azure/virtual-network/manage-route-table), [NAT Gateway](https://learn.microsoft.com/en-us/azure/nat-gateway/nat-gateway-resource), and [Google Cloud to Azure service comparison](https://learn.microsoft.com/en-us/azure/architecture/gcp-professional/services).
 - Terraform: [expressions](https://developer.hashicorp.com/terraform/language/expressions), [strings and templates](https://developer.hashicorp.com/terraform/language/expressions/strings), [`templatefile`](https://developer.hashicorp.com/terraform/language/functions/templatefile), [dynamic blocks](https://developer.hashicorp.com/terraform/language/expressions/dynamic-blocks), [state security](https://developer.hashicorp.com/terraform/language/state/sensitive-data), and [state locking](https://developer.hashicorp.com/terraform/language/state/locking).
 - VPN design: [AWS Site-to-Site VPN routing](https://docs.aws.amazon.com/vpn/latest/s2svpn/vpn-static-dynamic.html), [Google Cloud VPN overview](https://docs.cloud.google.com/network-connectivity/docs/vpn/concepts/overview), [Azure VPN Gateway connection types](https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways), and [Azure point-to-site protocols](https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about).

@@ -1,1 +1,1 @@
-../../topics/observability/otel-logging-tracing/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q318-l01209.md
+../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q318-l01209.md

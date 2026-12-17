@@ -1,1 +1,0 @@
-../../topics/iac/ansible/archive-historical-phase-3-advanced-specializations-and-resume-21-ansible-private-hybrid-cloud-q146-l00267.md

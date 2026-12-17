@@ -4,7 +4,7 @@
 
 These practice prompt numbers are retained from the former consolidated guide.
 
-## 5. GCS bucket options: choose by access, location, and recovery
+## 5. S3 and GCS object storage: choose classes, location, and recovery
 
 ### Location and class are separate choices
 
@@ -13,6 +13,32 @@ These practice prompt numbers are retained from the former consolidated guide.
 | Location | Region, dual-region, multi-region; zonal Rapid Bucket in supported use cases | Latency, residency, availability, replication, compute locality, and price |
 | Storage class | Standard, Nearline, Coldline, Archive; Rapid for supported zonal buckets | Expected read frequency, retrieval fees, minimum storage duration, and access latency |
 | Class management | Fixed class or Autoclass | Predictability versus automatic transitions based on access pattern |
+
+### AWS S3 storage-class quick comparison
+
+| Class | Typical fit | Check before choosing |
+|---|---|---|
+| Standard | Frequently accessed objects | Storage and request cost at expected scale |
+| Intelligent-Tiering | Unknown or changing access patterns | Monitoring/automation costs and eligible-object behavior |
+| Standard-IA | Infrequently accessed data needing multi-AZ availability | Retrieval charges and minimum storage duration |
+| One Zone-IA | Re-creatable infrequent data where single-AZ storage is acceptable | It is not a second copy or backup |
+| Glacier Instant Retrieval | Archive data that still needs millisecond retrieval | Retrieval and minimum-duration charges |
+| Glacier Flexible Retrieval | Archive data where minutes-to-hours retrieval is acceptable | Retrieval method, delay, and restore workflow |
+| Glacier Deep Archive | Long-retention data with hours-scale retrieval | Restore lead time and minimum-duration charges |
+| Express One Zone | Very frequent, latency-sensitive access in one AZ | Single-AZ availability scope and workload locality |
+
+S3 class selection and bucket location are separate decisions. Use lifecycle policies to transition or expire objects only after checking retrieval behavior, minimum-duration rules, versioning, and backup requirements. A colder class is not automatically a backup.
+
+### GCS storage-class quick comparison
+
+| Class | Typical fit | Check before choosing |
+|---|---|---|
+| Standard | Frequent access or short-lived data | Location, replication, and operational cost |
+| Nearline | Data read roughly monthly | Retrieval charges and minimum storage duration |
+| Coldline | Data read only a few times per year | Higher retrieval cost and longer minimum duration |
+| Archive | Long-retention data rarely accessed | Retrieval charges, minimum duration, and restore expectations |
+
+Use Autoclass when access patterns are uncertain and its management behavior fits the workload. Exact class rules and prices vary over time; review the provider's current documentation and model the full lifecycle.
 
 Location is a placement/residency decision, not just a latency setting. Dual/multi-region buckets replicate across regions and have different pricing and data placement properties. Colocate compute and data when latency and transfer cost matter. Choose bucket location at design time; relocation is a planned data operation, not a routine toggle.
 
@@ -64,4 +90,5 @@ Evaluate Autoclass against an explicit class/lifecycle policy; choose the bucket
 ## References
 
 - Cloud Storage [locations](https://docs.cloud.google.com/storage/docs/locations), [storage classes](https://docs.cloud.google.com/storage/docs/storage-classes), [uniform bucket-level access](https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access), [object versioning](https://docs.cloud.google.com/storage/docs/object-versioning), [soft delete](https://docs.cloud.google.com/storage/docs/soft-delete), and [lifecycle management](https://docs.cloud.google.com/storage/docs/lifecycle).
+- Amazon S3 [storage classes](https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html) and [lifecycle management](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html).
 - Workload identity: [Workload Identity Federation for GKE](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/workload-identity), [EKS Pod Identity](https://docs.aws.amazon.com/eks/latest/userguide/pod-id-association.html), and [IAM Roles for Service Accounts (IRSA)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html).

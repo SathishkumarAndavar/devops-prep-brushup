@@ -9,6 +9,7 @@
   - [Cloud network design questions](#cloud-network-design-questions)
 - **Cryptography and transport security**
   - [TLS 1.2 and TLS 1.3 handshakes](#tls-12-vs-tls-13-complete-handshake-walkthrough)
+  - [Certificate request and issuance](#certificate-request-and-issuance)
   - [Symmetric vs. asymmetric encryption](#symmetric-vs-asymmetric-encryption-concise-answer)
   - [TLS termination and trust boundaries](#tls-termination-and-trust-boundaries)
 - **Identity and security controls**
@@ -137,6 +138,25 @@ This common TLS 1.2 full handshake uses two round trips after TCP setup. Message
 | Handshake visibility | More handshake messages are plaintext until cipher activation | Messages after ServerHello are encrypted in the normal handshake |
 | Early data | No TLS 1.3-style 0-RTT | Optional 0-RTT resumption data can be replayed; guard side effects |
 | Record data | Symmetric authenticated encryption in modern suites | Symmetric AEAD encryption with derived traffic secrets |
+
+### Certificate request and issuance
+
+```mermaid
+sequenceDiagram
+    participant W as Workload / service owner
+    participant CA as Certificate authority
+    participant T as TLS terminator
+    W->>W: Generate private key locally
+    W->>CA: Submit CSR with public key and requested names
+    CA->>CA: Validate identity/control and issuance policy
+    CA-->>W: Return signed certificate and intermediate chain
+    W->>T: Install certificate and matching private key
+    T-->>W: Present certificate chain during TLS handshake
+```
+
+A certificate signing request (CSR) carries the public key and requested identity information, plus a signature proving possession of the corresponding private key. The CA validates the request under its issuance policy and signs the resulting certificate. Keep the private key local; distribute the certificate and required chain to the TLS terminator, then verify SANs, chain, usage, and expiry. Automate renewal and safely roll the renewed certificate to every terminator.
+
+**References:** [PKCS #10 CSR syntax, RFC 2986](https://www.rfc-editor.org/rfc/rfc2986) and [X.509 certificate profile, RFC 5280](https://www.rfc-editor.org/rfc/rfc5280).
 
 ### Symmetric vs asymmetric encryption: concise answer
 

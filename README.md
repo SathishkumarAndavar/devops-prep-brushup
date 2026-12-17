@@ -44,7 +44,7 @@ The source-preserving question sets are grouped by their original phases. Their 
 1. [Phase 1 — Foundations and core interview batches](read.html?path=archive/historical/phase-1-foundations-and-core-batches/README.md)
 2. [Phase 2 — Cloud, platform, SRE and architecture](read.html?path=archive/historical/phase-2-cloud-platform-sre-and-architecture/README.md)
 3. [Phase 3 — Advanced specializations and resume-based interview](read.html?path=archive/historical/phase-3-advanced-specializations-and-resume/README.md)
-4. [Supplemental practice sets](read.html?path=archive/supplemental-practice/README.md): capacity/reliability and resume-based Q&A
+4. [Supplemental practice sets](read.html?path=archive/supplemental-practice/README.md): capacity/reliability, resume-based Q&A, Ansible, and topic-by-topic core basics
 
 ## Diagrams and page visuals
 
@@ -87,6 +87,14 @@ The supplied [Interview Preparation Plan PDF](resources/source-materials/Intervi
 - [Architecture and flow diagrams](read.html?path=resources/diagrams/README.md)
 - [Curated study guides](read.html?path=guides/README.md)
 - [Topic-first question library](read.html?path=question-library/README.md)
+
+## Selected external interview references
+
+These public resources were reviewed for topic coverage; supplemental answers in this repository are independently written, and only selected fundamentals are included.
+
+- [IaC interview question collection](https://github.com/NotHarshhaa/DevOps-Interview-Questions/blob/master/infrastructure-as-code/README.md)
+- [DevOps and cloud interview questions](https://nidhiashtikar.medium.com/32-devops-cloud-interview-questions-with-answers-7cb47e7a33dc)
+- [KodeKloud DevOps interview preparation guide](https://kodekloud.com/blog/devops-interview-questions/)
 
 ## Disclaimer
 

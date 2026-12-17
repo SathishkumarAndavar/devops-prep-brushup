@@ -53,6 +53,12 @@ Roll back or roll forward? The answer depends on data compatibility, irreversibl
 5. **Progressive delivery:** canary or small-batch rollout, health checks, SLI guardrails, pause/abort rules.
 6. **Recovery:** revert desired state or shift traffic; understand database/schema compatibility and irreversible changes.
 
+### Black-box and white-box tests
+
+White-box tests use implementation knowledge to exercise code paths, branches, and error handling; unit and component tests are common examples. Black-box tests validate observable behavior through public inputs and outputs, such as API contracts, acceptance checks, and end-to-end journeys. Use both at the right boundary: fast focused tests for feedback, then integration and user-journey checks for contract and dependency behavior. Coverage is evidence about execution, not a correctness guarantee.
+
+The core question set includes a minimal [GitHub Actions workflow example](../read.html?path=question-library/topics/cicd/gitops-release/README.md).
+
 ## GitOps operating model
 
 - The Git repository declares desired state; the controller continuously compares it with cluster state.

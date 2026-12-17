@@ -49,7 +49,7 @@
 - [Q42 — What is ulimit ?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q042-l00200.md) · DevOps / Linux
 - [Q43 — How do you investigate high disk latency?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q043-l00203.md) · DevOps / Linux
 - [Q44 — What is D-state?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q044-l00205.md) · DevOps / Linux
-- [Q45 — How do you check kernel logs?](../../topics/observability/slos-alerting/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q045-l00207.md) · Observability and SRE / SLIs, SLOs, alerting, and incidents
+- [Q45 — How do you check kernel logs?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q045-l00207.md) · DevOps / Linux
 - [Q46 — What is a core dump?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q046-l00209.md) · DevOps / Linux
 - [Q47 — What is CPU affinity?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q047-l00212.md) · DevOps / Linux
 - [Q48 — What is NUMA?](../../topics/devops/linux/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q048-l00214.md) · DevOps / Linux
@@ -196,15 +196,15 @@
 - [Q189 — What is ExternalName?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q189-l00734.md) · Kubernetes / Architecture and lifecycle
 - [Q190 — What is CoreDNS?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q190-l00737.md) · Kubernetes / Networking and traffic
 - [Q191 — What is EndpointSlice?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q191-l00740.md) · Kubernetes / Architecture and lifecycle
-- [Q192 — What is NetworkPolicy?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q192-l00751.md) · DevOps / DevOps fundamentals
+- [Q192 — What is NetworkPolicy?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q192-l00751.md) · Kubernetes / Networking and traffic
 - [Q193 — What is Pod IP?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q193-l00754.md) · Kubernetes / Architecture and lifecycle
-- [Q194 — What is Service IP?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q194-l00756.md) · DevOps / DevOps fundamentals
+- [Q194 — What is Service IP?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q194-l00756.md) · Kubernetes / Networking and traffic
 - [Q195 — What is hairpin traffic?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q195-l00758.md) · Kubernetes / Architecture and lifecycle
-- [Q196 — What is conntrack?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q196-l00760.md) · DevOps / DevOps fundamentals
+- [Q196 — What is conntrack?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q196-l00760.md) · Kubernetes / Networking and traffic
 - [Q197 — What is CNI IP exhaustion?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q197-l00763.md) · Kubernetes / Networking and traffic
 - [Q198 — How do you troubleshoot Pod DNS failures?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q198-l00766.md) · Kubernetes / Networking and traffic
 - [Q199 — How do you troubleshoot cross-node Pod connectivity?](../../topics/kubernetes/architecture/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q199-l00769.md) · Kubernetes / Architecture and lifecycle
-- [Q200 — What is Cilium?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q200-l00772.md) · DevOps / DevOps fundamentals
+- [Q200 — What is Cilium?](../../topics/kubernetes/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q200-l00772.md) · Kubernetes / Networking and traffic
 - [Q201 — What is a PersistentVolume?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q201-l00787.md) · DevOps / DevOps fundamentals
 - [Q202 — What is a PersistentVolumeClaim?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q202-l00789.md) · DevOps / DevOps fundamentals
 - [Q203 — What is StorageClass?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q203-l00791.md) · DevOps / DevOps fundamentals
@@ -280,7 +280,7 @@
 - [Q273 — What is north-south versus east-west traffic?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q273-l01046.md) · DevOps / Networking
 - [Q274 — What is the difference between a service-mesh data plane and control plane?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q274-l01048.md) · DevOps / DevOps fundamentals
 - [Q275 — A service-mesh rollout adds latency and intermittent 503s. How would you troubleshoot it?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q275-l01050.md) · DevOps / DevOps fundamentals
-- [Q276 — What is AWS VPC?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q276-l01062.md) · Cloud / AWS
+- [Q276 — What is AWS VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q276-l01062.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q277 — What is a subnet?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q277-l01064.md) · DevOps / Networking
 - [Q278 — Public vs private subnet?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q278-l01066.md) · DevOps / Networking
 - [Q279 — What is an Internet Gateway?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q279-l01069.md) · DevOps / DevOps fundamentals
@@ -302,13 +302,13 @@
 - [Q295 — What is STS?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q295-l01128.md) · DevOps / DevOps fundamentals
 - [Q296 — What is IRSA?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q296-l01130.md) · DevOps / DevOps fundamentals
 - [Q297 — What is EKS Pod Identity?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q297-l01133.md) · Cloud / AWS
-- [Q298 — What is the AWS VPC CNI?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q298-l01136.md) · Cloud / AWS
+- [Q298 — What is the AWS VPC CNI?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q298-l01136.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q299 — How do you troubleshoot EKS Pod IP exhaustion?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q299-l01139.md) · Cloud / AWS
 - [Q300 — How do you secure EKS?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q300-l01142.md) · Cloud / AWS
-- [Q301 — What is GCP VPC?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q301-l01147.md) · Cloud / Google Cloud (GCP)
+- [Q301 — What is GCP VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q301-l01147.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q302 — What is a Shared VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q302-l01150.md) · Cloud / Cloud networking and hybrid connectivity
-- [Q303 — What is a GCP subnet?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q303-l01161.md) · Cloud / Google Cloud (GCP)
-- [Q304 — AWS VPC vs GCP VPC?](../../topics/cloud/aws/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q304-l01163.md) · Cloud / AWS
+- [Q303 — What is a GCP subnet?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q303-l01161.md) · Cloud / Cloud networking and hybrid connectivity
+- [Q304 — AWS VPC vs GCP VPC?](../../topics/cloud/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q304-l01163.md) · Cloud / Cloud networking and hybrid connectivity
 - [Q305 — What is Cloud NAT?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q305-l01165.md) · Cloud / Google Cloud (GCP)
 - [Q306 — What is Cloud Router?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q306-l01168.md) · DevOps / DevOps fundamentals
 - [Q307 — What is Cloud VPN?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q307-l01171.md) · DevOps / Networking
@@ -321,8 +321,8 @@
 - [Q314 — What is Workload Identity Federation for GKE?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q314-l01198.md) · Cloud / Google Cloud (GCP)
 - [Q315 — What is Cloud Armor?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q315-l01201.md) · DevOps / DevOps fundamentals
 - [Q316 — What is Cloud Load Balancing?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q316-l01204.md) · DevOps / Networking
-- [Q317 — What is Cloud DNS?](../../topics/devops/networking/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q317-l01207.md) · DevOps / Networking
-- [Q318 — What is Cloud Logging?](../../topics/observability/otel-logging-tracing/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q318-l01209.md) · Observability and SRE / OpenTelemetry, logging, and tracing
+- [Q317 — What is Cloud DNS?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q317-l01207.md) · Cloud / Google Cloud (GCP)
+- [Q318 — What is Cloud Logging?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q318-l01209.md) · Cloud / Google Cloud (GCP)
 - [Q319 — What is Cloud Monitoring?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q319-l01211.md) · DevOps / DevOps fundamentals
 - [Q320 — What is Artifact Registry?](../../topics/devops/fundamentals/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q320-l01213.md) · DevOps / DevOps fundamentals
 - [Q321 — How do you secure GCP service accounts?](../../topics/cloud/gcp/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q321-l01215.md) · Cloud / Google Cloud (GCP)
@@ -436,14 +436,14 @@
 - [Q429 — What is automatic database failover?](../../topics/data/disaster-recovery/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q429-l01617.md) · Data and resilience / Backup and disaster recovery
 - [Q430 — What is RPO?](../../topics/data/disaster-recovery/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q430-l01620.md) · Data and resilience / Backup and disaster recovery
 - [Q431 — What is RTO?](../../topics/data/disaster-recovery/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q431-l01622.md) · Data and resilience / Backup and disaster recovery
-- [Q432 — What is MySQL binary logging?](../../topics/observability/otel-logging-tracing/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q432-l01624.md) · Observability and SRE / OpenTelemetry, logging, and tracing
+- [Q432 — What is MySQL binary logging?](../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q432-l01624.md) · Data and resilience / Databases and distributed systems
 - [Q433 — What is MySQL replication lag?](../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q433-l01626.md) · Data and resilience / Databases and distributed systems
 - [Q434 — What is MySQL Group Replication?](../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q434-l01628.md) · Data and resilience / Databases and distributed systems
 - [Q435 — What is Redis Sentinel?](../../topics/data/redis-cache/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q435-l01631.md) · Data and resilience / Redis and caching
 - [Q436 — What is Redis Cluster?](../../topics/data/redis-cache/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q436-l01633.md) · Data and resilience / Redis and caching
 - [Q437 — What is Redis persistence?](../../topics/data/redis-cache/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q437-l01645.md) · Data and resilience / Redis and caching
-- [Q438 — What is cache stampede?](../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q438-l01647.md) · Data and resilience / Databases and distributed systems
-- [Q439 — How do you prevent cache stampede?](../../topics/data/databases/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q439-l01650.md) · Data and resilience / Databases and distributed systems
+- [Q438 — What is cache stampede?](../../topics/data/redis-cache/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q438-l01647.md) · Data and resilience / Redis and caching
+- [Q439 — How do you prevent cache stampede?](../../topics/data/redis-cache/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q439-l01650.md) · Data and resilience / Redis and caching
 - [Q440 — What is Cassandra?](../../topics/data/cassandra/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q440-l01653.md) · Data and resilience / Cassandra
 - [Q441 — What is a Cassandra partition key?](../../topics/data/cassandra/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q441-l01656.md) · Data and resilience / Cassandra
 - [Q442 — What is Cassandra replication factor?](../../topics/data/cassandra/archive-historical-phase-1-foundations-and-core-batches-04-expanded-500-question-bank-q442-l01659.md) · Data and resilience / Cassandra

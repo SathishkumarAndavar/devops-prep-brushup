@@ -12,8 +12,8 @@
 - [Q5 — What is the difference between an LLM and a traditional ML model?](../../topics/ai/llm-inference/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q005-l00150.md) · AI / LLM systems and inference
 - [Q6 — Explain the architecture of an LLM-powered SRE assistant.](../../topics/ai/llm-inference/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q006-l00180.md) · AI / LLM systems and inference
 - [Q7 — What are tokens and context windows in an LLM?](../../topics/ai/llm-inference/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q007-l00198.md) · AI / LLM systems and inference
-- [Q8 — What is the difference between pretraining, fine-tuning and prompt engineering?](../../topics/ai/mlops/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q008-l00230.md) · AI / MLOps
-- [Q9 — What is LLM inference, and how does it differ from model training?](../../topics/ai/mlops/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q009-l00270.md) · AI / MLOps
+- [Q8 — What is the difference between pretraining, fine-tuning and prompt engineering?](../../topics/ai/foundations/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q008-l00230.md) · AI / AI and ML foundations
+- [Q9 — What is LLM inference, and how does it differ from model training?](../../topics/ai/llm-inference/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q009-l00270.md) · AI / LLM systems and inference
 - [Q10 — What is quantization, and why is it useful?](../../topics/ai/llm-inference/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q010-l00286.md) · AI / LLM systems and inference
 - [Q11 — What is the difference between RAG and fine-tuning?](../../topics/ai/rag/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q011-l00313.md) · AI / RAG
 - [Q12 — Explain the complete RAG pipeline.](../../topics/ai/rag/archive-historical-phase-3-advanced-specializations-and-resume-17-ai-llm-aiops-q012-l00337.md) · AI / RAG

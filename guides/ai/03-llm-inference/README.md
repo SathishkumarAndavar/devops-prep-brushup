@@ -52,10 +52,12 @@ Clarify whether the workload is generation, classification, extraction, code, or
 
    Combining requests amortizes accelerator work and improves utilization, but waiting to form a batch adds queue latency and mixed request sizes can create head-of-line effects. Bound batching delay, separate latency classes, and compare cost per successful response with p95/p99 and throughput.
 
-3. **What is the operational impact of a larger context window?**
+3. **What is an LLM context window, and is it the same as persistent memory?**
 
-   It can carry more relevant context but increases prefill work and attention/KV-cache memory, reducing concurrency and raising latency/cost. Retrieve or summarize only useful context and measure end-task quality, not context length by itself.
+   The context window is the model's bounded working input/output context for a request or turn. Instructions, history, retrieved passages, tool results, and output consume its token budget according to the model/API contract; it is not automatically persistent memory. A larger window can increase prefill work and KV-cache memory, reducing concurrency and raising latency/cost. Retrieve or summarize only useful context and measure end-task quality, not context length by itself.
 
 4. **A model change reduces serving cost but slightly lowers benchmark quality. Would you ship it?**
 
    Define acceptable quality by task and cohort, test production-shaped examples, safety/refusal behavior, latency, and failure cases. Canary with business and quality guardrails, preserve the old model for rollback, and ship only if measured unit cost improves without violating the product's quality floor.
+
+**References:** [Google Gemini long context](https://docs.cloud.google.com/gemini/platform/models/long-context) and [OpenAI conversation state](https://developers.openai.com/api/docs/guides/conversation-state).

@@ -1,1 +1,1 @@
-../../topics/cloud/networking/archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q246-l00885.md
+../../topics/iac/terraform/archive-historical-phase-2-cloud-platform-sre-and-architecture-10-terraform-aws-gcp-networking-q246-l00885.md
